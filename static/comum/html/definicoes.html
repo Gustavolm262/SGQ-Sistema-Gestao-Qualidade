@@ -1,0 +1,113 @@
+<!--# perm-campos-2 -->
+<!-- definicoes (função permCampos). Marcadores (HTML pronto): chave, on, desativar, limite, ico, nome, desc, oculto, tabela, extras. -->
+<fieldset class="permsec" data-sbox="{{{chave}}}"><div class="permsec-h" role="button" tabindex="0" aria-expanded="false" title="Clique para abrir ou recolher"><span class="permsec-ch" aria-hidden="true"></span><label class="permsec-ck" title="Dar acesso a esta secção"><input type="checkbox" data-sec-ck="{{{chave}}}" {{{on}}}{{{desativar}}}{{{limite}}}> Acesso</label><b class="permsec-n">{{{ico}}} {{{nome}}}</b><span class="note permsec-d">{{{desc}}}</span><span class="permsec-res"></span></div>
+<div class="permsec-b"{{{oculto}}}>{{{tabela}}}{{{extras}}}</div></fieldset>
+
+<!--# perm-campos -->
+<!-- definicoes (função permCampos). Marcadores (HTML pronto): secs, tabela, extra. -->
+<input type="search" id="pm-busca" class="perm-busca" placeholder="Procurar permissão (ex.: apagar, importar, anexos, stock)…" aria-label="Procurar permissão" autocomplete="off">
+<div class="permgrid">{{{secs}}}
+<fieldset class="permsec perm-cfgsec" data-sbox="cfg"><div class="permsec-h" role="button" tabindex="0" aria-expanded="false" title="Clique para abrir ou recolher"><span class="permsec-ch" aria-hidden="true"></span><b class="permsec-n">⚙️ Configurações</b><span class="note permsec-d">Valem para o sistema todo; cada parte tem o seu nível.</span><span class="permsec-res"></span></div>
+<div class="permsec-b" hidden>{{{tabela}}}<div class="f1 permx perm-extra">{{{extra}}}</div></div></fieldset></div>
+
+<!--# v-perf -->
+<!-- definicoes (função vPerf). Marcador (HTML pronto): lista (a lista padrão, ver nucleo/lista). -->
+<p class="note" style="margin:0 0 8px">Um perfil é uma predefinição de permissões. Ao criar ou editar um utilizador escolhe-se «Aplicar perfil» e as permissões são copiadas para ele (podem ser ajustadas depois). Alterar um perfil <b>não</b> muda os utilizadores que já o usaram.</p>
+{{{lista}}}
+
+<!--# edit-perfil -->
+<!-- definicoes (função editPerfil). Marcadores (HTML pronto): titulo, campoNome, campoDescricao, permCampos, botaoApagar. -->
+<h2 style="margin-top:0">{{{titulo}}}</h2><div class="f">
+ {{{campoNome}}}
+ {{{campoDescricao}}}</div>
+ <h3>Permissões deste perfil</h3>{{{permCampos}}}
+ <p class="note">Os administradores têm sempre acesso total e não usam perfis. A Matriz de conformidade é só de consulta.</p><p id="em" class="bad"></p>
+ <div class="bar" style="margin:16px 0 0"><button class="p" id="sv">Guardar</button><button class="s" id="cx">Cancelar</button><span class="sp"></span>{{{botaoApagar}}}</div>
+
+<!--# v-ale-doc -->
+<!-- definicoes (função vAleDoc). Marcadores (HTML pronto): cabecalhoModulo, lembretes, acrescentarOff, ativo, repetirDias, maxDias, avisarCriacao, criacaoAutoDias, manterDias. -->
+<div class="apar" id="ale">
+ {{{cabecalhoModulo}}}
+ <p class="note">Define quando o sistema avisa as pessoas. Os avisos aparecem no sino 🔔 e na aba Notificações de cada responsável. Vale para todos os utilizadores.</p>
+ <h2>Lembretes antes do prazo</h2>
+ <p class="note">O responsável da tarefa recebe um aviso quando faltarem estes dias para o prazo (0 = no próprio dia). Se o servidor esteve desligado, o aviso em falta é feito ao voltar.</p>
+ <div id="lem" class="lembretes">{{{lembretes}}}</div>
+ <div class="bar"><button type="button" class="s" id="lem-add"{{{acrescentarOff}}}>+ Adicionar lembrete</button><span class="note">No máximo 6. Sem lembretes, não há avisos de prazo.</span></div>
+ <h2>Tarefas em atraso</h2>
+ <div class="f1"><label><input type="checkbox" id="at-on" {{{ativo}}}> Avisar o responsável quando uma tarefa não concluída passa do prazo</label></div>
+ <div class="f">
+  <label>Repetir o aviso a cada (dias; 0 = avisar só uma vez)<input type="number" id="at-rep" min="0" max="30" value="{{{repetirDias}}}"></label>
+  <label>Parar de avisar após (dias de atraso)<input type="number" id="at-max" min="1" max="365" value="{{{maxDias}}}"></label>
+ </div>
+ <h2>Avisos de acontecimentos</h2>
+ <div class="f1">
+  <label><input type="checkbox" id="ev-cri" {{{avisarCriacao}}}> Avisar o responsável quando lhe criam uma tarefa</label>
+  <p class="note" style="margin:0">Qualquer alteração, conclusão ou remoção de uma tarefa avisa sempre os administradores e o responsável da tarefa (os utilizadores que não são administradores não recebem o aviso das alterações que eles próprios fizeram).</p>
+ </div>
+ <h2>Tarefas periódicas</h2>
+ <div class="f"><label>Avisar da criação automática só das tarefas com prazo até (dias)<input type="number" id="pe-dias" min="0" max="365" value="{{{criacaoAutoDias}}}"></label></div>
+ <p class="note">As tarefas periódicas são criadas com um ano de antecedência; este limite evita receber 12 avisos de uma só vez.</p>
+ <h2>Limpeza</h2>
+ <div class="f"><label>Apagar notificações com mais de (dias; 0 = nunca apagar)<input type="number" id="li-dias" min="0" max="3650" value="{{{manterDias}}}"></label></div>
+ <div class="bar"><button class="p" id="ale-sv">Guardar alertas</button><button class="s" id="ale-run" title="Aplica já estas regras às tarefas existentes">Verificar agora</button><span id="ale-m" class="note"></span></div></div>
+
+<!--# lembrete-html -->
+<!-- definicoes (função lembreteHtml). Marcadores (HTML pronto): dias, indice. -->
+<span class="lem"><input type="number" min="0" max="60" value="{{{dias}}}" data-lem="{{{indice}}}" aria-label="Dias antes do prazo"> dias antes <button type="button" class="s ico-x" data-lem-x="{{{indice}}}" title="Remover este lembrete" aria-label="Remover lembrete">×</button></span>
+
+<!--# servidor-card-3 -->
+<!-- definicoes (função servidorCard). Marcadores (HTML pronto): ficheirosVelhos. -->
+<p class="warn">Há ficheiros do site desatualizados ou em falta (a atualização ficou a meio?): {{{ficheirosVelhos}}}. Copie de novo estes ficheiros e reinicie o servidor.</p>
+
+<!--# servidor-card-2 -->
+<!-- definicoes (função servidorCard). Marcadores (HTML pronto): cliente, noServidor, pid, inicio. -->
+<p class="warn">Os ficheiros novos (versão <b>{{{cliente}}}</b>) já estão no disco, mas o servidor continua a correr a versão <b>{{{noServidor}}}</b> na memória. <b>Clique em «Reiniciar servidor»</b> (aqui em baixo) para ele passar a usar o código novo. Depois carregue em <b>Ctrl+F5</b>.<br><span class="note">Se já reiniciou e este aviso continua, ainda há um processo antigo do servidor a correr (este é o processo n.º {{{pid}}}, a funcionar desde {{{inicio}}}): feche todos os «python.exe» no Gestor de Tarefas do Windows e arranque o SGQ outra vez.</span></p>
+
+<!--# servidor-card -->
+<!-- definicoes (função servidorCard). Marcadores (HTML pronto): versao, motor, python, inicio, supervisionado, avisoF, avisoV, adm, dicaReiniciar, ligar, blocoAtualizar. -->
+<h2>Servidor</h2>
+ <p class="note">Versão <b>{{{versao}}}</b> · {{{motor}}} · Python {{{python}}} · a funcionar desde {{{inicio}}}{{{supervisionado}}}.</p>{{{avisoF}}}{{{avisoV}}}
+ <div class="bar">{{{adm}}}<span class="sp"></span><span class="note">{{{dicaReiniciar}}}</span></div>{{{ligar}}}{{{blocoAtualizar}}}
+
+<!--# atualizar-bloco -->
+<!-- definicoes (função atualizarBloco). Marcadores (HTML pronto): atu. -->
+<h3>Atualizar o programa</h3>
+ <p class="note">Escolha o <b>.zip</b> da atualização (as pastas <code>sgq</code> e <code>static</code>, como vêm nas entregas). O programa verifica o pacote, mostra o que vai mudar, guarda cópia dos ficheiros substituídos e só depois aplica. Não mexe na base de dados, em <code>dados/</code> nem no <code>config.ini</code>.</p>
+ <div class="bar"><label class="p eqlbl" style="cursor:pointer">Escolher pacote (.zip)…<input type="file" id="sv-zip" accept=".zip,application/zip" hidden></label><span id="sv-zip-m" class="note"></span></div>
+ {{{atu}}}
+
+<!--# sv-pacote-2 -->
+<!-- definicoes (função svPacote). Marcadores (HTML pronto): versaoAtual, versaoNova, erros, avisos, ordem, ignorados, versaoNovidade, tituloNovidade, textoNovidade, podeAplicar. -->
+<h3 style="margin-top:0">Atualização {{{versaoAtual}}} → {{{versaoNova}}}</h3>
+ {{{erros}}}{{{avisos}}}
+ <div class="tw" style="max-height:22dvh;overflow:auto"><table><tr><th>O que muda</th><th>Ficheiro</th><th>Tamanho</th></tr>{{{ordem}}}</table></div>
+ {{{ignorados}}}
+ <h3 style="margin:12px 0 4px">Versão e texto «O que mudou»</h3>
+ <div class="f"><label class="w">Nome da versão<input id="sv-vn" maxlength="20" value="{{{versaoNovidade}}}" autocomplete="off"></label>
+ <label class="w">Título<input id="sv-vt" maxlength="150" value="{{{tituloNovidade}}}" autocomplete="off"></label>
+ <label class="w">O que mudou (uma linha por item)<textarea id="sv-vi" rows="6">{{{textoNovidade}}}</textarea></label></div>
+ <p class="note" style="margin:0 0 6px">Este texto fica em Ajuda › Histórico de versões e todos os utilizadores o podem ler. Pode editá-lo antes de aplicar.</p>
+ <label style="display:block;margin:10px 0"><input type="checkbox" id="sv-cbd" checked> Fazer cópia da base de dados antes de atualizar (recomendado)</label>
+ <label style="display:block;margin:10px 0"><input type="checkbox" id="sv-auto" checked> Reiniciar o servidor automaticamente e voltar sozinho (se não arrancar, os ficheiros antigos são repostos)</label>
+ <p id="sv-ap-m" class="bad"></p>
+ <div class="bar"><button class="p" data-ap{{{podeAplicar}}}>Aplicar atualização</button><button class="s" data-fechar>Cancelar</button></div>
+
+<!--# sv-pacote -->
+<!-- definicoes (função svPacote). Marcadores (HTML pronto): ficheiros, versaoNova, copiaBD. -->
+<h3 style="margin-top:0">Atualização aplicada</h3><p>{{{ficheiros}}} ficheiro(s) atualizado(s) para a versão <b>{{{versaoNova}}}</b>.{{{copiaBD}}}</p>
+ <p>Falta <b>reiniciar o servidor</b> para a atualização ter efeito (depois carregue em Ctrl+F5 nos navegadores).</p><div class="bar"><button class="p perigo" data-rei>Reiniciar agora</button><button class="s" data-fechar>Mais tarde</button></div>
+
+<!--# sv-reverter -->
+<!-- definicoes (função svReverter). Marcadores (HTML pronto): versao. -->
+<h3 style="margin-top:0">Atualização revertida</h3><p>Os ficheiros voltaram à versão <b>{{{versao}}}</b>. Falta <b>reiniciar o servidor</b>.</p><div class="bar"><button class="p perigo" data-rei>Reiniciar agora</button><button class="s" data-fechar>Mais tarde</button></div>
+
+<!--# restaurar-copia -->
+<!-- definicoes (função restaurarCopia). Marcadores (HTML pronto): data, nome, config. -->
+<h2 style="margin-top:0">Restaurar cópia</h2>
+ <p>Vai repor <b>toda a base de dados</b> como estava em <b>{{{data}}}</b> ({{{nome}}}).</p>
+ <ul class="rest-av"><li>Tudo o que foi feito <b>depois dessa data</b> (documentos, tarefas, comentários, utilizadores…) deixa de aparecer.</li>
+ <li>Antes de restaurar, o sistema guarda automaticamente uma cópia do estado atual («antes-restauro»), para poder voltar atrás.</li>
+ <li>Peça às outras pessoas que não estejam a gravar nada durante o restauro. Elas terão de iniciar sessão outra vez.</li></ul>
+ {{{config}}}
+ <div class="f"><label class="w">Para confirmar, escreva <b>RESTAURAR</b><input id="rs1" autocomplete="off"></label></div><p id="em" class="bad"></p>
+ <div class="bar" style="margin:16px 0 0"><button class="p perigo" id="rs-ok" disabled>Restaurar agora</button><button class="s" id="cx">Cancelar</button></div>

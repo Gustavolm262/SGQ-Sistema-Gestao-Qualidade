@@ -1,0 +1,213 @@
+/* Gestão documental — Documentos, Matriz, Planeamento (calendário), Normas. */
+
+.matrix-files {
+  margin-top: 4px;
+}
+
+.norma-pdfs {
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.norma-pdf {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 230px;
+  overflow-wrap: anywhere;
+}
+
+.norma-pdf a {
+  font-size: 13px;
+  color: var(--acc);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.norma-upload {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--acc);
+  border: 1px dashed var(--line);
+  border-radius: 5px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+
+.norma-upload input {
+  font-size: 11px;
+  max-width: 180px;
+  padding: 2px;
+}
+
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) 96px;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.cal-h {
+  background: var(--soft);
+  padding: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+  text-align: center;
+}
+
+.cal-d {
+  background: var(--panel);
+  min-height: 100px;
+  padding: 4px 5px;
+  cursor: pointer;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.cal-d.fim {
+  background: var(--bg);
+}
+
+.cal-d.vazio {
+  background: var(--bg);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.cal-d:not(.vazio):hover,
+.cal-d:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -2px;
+}
+
+.cal-n {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--mut);
+  margin-bottom: 2px;
+}
+
+.cal-d.hoje .cal-n {
+  background: var(--acc);
+  color: var(--onacc);
+  border-radius: 10px;
+  padding: 0 7px;
+  font-weight: 600;
+}
+
+.cal-t {
+  display: block;
+  font-size: 11px;
+  line-height: 1.35;
+  padding: 1px 5px;
+  margin-top: 2px;
+  border-radius: 3px;
+  background: var(--soft);
+  border-left: 3px solid var(--acc);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cal-t.atr {
+  border-left-color: var(--bad);
+}
+
+.cal-t.feita {
+  border-left-color: var(--ok);
+  text-decoration: line-through;
+  color: var(--mut);
+}
+
+.cal-m {
+  display: block;
+  font-size: 11px;
+  color: var(--mut);
+  margin-top: 2px;
+}
+
+.cal-c {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .cal-d {
+      min-height: 56px;
+      padding: 3px;
+    }
+  .cal-t,
+    .cal-m {
+      display: none;
+    }
+  .cal-c {
+      display: inline-block;
+      margin-left: 4px;
+      min-width: 18px;
+      text-align: center;
+      border-radius: 9px;
+      background: var(--acc);
+      color: var(--onacc);
+      font-size: 11px;
+      line-height: 18px;
+    }
+}
+
+.gfil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.gfil input[type='text'] {
+  min-width: 260px;
+}
+
+.gfil label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--mut);
+}
+
+.gfil label.ck {
+  color: var(--ink);
+}
+
+.gfil select {
+  max-width: 200px;
+}
+
+/* Calendário: coluna de resumo semanal */
+.cal-s{background:var(--soft);padding:6px;font-size:12px;line-height:1.4;min-width:0;display:flex;flex-direction:column;justify-content:center}
+
+.cal-sn{font-size:11px;color:var(--mut);font-weight:600;margin-bottom:2px}
+
+.cal-sh{font-size:12px}
+
+@media (max-width:700px) {
+  .cal{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .cal-s,.cal-sh{display:none}
+}
+
+/* --- filtro de requisitos na janela de documento --- */
+#rqf { width: 100%; margin: 4px 0 8px; }
+
+td):nth-child(3), td):nth-child(4), td):nth-child(5), td):nth-child(6), td):nth-child(7) { display: none; }
+
+.mxdet > * + * { margin-top: 4px; }
+
+/* Normas: anexo de PDF compacto */
+.norma-upload { padding: 0; border: 0; gap: 6px; flex-wrap: nowrap; white-space: nowrap; background: transparent; }

@@ -1,0 +1,11 @@
+<!--# ecra-login -->
+<!-- autenticacao (função ecraLogin). Marcadores (HTML pronto): mensagem. -->
+<form id="lf" class="f1"><label>Utilizador<input id="lu" autocomplete="username" required></label><label>Palavra-passe<input id="lp" type="password" autocomplete="current-password" required></label><div id="lm" class="bad">{{{mensagem}}}</div><button class="p" type="submit">Entrar</button></form>
+
+<!--# ecra-setup -->
+<!-- autenticacao (função ecraSetup). -->
+<p class="note">Ainda não existe nenhum utilizador. Crie a conta de administrador. Isto só é possível no computador onde o servidor está a correr.</p><form id="lf" class="f1"><label>Nome completo<input id="sn" required></label><label>Utilizador<input id="lu" autocomplete="username" required></label><label>Palavra-passe (mínimo 8 caracteres)<input id="lp" type="password" autocomplete="new-password" minlength="8" required></label><label>Repetir palavra-passe<input id="lp2" type="password" autocomplete="new-password" required></label><div id="lm" class="bad"></div><button class="p" type="submit">Criar administrador</button></form>
+
+<!--# edit-senha -->
+<!-- autenticacao (função editSenha). -->
+<h2 style="margin-top:0">Alterar palavra-passe</h2><div class="f1"><label>Palavra-passe atual<input id="s1" type="password" autocomplete="current-password"></label><label>Nova palavra-passe (mínimo 8 caracteres)<input id="s2" type="password" autocomplete="new-password"></label><label>Repetir nova palavra-passe<input id="s3" type="password" autocomplete="new-password"></label></div><p id="em" class="bad"></p><div class="bar" style="margin:16px 0 0"><button class="p" id="sv">Guardar</button><button class="s" id="cx">Cancelar</button></div>

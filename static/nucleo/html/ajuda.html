@@ -1,0 +1,9 @@
+<!--# abrir-ajuda -->
+<!-- ajuda (função abrirAjuda). -->
+<div class="aj-topo"><b>Ajuda</b><input type="search" id="aj-q" placeholder="Procurar na ajuda…" aria-label="Procurar na ajuda"><span class="sp"></span><button type="button" class="p" id="aj-guia">▶ Guia do programa</button><button type="button" class="s" id="aj-x" aria-label="Fechar a ajuda">Fechar</button></div>
+<div class="aj-corpo"><div class="aj-idx" role="navigation" aria-label="Tópicos da ajuda"></div><article class="aj-cont" tabindex="-1"></article></div>
+
+<!--# _guia-mostrar -->
+<!-- ajuda (função _guiaMostrar). Marcadores (HTML pronto): passo, total, titulo, texto, rotuloSaltar, botaoAnterior, rotuloSeguinte. -->
+<div class="guia-n">Passo {{{passo}}} de {{{total}}}</div><h3>{{{titulo}}}</h3><p>{{{texto}}}</p>
+<div class="guia-bar"><button type="button" class="s" data-g="saltar">{{{rotuloSaltar}}}</button><span class="sp"></span>{{{botaoAnterior}}}<button type="button" class="p" data-g="seg">{{{rotuloSeguinte}}}</button></div>

@@ -1,0 +1,21 @@
+<!--# v-cfg -->
+<!-- navegacao (função vCfg). Marcadores (HTML pronto): abas, conteudo. -->
+<div class="cfg-cab"><span class="cfg-ico" aria-hidden="true">⚙</span><div><h1>Configurações</h1><p>Pessoas, acessos e definições gerais do sistema</p></div></div>
+  <div class="subnav" role="tablist">{{{abas}}}</div><div id="cfg-corpo">{{{conteudo}}}</div>
+
+<!--# v-adm -->
+<!-- navegacao (função vAdm). Administração de um módulo (Gestão documental, Máquinas). Marcadores (HTML pronto): cabecalho, abas, conteudo. -->
+{{{cabecalho}}}
+  <div class="subnav" role="tablist">{{{abas}}}</div><div id="cfg-corpo">{{{conteudo}}}</div>
+
+<!--# render -->
+<!-- navegacao (função render). Marcadores (HTML pronto): classeFav, selecionada, aba, rotulo, marcada, rotuloAria, dica, estrela. -->
+<span class="tabw{{{classeFav}}}"><button role="tab" aria-selected="{{{selecionada}}}" data-t="{{{aba}}}">{{{rotulo}}}</button><button type="button" class="tabf" data-tf="{{{aba}}}" aria-pressed="{{{marcada}}}" aria-label="{{{rotuloAria}}}" title="{{{dica}}}">{{{estrela}}}</button></span>
+
+<!--# desenhar-utilizador -->
+<!-- navegacao (função desenharUtilizador). Marcadores (HTML pronto): estado, tab, notAtiva, ic, iconeAjuda, nome, iconeUtilizador, iconeSeta, papel, nomeTema. -->
+<span id="st" class="dot ok" title="{{{estado}}}"></span>
+<div class="um umn"><button type="button" class="icb{{{tab}}}" id="bell" aria-haspopup="true" aria-expanded="false" aria-label="Notificações" aria-pressed="{{{notAtiva}}}" title="Notificações">{{{ic}}}<span class="badge" id="bellb" hidden></span></button><div class="umm notp" id="notp" hidden></div></div>
+<button type="button" class="icb" id="ajuda" aria-label="Ajuda" title="Ajuda: como usar este ecrã (F1)">{{{iconeAjuda}}}</button>
+<div class="um"><button type="button" class="umb" id="umb" aria-haspopup="true" aria-expanded="false" title="{{{nome}}}">{{{iconeUtilizador}}}<span class="nm">{{{nome}}}</span>{{{iconeSeta}}}</button>
+<div class="umm" id="umm" hidden><div class="note">{{{papel}}}</div><button type="button" id="ps">Alterar palavra-passe</button><button type="button" id="tema">Tema: {{{nomeTema}}} (alternar)</button><button type="button" id="sobre">Sobre o programa</button><button type="button" id="so">Terminar sessão</button></div></div>

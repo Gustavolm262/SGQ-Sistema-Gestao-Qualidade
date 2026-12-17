@@ -1,0 +1,31 @@
+<!--# normas -->
+<!-- Aba «Normas e prazos»: lista das normas.
+     Marcadores: contagem (texto), lista (a lista padrão, HTML pronto: botão «Nova norma», abas, pesquisa e tabela), rodape (frase final, em HTML). -->
+<p class="note">As normas e os respetivos requisitos ficam guardados na base de dados. Confirme sempre com o seu organismo certificador. As notas de novidade na matriz vêm de resumos de terceiros e devem ser confirmadas no texto oficial.</p>
+<p class="note">{{contagem}}</p>
+{{{lista}}}
+{{{rodape}}}
+
+<!--# norma-detalhe -->
+<!-- Detalhe de uma norma: os requisitos dela.
+     Marcadores: botoes (Voltar, Editar, Remover — HTML), nome, edicao, prazos, acao (textos), nReq (número de requisitos), novoReq (botão ou vazio),
+     colAcoes (<th>Ações</th> ou vazio), linhas (<tr> dos requisitos), auditoria (frase «criado por…»). -->
+<div class="bar">{{{botoes}}}</div>
+<h2 style="margin-top:0">{{nome}}</h2>
+<div class="grid"><div class="k"><b>Edição em vigor</b><div class="note">{{edicao}}</div></div><div class="k"><b>O que vem aí e prazos</b><div class="note">{{prazos}}</div></div><div class="k"><b>O que fazer</b><div class="note">{{acao}}</div></div></div>
+<div class="bar"><h2 style="margin:0">Requisitos ({{nReq}})</h2><span class="sp"></span>{{{novoReq}}}</div>
+<div class="tw"><table><tr><th>Ponto</th><th>Requisito</th><th>Novidade ou nota</th><th>Documentos ligados</th>{{{colAcoes}}}</tr>{{{linhas}}}</table></div>
+<p class="note">{{{auditoria}}}</p>
+
+<!--# norma-form -->
+<!-- Janela «Nova norma» / «Editar norma».
+     Marcadores: titulo, nome (campo, HTML), id (identificador), idOff (' disabled' ou vazio), edicao/prazos/acao (textos), aviso (frase de ajuda numa norma nova ou vazia), auditoria (frase ou vazia). -->
+<h2 style="margin-top:0">{{titulo}}</h2><div class="f">
+{{{nome}}}
+<label>Identificador (não muda depois)<input id="n0" value="{{id}}" {{{idOff}}} maxlength="20" autocomplete="off" placeholder="ex.: 27001"></label>
+<label class="w">Edição em vigor<textarea id="n2" rows="2">{{edicao}}</textarea></label>
+<label class="w">O que vem aí e prazos<textarea id="n3" rows="3">{{prazos}}</textarea></label>
+<label class="w">O que fazer<textarea id="n4" rows="3">{{acao}}</textarea></label></div>
+{{{aviso}}}
+{{{auditoria}}}<p id="em" class="bad"></p>
+<div class="bar" style="margin:16px 0 0"><button class="p" id="sv">Guardar</button><button class="s" id="cx">Cancelar</button></div>

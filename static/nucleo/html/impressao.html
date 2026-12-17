@@ -1,0 +1,30 @@
+<!--# impressao -->
+<!-- Moldura comum de todas as páginas de impressão / PDF (função paginaImpressao em impressao.js): cabeçalho com logótipo e nome do sistema, título do documento,
+     corpo, e rodapé com data, utilizador, versão e número de página. O cabeçalho e o rodapé repetem-se em todas as folhas.
+     Marcadores: tituloJanela (título da janela), organizacao (nome do sistema), logo (HTML do <img> ou vazio), titulo e subtitulo (do documento),
+     orientacao ('portrait' ou 'landscape'), css (CSS próprio do documento, texto), corpo (HTML do documento), rodape (texto: gerado em… por…), versao. -->
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><title>{{tituloJanela}}</title><style>
+@page{size:A4 {{orientacao}};margin:12mm 12mm 14mm;@bottom-right{content:"Página " counter(page) " de " counter(pages);font:10px Arial,sans-serif;color:#666}}
+*{box-sizing:border-box}
+body{font:12px/1.4 Arial,Helvetica,sans-serif;color:#111;margin:0}
+table.imp-m{width:100%;border-collapse:collapse}
+table.imp-m,table.imp-m>thead>tr,table.imp-m>tbody>tr,table.imp-m>tfoot>tr{break-inside:auto!important;margin:0!important}
+table.imp-m>thead>tr>td,table.imp-m>tfoot>tr>td,table.imp-m>tbody>tr>td{border:0;padding:0;background:none}
+.imp-cab{display:flex;align-items:center;gap:14px;padding-bottom:8px;margin-bottom:12px;border-bottom:2px solid #2f5d73}
+.imp-cab img{height:40px;max-width:160px;object-fit:contain}
+.imp-org{font-size:13px;font-weight:700;color:#2f5d73}
+.imp-tit{margin-left:auto;text-align:right}
+.imp-tit b{display:block;font-size:15px}
+.imp-tit span{font-size:11px;color:#555}
+.imp-rod{display:flex;justify-content:space-between;gap:12px;margin-top:12px;padding-top:6px;border-top:1px solid #bbb;font-size:10px;color:#666}
+@media print{table.imp-m>thead{display:table-header-group}table.imp-m>tfoot{display:table-footer-group}}
+{{{css}}}
+</style></head><body>
+<table class="imp-m">
+<thead><tr><td><div class="imp-cab">{{{logo}}}<span class="imp-org">{{organizacao}}</span><div class="imp-tit"><b>{{titulo}}</b><span>{{subtitulo}}</span></div></div></td></tr></thead>
+<tfoot><tr><td><div class="imp-rod"><span>{{rodape}}</span><span>SGQ v{{versao}}</span></div></td></tr></tfoot>
+<tbody><tr><td>
+{{{corpo}}}
+</td></tr></tbody>
+</table>
+</body></html>

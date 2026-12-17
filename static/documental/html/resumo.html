@@ -1,0 +1,13 @@
+<!-- Aba «Painel» (antes «Resumo»): números principais, cobertura por norma, indicadores, listas de tarefas e tarefas em atraso.
+     Marcadores: botaoRelatorio (barra com o botão do relatório ou vazio), estado (frase para leitores de ecrã), numeros (os 5 blocos de números, HTML),
+     cartoes (cobertura por norma, HTML), indicadores (gráficos, HTML), listas (Próximos 7 dias / As minhas tarefas, HTML), revisoes (cartões de revisões e leituras ou vazio),
+     atrasadas (tabela das tarefas em atraso ou aviso de vazio, HTML). -->
+{{{botaoRelatorio}}}<div class="tiles" aria-label="{{estado}}">{{{numeros}}}</div>
+<h2>Cobertura por norma</h2>
+<div class="grid">{{{cartoes}}}</div><p class="note">Clique numa norma para ver os seus requisitos e o documento que responde a cada um.</p>
+{{{indicadores}}}
+<div class="inds2">{{{listas}}}</div>
+{{{revisoes}}}
+<h2>Tarefas em atraso</h2>
+{{{atrasadas}}}
+<p class="note">Os documentos e ligações iniciais são exemplos: edite-os ou apague-os. Os dados ficam guardados na base de dados do servidor.</p>

@@ -1,0 +1,68 @@
+<!--# v-ger -->
+<!-- diagnostico (função vGer). Marcadores (HTML pronto): erro, saude, eqApagar, itens. -->
+<h2>Geral</h2>{{{erro}}}
+ <h3>Saúde do sistema</h3>{{{saude}}}
+ <p class="note">Definições do suporte. A limpeza corre sozinha, de 10 em 10 minutos. As notificações têm o seu prazo em Administração › Alertas (Gestão documental); o registo do servidor guarda no máximo 4 ficheiros de 1 MB.</p>
+ <h3>Conservação de dados antigos</h3>
+ <div class="f" id="ger-f">{{{itens}}}</div>
+ <h3>Máquinas › Cadastros</h3>
+ {{{eqApagar}}}
+ <p id="ger-m" class="bad"></p>
+ <div class="bar"><button class="p" id="ger-ok">Guardar</button><button class="s" id="ger-rep">Repor os padrões</button></div>
+
+<!--# v-dia -->
+<!-- diagnostico (função vDia). Marcadores (HTML pronto): erro, versao, dias, erros, nErros, ambiente, avisos, opcoesTipo, de, ate, texto, personalizado, botoesSemanaOff, rotuloPeriodo, semanaDe, semanaAte, ehAtual, botaoSemanaAtual, total, notaMostradas, ficheiros, tamanho, linhas. -->
+<h2>Diagnóstico</h2>{{{erro}}}
+ <p class="note">Versão do programa: <b>{{{versao}}}</b>. Nos últimos {{{dias}}} dias: <b class="{{{erros}}}">{{{nErros}}} erro(s) do programa</b>, {{{ambiente}}} ocorrência(s) de ambiente/operação e {{{avisos}}} outro(s) aviso(s).</p>
+ <p class="note">As novidades de cada versão estão em «Sobre o programa» (menu do utilizador).</p>
+ <h3>Registo do servidor</h3>
+ <div class="f" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+  <label>Mostrar<select id="dia-niv" style="min-width:260px">{{{opcoesTipo}}}</select></label>
+  <label>De<input type="date" id="dia-de" value="{{{de}}}"></label>
+  <label>Até<input type="date" id="dia-ate" value="{{{ate}}}"></label>
+  <label>Contém<input id="dia-txt" value="{{{texto}}}" placeholder="texto a procurar"></label>
+  <button class="p" id="dia-filtrar">Filtrar</button>
+  {{{personalizado}}}
+  <a class="s btn" href="/api/diagnostico/log/descarregar" download>Descarregar registo completo</a>
+  <a class="s btn" href="/api/diagnostico/suporte" download title="Um .zip com o registo, o estado das atualizações e dos ficheiros do site. Não leva a base de dados nem senhas.">Pacote para o suporte</a>
+  <button class="s" id="dia-copiar" title="Copia as entradas que estão na lista, com a versão do programa, para colar numa mensagem ao suporte">Copiar a lista</button>
+  <button class="s rm-perigo" id="dia-limpar" title="Apaga as linhas do registo (descarregue-o antes se precisar dele)">Limpar registo</button>
+ </div>
+ <div class="bar" style="margin:6px 0"><button class="s" id="dia-ant"{{{botoesSemanaOff}}}>‹ Semana anterior</button><b>{{{rotuloPeriodo}}}{{{semanaDe}}} a {{{semanaAte}}}</b><button class="s" id="dia-seg"{{{ehAtual}}}>Semana seguinte ›</button>{{{botaoSemanaAtual}}}</div>
+ <p class="note">{{{total}}} entrada(s) encontrada(s){{{notaMostradas}}}. Ficheiros: {{{ficheiros}}} ({{{tamanho}}}). Se pedirem ajuda ao suporte, use «Pacote para o suporte» e envie o .zip.</p>
+ <div class="tw" style="max-height:55vh;overflow:auto"><table><tr><th>Data</th><th>Nível</th><th>Mensagem</th></tr>{{{linhas}}}</table></div>
+
+<!--# abrir-sobre -->
+<!-- diagnostico (função abrirSobre). Marcadores (HTML pronto): versao, data, historico. -->
+<h2 style="margin-top:0">Sobre o programa</h2>
+ <div class="f1"><p style="margin:0"><b>SGQ — Sistema de gestão da qualidade</b></p>
+ <p class="note" style="margin:2px 0">Versão <b>{{{versao}}}</b>{{{data}}}</p>
+ <p class="note" style="margin:2px 0">Gestão documental, Máquinas e RMM numa só aplicação, com os dados guardados na base de dados do seu servidor.</p></div>
+ <h3>Histórico de versões</h3>
+ {{{historico}}}
+ <div class="bar" style="margin-top:12px"><button class="p" id="sobre-x">Fechar</button></div>
+
+<!--# aviso-novidades -->
+<!-- diagnostico (função avisoNovidades). Marcadores (HTML pronto): para, de, motivo. -->
+<h3 style="margin-top:0">Atualização revertida automaticamente</h3><p>A atualização para a versão <b>{{{para}}}</b> não arrancou, por isso os ficheiros anteriores (versão <b>{{{de}}}</b>) foram repostos sozinhos.</p><p class="note">{{{motivo}}}</p><p>Veja o motivo em Configurações › Diagnóstico e envie o registo ao suporte.</p>
+
+<!--# v-man -->
+<!-- diagnostico (função vMan). -->
+<div class="apar" style="max-width:420px"><h2>Manutenção</h2><p class="note">Esta área (Backup e Diagnóstico) é protegida. Indique a palavra-passe do suporte para entrar; fica liberada por 30 minutos.</p>
+ <div class="f"><label class="w">Palavra-passe do suporte<input type="password" id="man-pw" autocomplete="off"></label></div><p id="man-m" class="bad"></p>
+ <div class="bar"><button class="p" id="man-ok">Entrar</button></div></div>
+
+<!--# ligar-manutencao -->
+<!-- diagnostico (função ligarManutencao). -->
+<h3 style="margin-top:0">Mudar a palavra-passe da manutenção</h3><div class="f"><label class="w">Nova palavra-passe (mínimo 8 caracteres)<input type="password" id="mp-n" autocomplete="new-password"></label></div><p id="mp-m" class="bad"></p>
+ <div class="bar"><button class="p" id="mp-ok">Guardar</button><button class="s" data-fechar>Cancelar</button></div>
+
+<!--# aviso-card -->
+<!-- diagnostico (função avisoCard). Marcadores (HTML pronto): avisoAtualizacao. -->
+<div class="apar" style="border:1px solid var(--bd,#555);padding:10px 14px;border-radius:8px;margin:10px 0">
+ <h3 style="margin:0 0 6px">Aviso de atualização</h3>
+ {{{avisoAtualizacao}}}<p id="av-m" class="bad"></p></div>
+
+<!--# desenhar-faixa-manutencao -->
+<!-- diagnostico (função desenharFaixaManutencao). Marcadores (HTML pronto): msg. -->
+<h1 style="margin:0 0 10px">🔧 Sistema em manutenção</h1><p style="max-width:560px">O sistema está a ser atualizado{{{msg}}}. O seu trabalho já gravado está seguro. Esta página volta a abrir sozinha quando a manutenção terminar.</p>

@@ -1,0 +1,52 @@
+<!--# motivo -->
+<!-- Janela de motivo (anular / eliminar uma verificação). Marcadores (HTML pronto): titulo, texto. -->
+<h2 style="margin:0 0 6px">{{{titulo}}}</h2><p>{{{texto}}}</p><textarea id="rm-mot" rows="3" style="width:100%"></textarea><div class="bar" style="margin-top:12px"><button type="button" class="p" data-ok>Confirmar</button><button type="button" class="s" data-no>Cancelar</button></div>
+
+<!--# verificacao-simples -->
+<!-- Janela da verificação (versão simples). Marcadores (HTML pronto): referencia, designacao, clsEstado, estado, aviso, desativar, opcoesTipo, data, hoje, exec, proxima, obs, concluida, ficheiros, botaoGuardar, botaoEliminar, botaoAnular. -->
+<div class="rm-ficha-cab"><h2>{{{referencia}}} · {{{designacao}}}</h2><span class="rm-b rm-b-{{{clsEstado}}}">{{{estado}}}</span> <span class="rm-b">Inspeção visual</span></div>
+  {{{aviso}}}
+  <h4>Dados da inspeção</h4>
+  <div class="f"><label>Tipo *<select data-c="tipo" data-rmc="calTipo"{{{desativar}}}>{{{opcoesTipo}}}</select></label>
+   <label>Data *<input type="date" data-c="data" data-rmc="inspData" value="{{{data}}}" max="{{{hoje}}}"{{{desativar}}}></label>{{{exec}}}
+   <label>Próxima intervenção *<input type="date" id="rm-cprox" data-c="proxima" value="{{{proxima}}}"{{{desativar}}}></label>
+   <label class="w">Observações<textarea data-c="obs" rows="2"{{{desativar}}}>{{{obs}}}</textarea></label></div>
+  {{{concluida}}}
+  {{{ficheiros}}}
+  <div class="bar rm-fim">{{{botaoGuardar}}}
+   <button class="s" data-rm="calImprimir">Imprimir registo</button>{{{botaoEliminar}}}{{{botaoAnular}}}<span class="sp"></span><button class="s" data-rm="fechar">Fechar</button></div>
+
+<!--# verificacao -->
+<!-- Janela da verificação (ficha completa com leituras). Marcadores (HTML pronto): referencia, designacao, clsEstado, estado, resultado, origem, aviso, desativar, opcoesTipo, data, hoje, exec, padrao, entidade, opcoesCriterio, infoCriterio, tabela, botoesTabela, obs, rodapeConclusao, ficheiros, botaoGuardar, botaoEliminar, botaoAnular. -->
+<div class="rm-ficha-cab"><h2>{{{referencia}}} · {{{designacao}}}</h2><span class="rm-b rm-b-{{{clsEstado}}}">{{{estado}}}</span> {{{resultado}}}</div>
+  {{{origem}}}{{{aviso}}}
+  <h4>1. Dados da verificação</h4>
+  <div class="f"><label>Tipo *<select data-c="tipo" data-rmc="calTipo"{{{desativar}}}>{{{opcoesTipo}}}</select></label>
+   <label>Data *<input type="date" data-c="data" value="{{{data}}}" max="{{{hoje}}}"{{{desativar}}}></label>{{{exec}}}
+   {{{padrao}}}
+   {{{entidade}}}
+   <label class="w">Critério de aceitação<select data-c="criterio_id" data-rmc="calCrit"{{{desativar}}}>{{{opcoesCriterio}}}</select></label></div>
+  <div class="rm-info" id="rm-cinfo">{{{infoCriterio}}}</div>
+  <h4>2. Leituras</h4><div id="rm-ctab">{{{tabela}}}</div>
+  {{{botoesTabela}}}
+  <div id="rm-cres" class="rm-resbox"></div>
+  <div class="f"><label class="w">Observações<textarea data-c="obs" rows="2"{{{desativar}}}>{{{obs}}}</textarea></label></div>
+  {{{rodapeConclusao}}}
+  {{{ficheiros}}}
+  <div class="bar rm-fim">{{{botaoGuardar}}}
+   <button class="s" data-rm="calImprimir">Imprimir registo</button>{{{botaoEliminar}}}{{{botaoAnular}}}<span class="sp"></span><button class="s" data-rm="fechar">Fechar</button></div>
+
+<!--# leituras -->
+<!-- Tabela de leituras de uma verificação. Marcadores (HTML pronto): cabecalhos, thExtra, linhas. -->
+<div class="tw"><table class="rm-leit"><thead><tr><th>#</th>{{{cabecalhos}}}<th>Erro</th><th>Erro total</th><th>Limite</th><th>Resultado</th>{{{thExtra}}}</tr></thead><tbody>
+  {{{linhas}}}</tbody></table></div>
+
+<!--# nova-verificacao -->
+<!-- Janela «Nova verificação» (escolher o RMM). Marcadores (HTML pronto): lista. -->
+<h2>Nova verificação</h2><p class="note">Escolha o RMM.</p><input id="rm-pq" type="search" data-rmi="pick" placeholder="Pesquisar código ou nome…" autocomplete="off"><div id="rm-pick" class="rm-pick">{{{lista}}}</div>
+  <div class="bar rm-fim"><span class="sp"></span><button class="s" data-rm="fechar">Cancelar</button></div>
+
+<!--# verificacoes -->
+<!-- RMM › Verificações: cabeçalho e a lista padrão (ver nucleo/lista). Marcadores (HTML pronto): cabecalho, lista. -->
+{{{cabecalho}}}
+{{{lista}}}

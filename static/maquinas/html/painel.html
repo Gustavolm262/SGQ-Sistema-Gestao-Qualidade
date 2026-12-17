@@ -1,0 +1,14 @@
+<!--# painel -->
+<!-- Painel de Máquinas (função eqPainelV). Marcadores (HTML pronto): cartoes, emCurso, atraso, breve, dias, stock, avarias, meses. -->
+<div class="mq-cab"><h2>Painel</h2><p class="note">Situação da manutenção das máquinas ativas, a {{{hoje}}}.</p></div>
+<div class="mq-kpis">{{{cartoes}}}</div>
+{{{emCurso}}}
+<div class="mq-cols">
+ <section><h3>Intervenções preventivas em atraso</h3><p class="note">As mais atrasadas primeiro.</p>{{{atraso}}}</section>
+ <section><h3>A vencer nos próximos {{{dias}}} dias</h3><p class="note">Hoje e nos dias seguintes.</p>{{{breve}}}</section>
+</div>
+<div class="mq-cols">
+ <section><h3>Materiais com stock negativo</h3><p class="note">Materiais com mais saídas do que entradas (do mais negativo para o menos).</p>{{{stock}}}</section>
+ <section><h3>Avarias e reparações</h3><p class="note">Por máquina, nos últimos 90 dias.</p>{{{avarias}}}</section>
+</div>
+<section><h3>Intervenções concluídas por mês</h3><p class="note">Últimos 6 meses (intervenções preventivas e corretivas).</p>{{{meses}}}</section>

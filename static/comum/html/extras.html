@@ -1,0 +1,44 @@
+<!--# v-lis-2 -->
+<!-- extras (função vLis). Marcadores (HTML pronto): chave, LISTAS_ROT, linhas. -->
+<div class="lcard" data-lk="{{{chave}}}"><h2>{{{LISTAS_ROT}}}</h2>
+ <div class="lrows">{{{linhas}}}</div>
+ <div class="bar"><button type="button" class="s" data-ladd="{{{chave}}}">+ Adicionar</button></div></div>
+
+<!--# v-lis -->
+<!-- extras (função vLis). Marcadores (HTML pronto): keys. -->
+<div class="apar" id="lis"><p class="note">Os valores que aparecem nas listas de escolha de documentos e tarefas. Se mudar o nome de um valor, os registos que o usam acompanham. Os valores com 🔒 são usados pelo próprio programa e não se podem tirar nem renomear. O número mostra quantos registos usam o valor.</p>
+ <div class="lgrid">{{{keys}}}</div>
+ <div class="bar"><button class="p" id="lis-sv">Guardar listas</button><button class="s" id="lis-rs" title="Repõe os valores de origem">Repor valores de origem</button><span id="lis-m" class="note"></span></div></div>
+
+<!--# linha-lista -->
+<!-- extras (função linhaLista). Marcadores (HTML pronto): texto, fixo, usos, cadeadoOuApagar. -->
+<div class="lrow" data-orig="{{{texto}}}"><input value="{{{texto}}}" maxlength="60"{{{fixo}}} aria-label="Valor"><span class="note lrn" title="Registos que usam este valor">{{{usos}}}</span>{{{cadeadoOuApagar}}}<button type="button" class="s ico-x" data-lup title="Subir">↑</button><button type="button" class="s ico-x" data-ldn title="Descer">↓</button></div>
+
+<!--# v-lix -->
+<!-- extras (função vLix). Marcadores (HTML pronto): seletorSeccao, nItens, dias, botoesRestaurar, lista (a lista padrão, ver nucleo/lista), msgGuardada. -->
+<div class="bar">{{{seletorSeccao}}}<span class="note">{{{nItens}}} item(ns). Tudo o que se apaga (documentos, tarefas, equipamentos, anexos, fotos, comentários, materiais, normas, pessoas, perfis…) fica aqui e pode ser restaurado.</span><span class="sp"></span><label class="note">Apagar definitivamente após <input type="number" id="lx-dias" min="0" max="3650" value="{{{dias}}}" style="width:70px"> dias (0 = nunca)</label><button class="s" id="lx-sv">Guardar</button>{{{botoesRestaurar}}}</div>
+ {{{lista}}}<p id="lx-m" class="bad">{{{msgGuardada}}}</p>
+
+<!--# v-ses -->
+<!-- extras (função vSes). Marcadores (HTML pronto): nSessoes, nOnline, opcoesUtilizador, lista (a lista padrão, ver nucleo/lista). -->
+<div class="bar"><span class="note">{{{nSessoes}}} sessão(ões) ativa(s), <b>{{{nOnline}}} online agora</b> (atividade nos últimos 5 minutos). Encerrar uma sessão obriga essa pessoa a iniciar sessão de novo.</span><span class="sp"></span>
+ <select id="se-u" aria-label="Utilizador">{{{opcoesUtilizador}}}</select><button class="s" id="se-todas">Encerrar todas as sessões do utilizador</button><button class="s" id="se-in" title="Encerra as sessões sem atividade há mais de 1 hora (a sua não é encerrada)">Limpar inativas (+1 h)</button><button class="s" id="se-ra">Atualizar</button></div>
+ {{{lista}}}<p id="se-m" class="bad"></p>
+
+<!--# v-aud -->
+<!-- extras (função vAud). Marcadores (HTML pronto): pesquisa, opcoesSeccao, de, ate. -->
+<div class="bar" id="aud-f"><input id="au-q" type="search" placeholder="Pesquisar no registo…" value="{{{pesquisa}}}" style="min-width:200px"><select id="au-s" aria-label="Secção">{{{opcoesSeccao}}}</select><select id="au-u"><option value="">Todos os utilizadores</option></select><select id="au-e"><option value="">Todos os tipos de registo</option></select><select id="au-a"><option value="">Todas as ações</option></select>
+ <label class="note">de <input type="date" id="au-de" value="{{{de}}}"></label><label class="note">até <input type="date" id="au-ate" value="{{{ate}}}"></label><button class="s" id="au-lm" title="Volta à semana atual">Limpar</button><button class="s" id="aup">Atualizar</button></div><p class="note" style="margin:0 0 8px">Mostra por defeito só a semana atual (segunda a domingo). Para ver registos mais antigos, altere as datas «de» e «até».</p><div id="aud-res"><p class="note">A carregar…</p></div>
+
+<!--# buscar-aud -->
+<!-- extras (função buscarAud). Marcadores (HTML pronto): total, paginaTexto, linhas, pgBarra. A Auditoria pagina no servidor (o registo pode ter milhares de linhas), por isso só partilha o desenho da lista padrão: título fixo, rolagem só nas linhas, paginação por baixo. -->
+<p class="note">{{{total}}} registo(s){{{paginaTexto}}}.</p>
+ <div class="lp-w lp-sc"><table class="lp-tab"><thead><tr><th>Data e hora</th><th>Utilizador</th><th>Secção</th><th>Ação</th><th>Registo</th><th>Tabela</th><th>Detalhe</th></tr></thead><tbody>{{{linhas}}}</tbody></table></div><div id="lp-pg">{{{pgBarra}}}</div>
+
+<!--# lixeira-ver -->
+<!-- extras (função lixeiraVer). Marcadores (HTML pronto): titulo, tipoRegisto, por, data, campos, nFicheiros, ficheiros, nComentarios, comentarios, podeRest. -->
+<h2 style="margin-top:0">{{{titulo}}}</h2><p class="note" style="margin-top:0">{{{tipoRegisto}}} apagado(a) por <b>{{{por}}}</b> em {{{data}}}. Está só guardado na Reciclagem: nada disto aparece no resto do sistema até ser restaurado.</p>
+ <div class="lx-det"><h3>Dados</h3><div class="tw"><table>{{{campos}}}</table></div>
+ <h3>Anexos ({{{nFicheiros}}})</h3>{{{ficheiros}}}
+ <h3>Comentários ({{{nComentarios}}})</h3>{{{comentarios}}}</div>
+ <p id="lv-m" class="bad"></p><div class="bar" style="margin:16px 0 0"><button class="s" id="lv-cx">Fechar</button><span class="sp"></span>{{{podeRest}}}</div>

@@ -1,0 +1,16 @@
+# Linux (systemd): copie para /etc/systemd/system/sgi.service, ajuste os caminhos e:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now sgi
+[Unit]
+Description=SGQ - Sistema de gestao da qualidade
+After=network.target postgresql.service
+
+[Service]
+WorkingDirectory=/opt/sgi
+ExecStart=/usr/bin/python3 /opt/sgi/server.py --rede --sem-browser
+Restart=always
+User=sgi
+# a ligacao ao PostgreSQL vem do config.ini (ou descomente a linha seguinte)
+#Environment=SGI_DATABASE_URL=postgresql://sgi:SENHA@localhost:5432/sgi
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+# Dados e segredos: NUNCA enviar para o GitHub
+config.ini
+dados/
+*.db
+*.log
+.env
+
+# Gerados
+__pycache__/
+*.pyc
+Alteracoes.zip
+*.zip
+.pytest_cache/
+
+# Segredos e binários
+config.ini.bak
+*.bak
+*.exe
+*.pem
+*.key
+atualizacoes-geradas/

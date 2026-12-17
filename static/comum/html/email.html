@@ -1,0 +1,53 @@
+<!--# v-eml -->
+<!-- Configurações › E-mail (função vEmail). Marcadores: resumo (HTML: frase de estado), lista (HTML: lista padrão das contas), modulos (HTML: tabela «conta de cada módulo»), fila (HTML: estado da fila de envio). -->
+<div class="eml">
+  <p class="note" style="margin:0 0 10px">{{{resumo}}}</p>
+  <section class="mn-cartao"><h3>Contas de e-mail</h3>
+    <p class="note">Cada conta é um endereço que o programa usa para enviar avisos (por exemplo, o e-mail da Soldadura e o da Orçamentação). O programa só <b>envia</b> e-mail; não lê a caixa de entrada.</p>
+    {{{lista}}}
+  </section>
+  <section class="mn-cartao" id="eml-mod"><h3>E-mail por módulo</h3>
+    {{{modulos}}}
+  </section>
+  {{{fila}}}
+</div>
+
+<!--# eml-modulos -->
+<!-- Tabela «conta de cada módulo» (função emlModulos). Marcadores: todosMarca (« checked» ou vazio), todosOpcoes (HTML: <option> das contas), linhas (HTML: uma linha por módulo), url (HTML: campo do endereço do sistema), botao (HTML: botão Guardar ou vazio). -->
+<p class="note">Escolha a conta que cada módulo usa para enviar os seus avisos. Um módulo sem conta <b>não envia e-mail</b> (continua a avisar dentro do programa).</p>
+<label class="ck" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" data-f="usaTodos" data-emlc="todos"{{{todosMarca}}}> Usar a mesma conta para todos os módulos</label>
+<div class="f" id="eml-todos" style="max-width:420px"><label>Conta para todos os módulos<select data-f="todos">{{{todosOpcoes}}}</select></label></div>
+<div class="mn-w" style="margin-top:10px"><table class="mn-tab"><thead><tr><th>Módulo</th><th>Conta de e-mail</th><th>Envia como</th></tr></thead><tbody>{{{linhas}}}</tbody></table></div>
+<div class="f" style="max-width:640px;margin-top:12px">{{{url}}}</div>
+<div class="bar" style="margin-top:12px">{{{botao}}}</div>
+
+<!--# eml-fila -->
+<!-- Estado da fila de envio (função vEmail). Marcadores: pendentes, enviados, falhados (números), erros (HTML: lista dos últimos erros ou vazio). -->
+<section class="mn-cartao"><h3>Envios</h3>
+  <p class="note">Pendentes: <b>{{pendentes}}</b> · enviados nas últimas 24 h: <b>{{enviados}}</b> · falhados: <b>{{falhados}}</b>. Os e-mails seguem para as pessoas que têm e-mail na ficha (Pessoas).</p>
+  {{{erros}}}
+</section>
+
+<!--# edit-eml -->
+<!-- Janela de uma conta de e-mail (função emlAbrir). Marcadores: titulo, campos (HTML: formulário), ajuda (HTML: dicas do provedor), botaoApagar (HTML). -->
+<h2 style="margin-top:0">{{titulo}}</h2>
+<div class="f" id="eml-f">{{{campos}}}</div>
+<div class="note" style="margin-top:8px">{{{ajuda}}}</div>
+<p id="eml-em" class="bad"></p>
+<div class="f" style="margin-top:10px;max-width:520px"><label class="w">Enviar e-mail de teste para<input id="eml-para" type="email" placeholder="o seu e-mail"></label></div>
+<div class="bar" style="margin:12px 0 0"><button class="p" data-eml="guardar">Guardar</button><button class="s" data-eml="testar">Enviar e-mail de teste</button><button class="s" data-eml="fechar">Cancelar</button><span class="sp"></span>{{{botaoApagar}}}</div>
+
+<!--# emf -->
+<!-- Janela «Enviar por e-mail» (função emfAbrir), aberta pelo botão das fichas dos módulos. Marcadores: titulo, de (frase «Envia como …»), anexo (HTML: caixa «Anexar o PDF» ou a nota de que não há PDF), assunto, resumo (texto do resumo que segue). -->
+<h2 style="margin-top:0">Enviar por e-mail</h2>
+<p class="note" style="margin:0 0 8px">{{de}}</p>
+<p style="margin:0 0 4px"><b>Para *</b></p>
+<div class="emf-para" id="emf-para"><span id="emf-chips"></span><input id="emf-q" autocomplete="off" placeholder="Escreva um nome ou um e-mail e prima Enter" aria-label="Destinatários"></div>
+<div class="emf-sug" id="emf-sug" hidden></div>
+<p class="note" style="margin:4px 0 0">Escolha pessoas da lista (têm e-mail no cadastro) ou escreva outro endereço. Para tirar alguém, clique no ×.</p>
+{{{anexo}}}
+<div class="f" style="margin-top:8px"><label class="w">Assunto *<input id="emf-ass" maxlength="200" value="{{assunto}}"></label>
+<label class="w">Mensagem (opcional)<textarea id="emf-msg" rows="3" maxlength="5000" placeholder="Escreva aqui uma nota para quem vai receber."></textarea></label></div>
+<details style="margin-top:6px"><summary>O que segue no e-mail (resumo de «{{titulo}}»)</summary><pre class="emf-res">{{resumo}}</pre></details>
+<p id="emf-em" class="bad"></p>
+<div class="bar" style="margin:10px 0 0"><button class="p" data-emf-a="enviar">Enviar</button><button class="s" data-emf-a="fechar">Cancelar</button></div>

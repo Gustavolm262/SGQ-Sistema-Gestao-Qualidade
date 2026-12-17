@@ -1,0 +1,18 @@
+<!--# relatorio-conformidade -->
+<!-- Corpo do relatório de conformidade (a moldura com logótipo, título e rodapé vem de nucleo/impressao). Marcadores (HTML pronto): linhasNormas, detalheNormas. -->
+<style>
+ h2{font-size:14px;margin:18px 0 6px;border-bottom:2px solid #2f5d73;padding-bottom:3px;break-after:avoid}
+ table{border-collapse:collapse;width:100%;margin-bottom:6px}
+ th,td{border:1px solid #cfd8dc;padding:4px 6px;text-align:left;vertical-align:top}
+ th{background:#2f5d73;color:#fff;font-weight:600} tr{break-inside:avoid}
+ .n{text-align:right;white-space:nowrap} .s{font-weight:700;white-space:nowrap}
+ .b{display:inline-block;height:8px;background:#e3eaed;width:90px;vertical-align:middle;border-radius:4px;overflow:hidden}
+ .b i{display:block;height:100%;background:#2f7d4f}
+ .rod{margin-top:14px;color:#5b6b75;font-size:10px}
+ </style>
+ <h2>Resumo por norma</h2>
+ <table><tr><th>Norma</th><th class="n">Requisitos</th><th class="n">Com documento</th><th class="n">A criar</th><th class="n">Lacunas</th><th>Cobertura</th></tr>
+ {{{linhasNormas}}}</table>
+ {{{detalheNormas}}}
+ <div class="rod">Confirme sempre os pontos com o texto atual de cada norma.</div>
+

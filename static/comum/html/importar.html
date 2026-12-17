@@ -1,0 +1,50 @@
+<!--# importar-p1 -->
+<!-- importar (função importarP1). Marcadores (HTML pronto): entidade, chaveEntidade. -->
+<p>Escolha uma folha de Excel (.xlsx) com {{{entidade}}}. No passo seguinte indica-se o que cada coluna é, por isso o ficheiro <b>não precisa de seguir um formato fixo</b>.</p>
+  <div class="imp-caixa"><input type="file" id="imp-f" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div>
+  <p class="note" id="imp-msg"></p>
+  <div id="imp-ult"></div>
+  <hr><p><b>Não tem um ficheiro?</b> Descarregue o modelo com todos os campos possíveis. Os campos <b>obrigatórios estão marcados com *</b> e as restantes colunas são opcionais (pode apagar as que não precisar).</p>
+  <p><a class="btn-link" id="imp-modelo" href="/api/importar/modelo?entidade={{{chaveEntidade}}}" download>⬇ Descarregar modelo (.xlsx)</a></p>
+
+<!--# importar-p2 -->
+<!-- importar (função importarP2). Marcadores (HTML pronto): ficheiro, nLinhas, folhas, min, cab, linhas. -->
+<p class="note">Ficheiro: <b>{{{ficheiro}}}</b> — {{{nLinhas}}} linha(s) com dados.</p>
+  <div class="bar">{{{folhas}}}
+  <label>Os títulos das colunas estão na linha <input type="number" id="imp-cab" min="1" max="{{{min}}}" value="{{{cab}}}" style="width:4.5em"></label></div>
+  <div class="imp-tab"><table><thead><tr><th>Coluna do ficheiro</th><th>Exemplos</th><th>É este campo do programa</th></tr></thead><tbody>{{{linhas}}}</tbody></table></div>
+  <div id="imp-estado" class="imp-estado"></div>
+  <div class="bar"><button class="s" id="imp-volta">← Voltar</button><span class="sp"></span><button class="p" id="imp-seg">Continuar →</button></div>
+
+<!--# importar-rever -->
+<!-- importar (função importarRever). Marcadores (HTML pronto): selTodas, total, selOk, nOk, selAviso, aviso, selDup, dup, selErro, erro, botaoRejeitados, botaoValidarAvisos, pend, opcaoExistentes, opcaoComentario, opcaoAvisar, cabecalhos, linhas, notaLimite, novos, aImportar, importarOff. -->
+  <div class="imp-resumo">
+    <button class="imp-chip{{{selTodas}}}" data-f="">Todas <b>{{{total}}}</b></button>
+    <button class="imp-chip ok{{{selOk}}}" data-f="ok">OK <b>{{{nOk}}}</b></button>
+    <button class="imp-chip av{{{selAviso}}}" data-f="aviso">Com avisos <b>{{{aviso}}}</b></button>
+    <button class="imp-chip dup{{{selDup}}}" data-f="dup">Já existem <b>{{{dup}}}</b></button>
+    <button class="imp-chip er{{{selErro}}}" data-f="erro">Com erro <b>{{{erro}}}</b></button>
+    {{{botaoRejeitados}}}
+    {{{botaoValidarAvisos}}}
+  </div>
+  {{{pend}}}
+  <div class="bar imp-opc">
+    {{{opcaoExistentes}}}
+    {{{opcaoComentario}}}
+    {{{opcaoAvisar}}}
+  </div>
+  <div class="imp-tab"><table><thead><tr><th>Linha</th><th></th>{{{cabecalhos}}}<th>Observações</th></tr></thead><tbody>{{{linhas}}}</tbody></table>{{{notaLimite}}}</div>
+  <p>{{{novos}}}</p>
+  <div class="bar"><button class="s" id="imp-volta">← Colunas</button><span class="sp"></span><span class="note">{{{aImportar}}} registo(s) a criar</span><button class="p" id="imp-go"{{{importarOff}}}>Importar {{{aImportar}}}</button></div>
+
+<!--# importar-p4 -->
+<!-- importar (função importarP4). Marcadores (HTML pronto): criados, ignorados, erros, avisos, novos. -->
+<p class="imp-ok"><b>{{{criados}}}</b> registo(s) criado(s).</p>
+  <ul><li>{{{ignorados}}} já existia(m) e foram ignorados</li><li>{{{erros}}} com erro (não importados)</li><li>{{{avisos}}} importados com avisos</li>{{{novos}}}</ul>
+  <p class="note">A importação fica registada na Auditoria. Se algo não correr como esperado, use «Desfazer esta importação»: apaga só os registos criados agora (tudo ou nada). Mais tarde, a última importação de cada tipo também pode ser desfeita no ecrã «Importar».</p>
+  <div class="bar"><button class="s" id="imp-desfaz" title="Apaga os registos criados agora, como se a importação não tivesse acontecido">Desfazer esta importação</button><span class="sp"></span><button class="p" id="imp-fim">Fechar</button></div><p id="imp-desfaz-m" class="note" aria-live="polite"></p>
+
+<!--# importar-ultima -->
+<!-- importar (função impMostrarUltima). Marcadores (HTML escapado): quando, quem, ficheiro, n. -->
+<hr><p class="note">Última importação: <b>{{quando}}</b> por {{quem}} (ficheiro «{{ficheiro}}») — {{n}} registo(s) criado(s).</p>
+  <div class="bar"><button class="s" id="imp-ult-btn">Desfazer esta importação</button></div><p id="imp-ult-m" class="note" aria-live="polite"></p>

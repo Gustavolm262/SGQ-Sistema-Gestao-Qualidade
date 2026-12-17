@@ -1,0 +1,9 @@
+<!--# bloco -->
+<!-- colunas (função bloco). Marcadores (HTML pronto): fechar, opcoesCenarios, so, ord. -->
+{{{fechar}}}<h2 style="margin-top:0">Colunas da lista</h2>
+  <div class="bar" style="margin-top:0"><label class="note" for="cn-sel">Cenário</label><select id="cn-sel" aria-label="Cenários guardados" style="flex:1;min-width:150px"><option value="">— nenhum (escolha manual) —</option>{{{opcoesCenarios}}}</select><button class="s" id="cn-usar">Usar</button><button class="s" id="cn-novo" title="Guarda as colunas marcadas como um cenário com nome">＋ Novo cenário</button><button class="s" id="cn-del" title="Só quem fez o cenário (ou um administrador) o pode apagar">Apagar</button></div>
+  <div class="bar" id="cn-nv" hidden><input id="cn-nome" placeholder="Nome do novo cenário" maxlength="60" style="flex:1;min-width:200px"><button class="p" id="cn-gravar">Guardar cenário</button><button class="s" id="cn-nx">Cancelar</button></div>
+  <p class="note" style="margin:4px 0">Um cenário é um conjunto de colunas com nome: guarde o seu ou escolha um feito por outra pessoa. Abaixo, marque as colunas{{{so}}}.</p>
+  <div class="rm-colsel" style="max-height:38vh">{{{ord}}}</div>
+  <p id="em" class="bad"></p>
+  <div class="bar" style="margin-top:8px"><button class="p" id="cl-ok">Aplicar</button><button class="s" id="cl-rep">Repor o padrão</button><span class="sp"></span><button class="s" id="cl-x">Cancelar</button></div>

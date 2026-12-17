@@ -1,0 +1,13 @@
+<!--# painel -->
+<!-- Painel do RMM. Marcadores (HTML pronto): cabecalho, alerta, cartaoSujeitos, cartaoEmDia, cartaoAVencer, cartaoVencidos, cartaoNaoConformes, cartaoSemVerif, distribuicao, avisoRascunhos, padroesRisco, atencao, dias, aviso, qualidadeDados. -->
+{{{cabecalho}}}
+  {{{alerta}}}
+  <div class="rm-kpis">{{{cartaoSujeitos}}}{{{cartaoEmDia}}}{{{cartaoAVencer}}}{{{cartaoVencidos}}}{{{cartaoNaoConformes}}}{{{cartaoSemVerif}}}</div>
+  {{{distribuicao}}}
+  {{{avisoRascunhos}}}
+  <div class="rm-cols">
+   <section><h3>Precisam de atenção agora</h3><p class="note">Não podem ser usados até serem calibrados.</p>{{{atencao}}}</section>
+   <section><h3>A vencer nos próximos {{{dias}}} dias</h3><p class="note">Marque a verificação com antecedência.</p>{{{aviso}}}</section>
+  </div>
+  {{{padroesRisco}}}
+  {{{qualidadeDados}}}

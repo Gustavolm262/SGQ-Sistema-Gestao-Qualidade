@@ -1,0 +1,36 @@
+<!-- Janela da ficha de um registo (Não conformidades).
+     Marcadores: apagar (botão «Apagar» no topo, junto ao «?» e ao «×», ou vazio), titulo (texto), tipo (texto), cabecalho, aviso (registo histórico ou vazio), fases (botões das fases), corpo, botoes (HTML pronto). -->
+{{{apagar}}}<h2 style="margin-top:0">{{titulo}} <small class="note">{{tipo}}</small></h2>
+<div class="nc-fcab">{{{cabecalho}}}</div>
+{{{aviso}}}
+<div class="nc-fases" role="tablist">{{{fases}}}</div>
+<div class="nc-fcorpo">{{{corpo}}}</div>
+<div class="bar nc-fbar">
+ {{{botoes}}}
+</div>
+
+<!--# ficha-historico -->
+<!-- Fase «Histórico» da ficha. Marcador: linhas (HTML das linhas). -->
+<div class="tw"><table class="nc-tab"><thead><tr><th>Quando</th><th>Quem</th><th>O que mudou</th></tr></thead><tbody>{{{linhas}}}</tbody></table></div>
+
+<!--# ficha-linha -->
+<!-- Uma causa ou uma ação na ficha. Marcadores: nome (texto, «Causa 1»), estado (selo ou vazio), concluir (botão ou vazio), remover (botão ou vazio), campos (HTML dos campos). -->
+<div class="nc-linha"><div class="nc-linha-t"><b>{{nome}}</b>{{{estado}}}<span class="sp"></span>{{{concluir}}}{{{remover}}}</div><div class="nc-grid">{{{campos}}}</div></div>
+
+<!--# ficha-impressao -->
+<!-- Corpo da página de impressão / PDF de um registo (a moldura com logótipo, título e rodapé vem de nucleo/impressao). Marcadores: estado, custo (textos), blocos (HTML das fases). -->
+<style>
+h2{font-size:14px;margin:18px 0 6px;padding-bottom:3px;border-bottom:2px solid #444;text-transform:uppercase;letter-spacing:.04em;break-after:avoid}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}th{background:#f1f1f1;width:30%}table:has(tr:first-child th+th) th{width:auto}.m{color:#555}tr{break-inside:avoid}</style>
+<p class="m">Estado: <b>{{estado}}</b> · Custo total: {{custo}}</p>
+{{{blocos}}}
+
+<!--# apagar-conf -->
+<!-- Janela «Apagar registo» (confirmação antes de apagar). Marcadores: ref (texto), tipo (texto), nivelTxt (frase do nível de risco), motivos (HTML da lista <li>…), pedido (HTML: caixa para escrever a referência, ou vazio), aviso (HTML: nota sobre permissões, ou vazio), classeNivel (simples, atencao ou critico). -->
+<h3 class="nc-ap-t">🗑 Apagar o registo {{ref}} <small class="note">{{tipo}}</small></h3>
+<p class="nc-ap-n nc-ap-{{classeNivel}}">{{nivelTxt}}</p>
+{{{motivos}}}
+<p class="note">O registo (com causas, ações, departamentos e histórico) vai para <b>Administração › Reciclagem</b>, onde se pode restaurar. Fica lá o tempo definido em Configurações › Manutenção.</p>
+{{{aviso}}}{{{pedido}}}
+<div class="bar"><button type="button" class="p perigo" data-ok id="nc-ap-ok">Apagar registo</button><button type="button" class="s" data-no>Cancelar</button></div>
+

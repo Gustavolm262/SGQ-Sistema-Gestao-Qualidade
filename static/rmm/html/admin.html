@@ -1,0 +1,25 @@
+<!--# pessoas -->
+<!-- Administração › Pessoas. Marcadores (HTML pronto): botoes, linhas. -->
+<p class="note">Estes nomes estão nos RMMs e nas verificações só como <b>texto</b> (vieram do RMM antigo ou do Excel). Escolha a pessoa que corresponde a cada um; ficam ligados ao cadastro e passam a acompanhar o nome e o setor da pessoa. Se a pessoa ainda não existe, crie-a em <b>Configurações › Pessoas</b> e volte aqui.</p>
+  {{{botoes}}}
+  <div class="tw rm-tw rm-tw-pe"><table class="rm-tab"><thead><tr><th>Nome no registo</th><th>RMMs</th><th>Verificações</th><th>Pessoa do cadastro</th></tr></thead><tbody id="rm-lig">
+  {{{linhas}}}</tbody></table></div>
+
+<!--# resumo-dia -->
+<!-- Janela «Resumo do dia». Marcadores (HTML pronto): nRmm, plural, destinatarios, texto. -->
+<h2>Resumo do dia ({{{nRmm}}} RMM{{{plural}}} com alerta)</h2><p class="note">Recebem o resumo completo: {{{destinatarios}}}.</p><pre class="rm-pre">{{{texto}}}</pre><div class="bar rm-fim"><span class="sp"></span><button class="s" data-rm="fechar">Fechar</button></div>
+
+<!--# alertas -->
+<!-- Administração › Prazos e avisos. Marcadores (HTML pronto): campoAviso, campoUrgente, campoRever, alertasAtivos, desativar, ultimoAlerta, botoesGuardar. -->
+<div class="rm-cartao"><h3>Prazos e avisos</h3><p class="note">Os avisos aparecem nas <b>Notificações</b> (o sino), uma vez por dia: o resumo completo para quem edita o RMM e, para cada detentor, o resumo das suas próprias peças.</p>
+  <div class="f" id="rm-fcfg">{{{campoAviso}}}{{{campoUrgente}}}
+   {{{campoRever}}}
+   <label class="chk rm-chk"><input type="checkbox" data-f="alertasAtivos" {{{alertasAtivos}}}{{{desativar}}}> Criar os avisos diários automaticamente</label></div>
+  <p class="note">{{{ultimoAlerta}}}</p>
+  {{{botoesGuardar}}}</div>
+
+<!--# admin -->
+<!-- Administração do RMM: cabeçalho, abas e conteúdo. Marcadores (HTML pronto): cabecalho, abas, corpo. -->
+{{{cabecalho}}}
+  <div class="subnav" role="tablist">{{{abas}}}</div>
+  <div id="rm-ad">{{{corpo}}}</div>

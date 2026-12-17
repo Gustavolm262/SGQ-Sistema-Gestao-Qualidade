@@ -1,0 +1,19 @@
+/* build:4 */
+/* Auditorias — estilos próprios (prefixo «aut-»). O resto vem de comum/css/mod-novo.css. */
+.aut-bar { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+.aut-bar i { display: block; height: 100%; background: var(--accent, #2563eb); }
+.aut-tl { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.aut-tl div { background: var(--panel2, #eef2f8); border-radius: 6px; padding: 6px 8px; font-size: 12px; max-width: 230px; }
+.aut-ano { font-weight: 700; margin: 10px 0 4px; }
+.aut-txt { max-width: 520px; white-space: normal; }
+.aut-al { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.aut-al li { line-height: 1.5; }
+.aut-sec { margin-top: 14px; }
+.aut-txt-b { margin: 0 0 16px; }
+.aut-txt-b textarea { width: 100%; }
+.aut-ac { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; white-space: nowrap; } /* Editar e Apagar sempre lado a lado, em todas as listas */
+.aut-ac button { margin: 0; white-space: nowrap; }
+.aut-anx-l { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 8px; } /* envio de anexos numa só linha, compacto */
+.aut-anx-l > label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.aut-anx-l > label:first-child { flex: 1 1 220px; }
+.aut-anx-l .drop { min-height: 34px; }

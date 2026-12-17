@@ -1,0 +1,53 @@
+<!--# planeamento -->
+<!-- Aba «Planeamento»: botões de vista, a vista escolhida e a lista das tarefas periódicas dos próximos 60 dias.
+     Marcadores: botoes (Nova tarefa e Importar, fora da lista; Lista/Calendário/Por área), vista (HTML da vista escolhida: a lista padrão, o calendário ou o quadro por área), periodicas (secção das tarefas periódicas, HTML pronto; vazio na lista, onde são uma aba). -->
+<div class="bar">{{{botoes}}}</div>
+{{{vista}}}
+{{{periodicas}}}
+
+<!--# plan-periodicas -->
+<!-- Tarefas periódicas dos próximos 60 dias (por baixo do calendário e do quadro por área). Marcador: linhas (<tr>). -->
+<h2>Tarefas periódicas (próximos 60 dias)</h2>
+<div class="tw"><table><tr><th>Tarefa</th><th>Responsável</th><th>Data prevista</th></tr>{{{linhas}}}</table></div>
+
+<!--# plan-mes -->
+<!-- Navegação por mês (Lista e Calendário). Marcadores: mes (ex.: «novembro de 2026»), contagem (ex.: «3 tarefas»), dica (frase do calendário ou vazia), filtros (barra de filtros do calendário ou vazia). -->
+<div class="bar"><button class="s" id="cm-prev" aria-label="Mês anterior">←</button><b style="min-width:150px;text-align:center">{{mes}}</b><button class="s" id="cm-next" aria-label="Mês seguinte">→</button><button class="s" id="cm-hoje">Mês atual</button><span class="sp"></span><span class="note">{{contagem}} neste mês.{{dica}}</span></div>{{{filtros}}}
+
+<!--# plan-filtros-cal -->
+<!-- Filtros do calendário. Marcadores: optEstado, optSetor, optResp (<option>), limparOff (' disabled' ou vazio). -->
+<div class="gfil" style="margin-bottom:8px">
+ <select data-cf="est" aria-label="Estado">{{{optEstado}}}</select>
+ <select data-cf="area" aria-label="Setor">{{{optSetor}}}</select>
+ <select data-cf="resp" aria-label="Responsável">{{{optResp}}}</select>
+ <button class="s" id="cf-limpar"{{{limparOff}}}>Limpar filtros</button></div>
+
+<!--# plan-dia -->
+<!-- Janela das tarefas de um dia do calendário. Marcadores: dia (data), conteudo (tabela das tarefas ou frase «sem tarefas», em HTML). -->
+<h2 style="margin-top:0">Tarefas de {{dia}}</h2>{{{conteudo}}}
+<div class="bar" style="margin:16px 0 0"><button class="p" id="dn">Nova tarefa neste dia</button><button class="s" id="cx">Fechar</button></div>
+
+<!--# plan-painel -->
+<!-- Planeamento › vista «Por área» (quadro de tarefas por setor ou responsável).
+     Marcadores: optSetorSel/optRespSel (' selected' ou vazio), grupo (título da 1.ª coluna), colunas (<th> dos estados), linhas (<tr>), totais (células do total, HTML), total (n.º total de tarefas). -->
+<div class="bar"><label>Agrupar por <select id="pp-agr"><option value="area"{{{optSetorSel}}}>Setor</option><option value="resp"{{{optRespSel}}}>Responsável</option></select></label><span class="sp"></span><button class="s" id="pp-exp">Exportar para Excel</button></div>
+<div class="tw"><table class="pp-table"><tr><th>{{grupo}}</th>{{{colunas}}}<th class="n">Total</th><th>Concluídas</th></tr>
+{{{linhas}}}
+<tr class="tot"><td><b>Total</b></td>{{{totais}}}<td class="n"><b>{{total}}</b></td><td></td></tr></table></div>
+<p class="note">«Em atraso» são as tarefas não concluídas com o prazo já passado (também contadas no seu estado). Clique num número para ver essas tarefas na vista Geral.</p>
+
+<!--# tarefa-form -->
+<!-- Janela «Nova tarefa» / «Editar tarefa».
+     Marcadores: titulo, camposTarefa (tarefa, tipo, setor — HTML), camposResponsavel (responsável, prazo, estado, periodicidade — HTML), comentarios (texto inicial da zona de comentários),
+     novoComentario (caixa para comentar, vazia numa tarefa nova), serie (frase de tarefa automática ou vazia), auditoria (frase «criado por…» ou vazia), apagar (botão ou vazio). -->
+<h2 style="margin-top:0">{{titulo}}</h2><div class="f">
+{{{camposTarefa}}}
+<div class="w" id="b3box"><label>Documentos ligados (pode escolher vários)<select id="b3"></select></label><div id="b3chips" class="chips"></div><div id="b3files"></div></div>
+{{{camposResponsavel}}}
+<p class="note w" id="nrep" style="margin:0"></p></div>
+<h2>Comentários</h2><div id="tcm">{{{comentarios}}}</div>
+{{{novoComentario}}}
+<h2>Anexos da tarefa</h2><div id="tfl"></div><input type="file" id="tfu" multiple><p class="note">Evidências, relatórios, fotografias… (qualquer tipo de ficheiro). Ficam guardados na base de dados.</p>
+{{{serie}}}
+{{{auditoria}}}
+<div class="bar" style="margin:16px 0 0"><button class="p" id="sv">Guardar</button><button class="s" id="cx">Cancelar</button><span class="sp"></span>{{{apagar}}}</div>

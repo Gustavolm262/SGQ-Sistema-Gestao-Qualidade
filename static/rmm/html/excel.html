@@ -1,0 +1,32 @@
+<!--# importar-passo3 -->
+<!-- Importar de Excel › passo 3 (conferir). Marcadores (HTML pronto): ficheiro, passos, folha, nLinhas, chipNovas, chipAtualizadas, chipExistiam, chipAvisos, chipErros, soNovos, linhas, botaoOff, botaoRotulo. -->
+<h2>Conferir: {{{ficheiro}}}</h2>{{{passos}}}
+  <p class="note">Folha «{{{folha}}}» · {{{nLinhas}}} linhas lidas. Ainda <b>nada foi gravado</b>.</p>
+  <div class="rm-xlres">{{{chipNovas}}}{{{chipAtualizadas}}}{{{chipExistiam}}}{{{chipAvisos}}}{{{chipErros}}}</div>
+  <label class="chk rm-chk"><input type="checkbox" data-rmc="xlSo" {{{soNovos}}}> mostrar só avisos e erros</label>
+  <div class="tw rm-xltab"><table class="rm-tab"><thead><tr><th>Linha</th><th>Código / nome</th><th>Resultado</th><th>Notas</th></tr></thead><tbody>
+  {{{linhas}}}</tbody></table></div>
+  <div class="bar rm-fim"><button class="p" data-rm="xlGravar" {{{botaoOff}}}>{{{botaoRotulo}}}</button><button class="s" data-rm="xlOutro">Escolher outro ficheiro</button><button class="s" data-rm="fechar">Cancelar</button></div>
+
+<!--# importar-passo2 -->
+<!-- Importar de Excel › passo 2 (colunas). Marcadores (HTML pronto): entidade, passos, ficheiro, nLinhasDados, filtroFolha, nAmostra, linhaCab, linhas, maisColunas, estadoCols, botaoOff. -->
+<h2>Importar {{{entidade}}} de Excel</h2>{{{passos}}}
+  <p class="note">Ficheiro: <b>{{{ficheiro}}}</b> — {{{nLinhasDados}}} linha(s) com dados.</p>
+  <div class="bar">{{{filtroFolha}}}
+  <label>Os títulos das colunas estão na linha <input type="number" min="1" max="{{{nAmostra}}}" value="{{{linhaCab}}}" style="width:4.5em" data-rmc="xlCab"></label></div>
+  <div class="imp-tab"><table><thead><tr><th>Coluna do ficheiro</th><th>Exemplos</th><th>É este campo do programa</th><th></th></tr></thead><tbody>{{{linhas}}}</tbody></table></div>
+  {{{maisColunas}}}
+  <div id="rm-xl-estado">{{{estadoCols}}}</div>
+  <div class="bar rm-fim"><button class="s" data-rm="xlOutro">← Voltar</button><span class="sp"></span><button class="p" data-rm="xlSeguir" {{{botaoOff}}}>Continuar →</button></div>
+
+<!--# importar-passo1 -->
+<!-- Importar de Excel › passo 1 (ficheiro). Marcadores (HTML pronto): entidade, ent, opcaoExistentes, aviso, entrada. -->
+<h2>Importar {{{entidade}}} de Excel</h2>
+  <ol class="rm-passos"><li><b>Descarregue o modelo</b> e preencha-o (uma linha por registo; as colunas com * são obrigatórias). <a href="/api/rmm/excel/modelo?entidade={{{ent}}}" download><button class="s">Descarregar modelo Excel</button></a></li>
+  <li><b>Escolha o ficheiro</b> preenchido (.xlsx). Pode ser também uma folha sua: no passo seguinte indica-se o que cada coluna é.</li>
+  <li><b>Associe as colunas</b> aos campos do programa (já vem sugerido).</li>
+  <li><b>Confira</b> o que vai acontecer e confirme. Só aí é gravado.</li></ol>
+  {{{opcaoExistentes}}}
+  {{{aviso}}}
+  {{{entrada}}}
+  <div class="bar rm-fim"><span class="sp"></span><button class="s" data-rm="fechar">Cancelar</button></div>

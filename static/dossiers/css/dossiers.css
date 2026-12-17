@@ -1,0 +1,27 @@
+/* build:2 */
+/* Dossiers — estilos próprios (prefixo «dos-»). O resto vem de comum/css/mod-novo.css. */
+.dos-f { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.dos-cap { border: 1px solid var(--line); border-left: 5px solid #b1835f; border-radius: 8px; padding: 10px 12px; margin: 10px 0; background: var(--panel); }
+.dos-cap.off, .dos-it.off { opacity: .5; }
+.dos-lin { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.dos-lin input[type=text] { flex: 1; min-width: 0; }
+.dos-n { color: #b1835f; font-weight: 700; min-width: 46px; font-variant-numeric: tabular-nums; }
+.dos-cap > .dos-lin .dos-n { font-size: 18px; }
+.dos-it { border-top: 1px solid var(--line); padding: 8px 0 6px; margin-top: 6px; }
+.dos-it.l2 { margin-left: 26px; }
+.dos-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0 0 52px; }
+.dos-sub input { font-size: 12px; }
+.dos-docs { margin: 8px 0 0 52px; border: 1.5px dashed var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+.dos-docs.hov { border-color: #b1835f; background: color-mix(in srgb, #b1835f 10%, var(--panel)); }
+.dos-fich { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 2px 0; }
+.dos-fich a { text-decoration: none; }
+.dos-mini { padding: 2px 8px; font-size: 12px; }
+.dos-msg { font-size: 13px; margin: 8px 0; min-height: 18px; }
+.dos-sub input, .dos-lin input[type=text] { min-width: 0; }
+@media (max-width: 700px) {
+  .dos-sub { grid-template-columns: 1fr; margin-left: 0; }
+  .dos-docs { margin-left: 0; }
+}
+.dos-topo { position: sticky; top: 0; z-index: 5; background: var(--bg, #eceff1); padding: 8px 0; margin-bottom: 6px; }
+.dos-topo:empty { display: none; }
+.dos-novo { box-shadow: 0 0 0 3px var(--acc); transition: box-shadow .4s; } /* o capítulo ou item acabado de acrescentar */

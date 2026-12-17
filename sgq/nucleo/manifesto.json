@@ -1,0 +1,446 @@
+{
+"static/ambiente/js/ambiente.js": {
+"b": 1,
+"h": "6f5415710b889c1e"
+},
+"static/auditorias/js/auditorias.js": {
+"b": 8,
+"h": "e5f53d13a887be51"
+},
+"static/auditorias/js/aut-listas.js": {
+"b": 5,
+"h": "0c5a7ba66fac3e63"
+},
+"static/capa/js/capa.js": {
+"b": 26,
+"h": "65e00b6473f5af70"
+},
+"static/capa/js/resumo-geral.js": {
+"b": 3,
+"h": "cfa3f40338a7d445"
+},
+"static/comum/js/acesso-registo.js": {
+"b": 1,
+"h": "984438701df8c9d6"
+},
+"static/comum/js/acessos-relatorio.js": {
+"b": 1,
+"h": "12559dc5678c4ac4"
+},
+"static/comum/js/aparencia.js": {
+"b": 16,
+"h": "b53cc7fc23036cf7"
+},
+"static/comum/js/auditoria.js": {
+"b": 8,
+"h": "fcdd6d1f4446f75c"
+},
+"static/comum/js/base-dados.js": {
+"b": 2,
+"h": "960c4a034476b5c4"
+},
+"static/comum/js/definicoes-copias.js": {
+"b": 1,
+"h": "3da1ab1a5960e9f0"
+},
+"static/comum/js/definicoes.js": {
+"b": 53,
+"h": "d131d04e80e8754d"
+},
+"static/comum/js/diagnostico.js": {
+"b": 26,
+"h": "eaa272d0e3050da5"
+},
+"static/comum/js/email.js": {
+"b": 1,
+"h": "63a36773ed9a6a39"
+},
+"static/comum/js/enviar-email.js": {
+"b": 3,
+"h": "9bd5f6b904f0d603"
+},
+"static/comum/js/extras.js": {
+"b": 27,
+"h": "2acaf33cba5a242f"
+},
+"static/comum/js/ferramentas-suporte.js": {
+"b": 3,
+"h": "c57db2be3694df21"
+},
+"static/comum/js/importar.js": {
+"b": 10,
+"h": "453dbe90c2f29459"
+},
+"static/comum/js/ligacao-bd.js": {
+"b": 1,
+"h": "8bb0bcf00ab6818b"
+},
+"static/comum/js/mod-novo.js": {
+"b": 1,
+"h": "5c2d7f55ae8e7db0"
+},
+"static/comum/js/notificacoes.js": {
+"b": 5,
+"h": "452f84dbe90b7b73"
+},
+"static/comum/js/pessoas.js": {
+"b": 18,
+"h": "19352b19d7ddffe7"
+},
+"static/comum/js/relatorio.js": {
+"b": 1,
+"h": "9c51e50e53b74530"
+},
+"static/comum/js/setores.js": {
+"b": 10,
+"h": "b6395b253b1da153"
+},
+"static/comum/js/utilizadores.js": {
+"b": 5,
+"h": "a5f72e4cd21446fa"
+},
+"static/documental/js/dados-exemplo.js": {
+"b": 1,
+"h": "364a550f85cf28e4"
+},
+"static/documental/js/documentos-versoes.js": {
+"b": 1,
+"h": "f55d2d1f1f6835ce"
+},
+"static/documental/js/documentos.js": {
+"b": 14,
+"h": "76caf3c405f7100b"
+},
+"static/documental/js/massa.js": {
+"b": 2,
+"h": "b61a9f3a3383c05e"
+},
+"static/documental/js/matriz.js": {
+"b": 2,
+"h": "3c715db9f500a956"
+},
+"static/documental/js/normas.js": {
+"b": 4,
+"h": "be5296ae79830090"
+},
+"static/documental/js/painel.js": {
+"b": 2,
+"h": "a71ceebc175a325e"
+},
+"static/documental/js/planeamento.js": {
+"b": 10,
+"h": "f0f482dd8d2a39a9"
+},
+"static/documental/js/resumo.js": {
+"b": 5,
+"h": "68a420bb7e2bdee8"
+},
+"static/dossiers/js/dos-indice.js": {
+"b": 3,
+"h": "981f8235776b9efc"
+},
+"static/dossiers/js/dossiers.js": {
+"b": 5,
+"h": "f3c798d5928fdd06"
+},
+"static/estrategica/js/estrategica.js": {
+"b": 7,
+"h": "b1a061e529ffb70e"
+},
+"static/estrategica/js/ge-admin.js": {
+"b": 7,
+"h": "ca7cce01c18ae4a8"
+},
+"static/estrategica/js/ge-dados.js": {
+"b": 5,
+"h": "ba184a820932d28d"
+},
+"static/estrategica/js/ge-evolucao.js": {
+"b": 2,
+"h": "f153af4b5d8dd381"
+},
+"static/estrategica/js/ge-indicadores.js": {
+"b": 5,
+"h": "eea7c7dd6af04e9c"
+},
+"static/estrategica/js/ge-painel.js": {
+"b": 5,
+"h": "eb28428cde402e6e"
+},
+"static/estrategica/js/ge-revisao.js": {
+"b": 2,
+"h": "90189d2c793ae02b"
+},
+"static/estrategica/js/ge-riscos.js": {
+"b": 5,
+"h": "cc2f15d6958ed23e"
+},
+"static/maquinas/js/codigos.js": {
+"b": 1,
+"h": "7ccd52afcf4c5ffd"
+},
+"static/maquinas/js/equip-cad-acoes.js": {
+"b": 10,
+"h": "f3424a32712f8e16"
+},
+"static/maquinas/js/equip-cadastros.js": {
+"b": 29,
+"h": "58794b04b3779b3d"
+},
+"static/maquinas/js/equip-compras.js": {
+"b": 2,
+"h": "8eee435663ef96bf"
+},
+"static/maquinas/js/equip-designer-eventos.js": {
+"b": 1,
+"h": "17fe591582b9ab5d"
+},
+"static/maquinas/js/equip-designer-imagens.js": {
+"b": 1,
+"h": "fbfefac4f4572f41"
+},
+"static/maquinas/js/equip-designer.js": {
+"b": 7,
+"h": "f494511e08d32151"
+},
+"static/maquinas/js/equip-eventos.js": {
+"b": 4,
+"h": "d65064d2b8eed9dd"
+},
+"static/maquinas/js/equip-gerar.js": {
+"b": 2,
+"h": "90c7ed977073361e"
+},
+"static/maquinas/js/equip-historico.js": {
+"b": 1,
+"h": "19fad69c7385b275"
+},
+"static/maquinas/js/equip-janelas.js": {
+"b": 16,
+"h": "8a62eaff2f47bb6d"
+},
+"static/maquinas/js/equip-painel.js": {
+"b": 7,
+"h": "f2ce5cef9c4f6cea"
+},
+"static/maquinas/js/equip-relatorios.js": {
+"b": 7,
+"h": "74ce11d47cfe8ee7"
+},
+"static/maquinas/js/equip-stock.js": {
+"b": 6,
+"h": "321c67e88f3b814a"
+},
+"static/maquinas/js/equipamentos.js": {
+"b": 31,
+"h": "217413fd3578e6f1"
+},
+"static/maquinas/js/qr-ligacao.js": {
+"b": 6,
+"h": "4f5a482382e8d02f"
+},
+"static/nc/js/nc-base.js": {
+"b": 7,
+"h": "e787549c2fc150da"
+},
+"static/nc/js/nc-config.js": {
+"b": 8,
+"h": "8e866452bb20f7e9"
+},
+"static/nc/js/nc-ficha.js": {
+"b": 13,
+"h": "4b62495a7f348227"
+},
+"static/nc/js/nc-gravar.js": {
+"b": 1,
+"h": "7c1904200cc29b97"
+},
+"static/nc/js/nc-imprimir.js": {
+"b": 1,
+"h": "3ee509f0680b1fb7"
+},
+"static/nc/js/nc-painel.js": {
+"b": 5,
+"h": "80e0ca33cfca252f"
+},
+"static/nc/js/nc-registos.js": {
+"b": 10,
+"h": "5107c8f25a764acc"
+},
+"static/nucleo/js/ajuda-guia.js": {
+"b": 5,
+"h": "2eba0f0740ca4efc"
+},
+"static/nucleo/js/ajuda-topicos.js": {
+"b": 14,
+"h": "bde11d082bb7ba75"
+},
+"static/nucleo/js/ajuda.js": {
+"b": 29,
+"h": "5117da915946d85f"
+},
+"static/nucleo/js/anexos.js": {
+"b": 1,
+"h": "aab040b5922fe4b9"
+},
+"static/nucleo/js/arranque.js": {
+"b": 3,
+"h": "400a1fa11f624458"
+},
+"static/nucleo/js/autenticacao.js": {
+"b": 4,
+"h": "2e2184bd2489e788"
+},
+"static/nucleo/js/colunas.js": {
+"b": 7,
+"h": "fd5bacf2259132af"
+},
+"static/nucleo/js/config.js": {
+"b": 262,
+"h": "7697b6e4bfee381b"
+},
+"static/nucleo/js/dados.js": {
+"b": 3,
+"h": "d0be6e8a4a32ad3d"
+},
+"static/nucleo/js/dicas.js": {
+"b": 1,
+"h": "f6e105d6a24f0cab"
+},
+"static/nucleo/js/erros.js": {
+"b": 3,
+"h": "a3d73c602e2b09a0"
+},
+"static/nucleo/js/exportar.js": {
+"b": 2,
+"h": "e1704c15e0a806a3"
+},
+"static/nucleo/js/impressao.js": {
+"b": 1,
+"h": "901e152127ef3737"
+},
+"static/nucleo/js/lateral.js": {
+"b": 12,
+"h": "c3d0070b9868ea38"
+},
+"static/nucleo/js/lista-padrao.js": {
+"b": 13,
+"h": "5bbe180283f2280a"
+},
+"static/nucleo/js/melhorias.js": {
+"b": 9,
+"h": "5a6f57c3191a1707"
+},
+"static/nucleo/js/modelos.js": {
+"b": 2,
+"h": "9a3ab9e379be3a41"
+},
+"static/nucleo/js/movel.js": {
+"b": 2,
+"h": "1432b08a7e0c7ef8"
+},
+"static/nucleo/js/navegacao.js": {
+"b": 54,
+"h": "dbc8e260ddcad8b4"
+},
+"static/nucleo/js/paginacao.js": {
+"b": 1,
+"h": "8aa0e0c20a423ca4"
+},
+"static/nucleo/js/textos.js": {
+"b": 5,
+"h": "217bfeac930f9078"
+},
+"static/nucleo/js/utilitarios.js": {
+"b": 6,
+"h": "f1e45f5852de2f2c"
+},
+"static/obras/js/obras.js": {
+"b": 1,
+"h": "a39286ebc41a8971"
+},
+"static/orcamentacao/js/orc-calc.js": {
+"b": 2,
+"h": "02b9bd6b7d71856a"
+},
+"static/orcamentacao/js/orc-custos.js": {
+"b": 6,
+"h": "e8b1906e3dc87fa7"
+},
+"static/orcamentacao/js/orc-lista.js": {
+"b": 12,
+"h": "cbc24030d109ffac"
+},
+"static/orcamentacao/js/orc-param.js": {
+"b": 1,
+"h": "c2130117c9bb13f0"
+},
+"static/orcamentacao/js/orcamentacao.js": {
+"b": 4,
+"h": "da01bf6aa73c3867"
+},
+"static/rh/js/rh.js": {
+"b": 1,
+"h": "18073526441b2f66"
+},
+"static/rmm/js/rmm-admin.js": {
+"b": 12,
+"h": "22a147a05ec64002"
+},
+"static/rmm/js/rmm-base.js": {
+"b": 16,
+"h": "8d156e4fbc2581e9"
+},
+"static/rmm/js/rmm-calib.js": {
+"b": 22,
+"h": "498a68222d40ac4d"
+},
+"static/rmm/js/rmm-criterios.js": {
+"b": 15,
+"h": "eedaf866ff5110d3"
+},
+"static/rmm/js/rmm-equip.js": {
+"b": 29,
+"h": "c82f911ef3accc31"
+},
+"static/rmm/js/rmm-excel.js": {
+"b": 6,
+"h": "9ebee94b42f0eec9"
+},
+"static/soldadura/js/sol-admin.js": {
+"b": 17,
+"h": "836414891cdd5f32"
+},
+"static/soldadura/js/sol-base.js": {
+"b": 25,
+"h": "217905607a6adb77"
+},
+"static/soldadura/js/sol-cad-imagens.js": {
+"b": 3,
+"h": "4edacfaa647821f6"
+},
+"static/soldadura/js/sol-cert.js": {
+"b": 33,
+"h": "adc01a40853e61e5"
+},
+"static/soldadura/js/sol-eps.js": {
+"b": 3,
+"h": "1797fa8dffdc1e6e"
+},
+"static/soldadura/js/sol-imagens.js": {
+"b": 2,
+"h": "7d1ef7e9f41103cf"
+},
+"static/soldadura/js/sol-lista.js": {
+"b": 18,
+"h": "0045caf3e461fef7"
+},
+"static/soldadura/js/sol-validacoes.js": {
+"b": 8,
+"h": "bc88f498f46fdceb"
+},
+"static/soldadura/js/soldadura.js": {
+"b": 1,
+"h": "a8344bdb16fd8ecc"
+}
+}

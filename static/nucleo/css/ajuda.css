@@ -1,0 +1,64 @@
+/* Núcleo — ajuda e guia passo a passo. */
+
+.aj-topo { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+
+.aj-topo .sp { flex: 1; }
+
+.aj-topo input[type=search] { min-width: 200px; flex: 0 1 280px; }
+
+.aj-corpo { display: grid; grid-template-columns: 250px 1fr; flex: 1; min-height: 0; }
+
+.aj-idx { display: block; overflow-y: auto; padding: 8px; border-right: 1px solid var(--line); background: var(--soft); }
+
+.aj-g { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--acc); background: var(--panel); border-left: 4px solid var(--acc); border-radius: 4px; padding: 7px 10px; margin: 16px 0 6px; }
+
+.aj-g:first-child { margin-top: 4px; }
+
+.aj-i { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; }
+
+.aj-i:hover { background: var(--panel); }
+
+.aj-i.on { background: var(--acc); color: var(--onacc); }
+
+.aj-cont { overflow-y: auto; padding: 18px 24px 28px; outline: none; line-height: 1.5; }
+
+.aj-cont h2 { margin: 0 0 6px; }
+
+.aj-cont h3 { margin: 20px 0 6px; font-size: 15px; }
+
+.aj-cont .aj-r { font-size: 15px; margin: 0 0 4px; }
+
+.aj-cont ul, .aj-cont ol { margin: 6px 0; padding-left: 22px; }
+
+.aj-cont li { margin: 3px 0; }
+
+.aj-d { margin-top: 18px; padding: 10px 14px; background: var(--soft); border-left: 3px solid var(--acc); border-radius: 6px; font-size: 14px; }
+
+.aj-d ul { margin: 4px 0 0; }
+
+@media (max-width: 700px) {
+  .aj-corpo { grid-template-columns: 1fr; grid-template-rows: 150px 1fr; }
+  .aj-idx { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+
+.guia-bloq { position: fixed; inset: 0; }
+
+.guia-dim { position: fixed; inset: 0; background: rgba(0, 0, 0, .55); pointer-events: none; }
+
+.guia-foco { position: fixed; border-radius: 10px; outline: 3px solid var(--acc); pointer-events: none; }
+
+.guia-cartao { position: fixed; width: min(400px, calc(100vw - 24px)); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); outline: none; ; overflow-y: auto; box-sizing: border-box }
+
+.guia-cartao h3 { margin: 4px 0 6px; font-size: 17px; }
+
+.guia-cartao p { margin: 0 0 12px; line-height: 1.5; font-size: 14px; }
+
+.guia-n { font-size: 12px; color: var(--mut); }
+
+.guia-bar { display: flex; gap: 8px; align-items: center; }
+
+.guia-bar .sp { flex: 1; }
+
+.guia-bar button { white-space: nowrap; flex: none; }
+
+.aj-foco { background: var(--soft); border-left: 4px solid var(--acc); padding-left: 8px; }

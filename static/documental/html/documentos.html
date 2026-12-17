@@ -1,0 +1,27 @@
+<!--# documentos -->
+<!-- Aba «Documentos»: a lista padrão (ver nucleo/lista). Marcador: lista (HTML da lista, pronto). -->
+{{{lista}}}
+
+<!--# documento-form -->
+<!-- Janela «Novo documento» / ficha do documento.
+     Marcadores: titulo, campos (código, título, tipo, responsável, versão, estado, datas — já em HTML), requisitos (painéis por norma),
+     versoes (secção das versões dos ficheiros), auditoria (frase «criado por…», vazia num documento novo), apagar (botão Apagar, vazio num documento novo). -->
+<h2 style="margin-top:0">{{titulo}}</h2><div class="f">
+{{{campos}}}
+</div>
+<h2>Ficheiros</h2><div id="fl"></div><div id="fs" class="note"></div><input type="file" id="fu" multiple><p class="note">Aceita qualquer tipo de ficheiro (Word, Excel, PDF, imagens...). Ficam guardados dentro da base de dados.</p>
+<h2>Requisitos a que responde</h2>
+<input type="search" id="rqf" placeholder="Filtrar requisitos (ex.: calibração, 7.1.5)…" aria-label="Filtrar requisitos" autocomplete="off">
+{{{requisitos}}}
+{{{versoes}}}
+{{{auditoria}}}
+<div class="bar" style="margin:16px 0 0"><button class="p" id="sv">Guardar</button><button class="s" id="cx">Cancelar</button><span class="sp"></span>{{{apagar}}}</div>
+
+<!--# massa-barra -->
+<!-- Barra de ações em massa (Documentos e Planeamento, depois de «Selecionar»).
+     Marcadores: nSelecionados (n.º selecionado), nome (documento(s) ou tarefa(s)), campos (um <label> por campo alterável, HTML). -->
+<div class="massa-topo"><span class="massa-n"><b>{{nSelecionados}}</b> {{nome}} selecionada(s)</span>
+    <button class="s" id="massa-vis" title="Seleciona todas as linhas que estão a aparecer (respeita a pesquisa e os filtros)">Selecionar visíveis</button>
+    <button class="s" id="massa-lim">Limpar seleção</button><button class="s" id="massa-imp" title="Imprimir um relatório só com o que está selecionado">🖨 Imprimir selecionados</button><span class="sp"></span>
+    <button class="p" id="massa-ap">Aplicar alterações</button><button class="s" id="massa-sair">Terminar</button></div>
+<div class="massa-campos"><span class="note">Altere um ou vários campos de uma vez (o que ficar «não alterar» não muda):</span>{{{campos}}}</div>

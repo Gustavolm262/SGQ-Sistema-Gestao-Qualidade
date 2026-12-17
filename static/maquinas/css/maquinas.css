@@ -1,0 +1,216 @@
+/* Máquinas — equipamentos, intervenções, materiais. */
+
+.eqb { display: inline-block; padding: 1px 9px; border-radius: 99px; font-size: 12px; border: 1px solid currentColor; white-space: nowrap; }
+
+.eq-at { color: var(--bad); }
+
+.eq-hj, .eq-br { color: var(--warn); }
+
+.eq-ok { color: var(--ok); }
+
+.eq-sd { color: var(--mut); }
+
+.eqcd { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 0 0 10px; }
+
+.eqcd > .eqr:first-child { margin-bottom: 2px; }
+
+.eqr { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+.eqr.eql { margin-top: 6px; }
+
+.eqr .g { flex: 1; min-width: 160px; }
+
+.eqr .sp, .eqcd .sp { flex: 1; }
+
+.eqcd { text-align: left; }
+
+.eqcd > button { margin: 2px 0 2px 10px; }
+
+/* botões Pausar / Terminar / Cancelar não ficam colados */
+.eqth { width: 34px; height: 34px; object-fit: cover; border-radius: 6px; vertical-align: middle; margin-right: 6px; }
+
+.eqph { width: 100%; max-height: 220px; object-fit: cover; border-radius: 8px; margin: 6px 0; }
+
+.eqlbl { cursor: pointer; display: inline-block; border: 1px solid var(--acc); color: var(--acc); border-radius: 5px; padding: 5px 12px; font-size: 13px; }
+
+.eqgr td, .eqgr th { padding: 2px 5px; font-size: 12px; text-align: center; }
+
+.eqgr td:first-child, .eqgr th:first-child { position: sticky; left: 0; background: var(--panel); text-align: left; min-width: 260px; white-space: normal; z-index: 1; }
+
+.eqgr th:not(:first-child) { height: 80px; }
+
+.eqgr th:not(:first-child) span { writing-mode: vertical-rl; display: inline-block; }
+
+.eqgr { min-width: 0; }
+
+.eqrel .rp table { min-width: 0; }
+
+.eqrel .rp { text-align: left; }
+
+.eqmr input, .eqmr select { font-size: 13px; }
+
+dialog.eqw { width: min(1000px, 96vw); max-width: 96vw; }
+
+dialog.eqw td:nth-child(2) input[type=number] { width: 64px; }
+
+dialog.eqw .tw table { min-width: 0; }
+
+dialog.eqw td { vertical-align: middle; }
+
+.eqnum { white-space: nowrap; }
+
+/* ---------- 21. Equipamentos: foto na lista e no formulário, Matriz clicável ---------- */
+.eqfc { width: 64px; padding-right: 0; }
+
+.eqth2 { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; object-fit: cover; border-radius: 8px; background: var(--soft); vertical-align: middle; font-size: 22px; }
+
+.eqth2.sem { opacity: .55; }
+
+.eqfoto { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+.eqfoto .eqph { width: 150px; height: 110px; max-height: none; object-fit: cover; margin: 0; }
+
+.eqph.sem { display: flex; align-items: center; justify-content: center; background: var(--soft); color: var(--mut); font-size: 13px; border-radius: 8px; }
+
+button.tag.eqlk { cursor: pointer; font: inherit; border: 1px solid var(--line); background: var(--soft); color: var(--ink); }
+
+button.tag.eqlk:hover, button.tag.eqlk:focus-visible { border-color: var(--acc); color: var(--acc); }
+
+.eqgr th.c { cursor: pointer; }
+
+.eqgr th.c:hover span { text-decoration: underline; }
+
+/* foto do equipamento na ficha: miniatura à direita dos botões; clique abre o visualizador (ampliar/descarregar) */
+.eqmini { margin-left: auto; display: block; line-height: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); cursor: zoom-in; }
+
+.eqmini img { width: 96px; height: 72px; object-fit: cover; display: block; }
+
+.eqmini:hover { filter: brightness(1.1); }
+
+/* filtros nos cabeçalhos das tabelas de Equipamentos */
+table.eqtf th { vertical-align: top; }
+
+/* aba «Hoje» dos equipamentos: cartões expansíveis (só um aberto de cada vez) */
+.eqac .eqh { cursor: pointer; }
+
+.eqac .eqh:hover b { text-decoration: underline; }
+
+.eqac .eqsq { display: inline-block; width: 14px; color: var(--mut); transition: transform .15s; }
+
+.eqac.aberto .eqsq { transform: rotate(90deg); }
+
+.eqac:not(.aberto) .eqcb { display: none; }
+
+.eqac.aberto { border-color: var(--acc); }
+
+.eqcb { margin-top: 6px; }
+
+@media (max-width: 1100px) {
+  /* Execuções: cada máquina é um cartão com 3 zonas bem separadas */
+  .eqac .eqh { flex-wrap: wrap; row-gap: 8px; }
+  .eqac .eqh > b { flex: 1 1 55%; min-width: 0; font-size: 16px; }
+  .eqac .eqh > .sp { flex: 1 0 100%; height: 0; }
+  .eqac .eqh > button { flex: 1 1 0; min-width: 120px; min-height: 44px; }
+  .eqac .eqh .eqth, .eqac .eqh .eqth2 { flex: none; }
+  .eqr .g { min-width: 120px; }
+}
+
+@media (max-width: 700px) {
+  .eqac .eqh > b { flex: 1 1 100%; }
+  .eqac .eqh > button { flex: 1 1 100%; }
+  .eqcd { padding: 10px; }
+  .eqmr { flex-wrap: wrap; }
+  .eqmr select, .eqmr input { flex: 1 1 140px; }
+}
+
+/* fotos das intervenções */
+.eqfts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+
+.eqft{position:relative}
+
+.eqft img{display:block;width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+
+.eqft .eqftx{position:absolute;top:2px;right:2px;padding:0 7px;line-height:20px;border-radius:50%;opacity:.9}
+
+@media (pointer:coarse) {
+  .eqft img{width:110px;height:110px}
+  .eqft .eqftx{padding:2px 10px;line-height:26px}
+}
+
+.eqtf th.eqsc, .eqtf td.eqsc { width: 34px; text-align: center; }
+
+/* ---------- Painel de Máquinas ---------- */
+.mq-cab { margin: 4px 0 14px; }
+.mq-cab h2 { margin: 0; font-size: 22px; }
+.mq-cab .note { margin: 2px 0 0; }
+.mq-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.mq-k { font: inherit; text-align: left; cursor: pointer; padding: 14px 16px; border-radius: 8px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-left: 6px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.mq-k:hover, .mq-l:hover, .mq-chip:hover { border-color: var(--acc); }
+.mq-k b { font-size: 30px; line-height: 1.1; }
+.mq-k span { font-size: 13px; color: var(--mut); }
+.mq-k-acc { border-left-color: var(--acc); }
+.mq-k-ok { border-left-color: var(--ok-v); }
+.mq-k-ok b { color: var(--ok); }
+.mq-k-warn { border-left-color: var(--warn-v); }
+.mq-k-warn b { color: var(--warn); }
+.mq-k-bad { border-left-color: var(--bad-v); background: color-mix(in srgb, var(--bad) 10%, var(--panel)); }
+.mq-k-bad b { color: var(--bad); }
+.mq-curso { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 18px; }
+.mq-chip { font: inherit; cursor: pointer; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 99px; padding: 3px 12px; }
+.mq-chip small { color: var(--mut); }
+.mq-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(430px, 100%), 1fr)); gap: 18px; align-items: stretch; margin-bottom: 18px; }
+.mq-cols h3, section > h3 { margin: 8px 0 2px; font-size: 16px; }
+.mq-cols .note { margin: 0 0 8px; }
+.mq-lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.mq-l { font: inherit; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 12px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
+.mq-lt { display: flex; flex-direction: column; min-width: 0; }
+.mq-lt b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mq-lt small { color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mq-ok { padding: 12px 14px; border: 1px solid var(--line); border-left: 6px solid var(--ok); border-radius: 8px; background: var(--panel); color: var(--ok); }
+.mq-barras { display: grid; gap: 6px; }
+.mq-b { display: grid; grid-template-columns: minmax(110px, 220px) 1fr 40px; gap: 10px; align-items: center; font-size: 13.5px; }
+.mq-b span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mq-b i { display: block; height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--bad) var(--w), var(--soft) var(--w)); border: 1px solid var(--line); }
+.mq-b b { text-align: right; color: var(--mut); font-size: 13px; }
+.mq-meses { display: flex; gap: 14px; align-items: flex-end; height: 140px; padding: 6px 4px 0; }
+@media (max-width: 480px) { .mq-meses { gap: 6px; } }
+.mq-m { flex: 1; min-width: 0; max-width: 90px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+.mq-m i { display: block; width: 100%; height: var(--h); min-height: 3px; background: var(--acc); border-radius: 4px 4px 0 0; }
+.mq-m b { font-size: 13px; }
+.mq-m span { font-size: 12px; color: var(--mut); }
+
+/* Ficha no telemóvel: o plano de verificações vira uma lista de cartões (sem rolar para o lado) */
+@media (max-width: 560px) {
+  table.eqpl, table.eqpl tbody { display: block; width: 100%; }
+  table.eqpl tr:first-child { display: none; }
+  table.eqpl tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; padding: 10px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); position: relative; }
+  table.eqpl td { display: block; border: 0; padding: 0; min-width: 0; }
+  table.eqpl td.eqpl-t { grid-column: 1 / -1; font-weight: 600; padding-right: 44px; }
+  table.eqpl td[data-l]::before { content: attr(data-l); display: block; font-size: 12px; color: var(--mut); margin-bottom: 2px; }
+  table.eqpl td.eqpl-x { position: absolute; top: 6px; right: 6px; }
+  table.eqpl input[type=date], table.eqpl input[type=number], table.eqpl select { min-height: 40px; max-width: 100%; box-sizing: border-box; }
+  table.eqpl .eqnum { display: flex; flex-wrap: wrap; gap: 6px; }
+  table.eqpl .eqnum::before { flex: 1 0 100%; }
+}
+
+/* Telemóvel: cada verificação a marcar é uma linha larga, fácil de tocar com o dedo */
+@media (max-width: 560px) {
+  label.eqr { min-height: 44px; align-items: center; padding: 4px 0; }
+  label.eqr input.eq-ck, dialog input.eq-ck { width: 24px; height: 24px; flex: none; }
+}
+@media (max-width: 480px) { .apar .f1 label.col-m { flex-direction: column !important; align-items: stretch; } #ec-dias { width: 100%; box-sizing: border-box; } }
+
+/* Fornecedor no material: seletor + botão «＋» e mini-formulário */
+.eqfor { display: flex; gap: 6px; align-items: stretch; margin-top: 4px; }
+.eqfor select { flex: 1; min-width: 0; margin-top: 0; }
+.eqfor .s { padding: 0 12px; font-weight: 700; }
+.eqfor-mini { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--panel); }
+.eqfor-mini[hidden] { display: none; }
+
+/* Duração em horas e minutos (janelas das intervenções) */
+.eqdur { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; }
+.eqdur input { width: 72px; }
+
+/* Linhas clicáveis das listas de Máquinas que não usam a lista padrão (ex.: Movimentos) */
+tr.eqclk { cursor: pointer; }
+tr.eqclk:hover td, tr.eqclk:focus td { background: var(--hover, rgba(0, 0, 0, .05)); }

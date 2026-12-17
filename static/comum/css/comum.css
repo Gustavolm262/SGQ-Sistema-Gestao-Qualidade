@@ -1,0 +1,209 @@
+/* Comum — Importar de Excel, Aparência, permissões, ações em massa e edição em lote. */
+
+/* --- Configurações › Aparência --- */
+.apar { max-width: 860px; }
+
+.apar .f { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+
+.apar .f label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--mut); }
+
+.apar input[type=color] { padding: 0; width: 52px; height: 34px; border-radius: 6px; cursor: pointer; }
+
+.apar .f1 { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 12px; }
+
+.apar .f1 label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); }
+
+.permt { border-collapse: collapse; width: 100%; margin: 6px 0 10px; }
+
+.permt th, .permt td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: center; font-size: 13px; }
+
+.permt th:first-child, .permt td:first-child { text-align: left; }
+
+.permt th { color: var(--mut); font-weight: 600; }
+
+.permt input[type=radio] { width: 18px; height: 18px; cursor: pointer; }
+
+.permx { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+
+.permt { min-width: 0; table-layout: fixed; }
+
+.permt th:first-child, .permt td:first-child { width: 38%; }
+
+.permh { margin: 16px 0 6px; font-size: 14px; }
+
+.permt input[type='radio']:disabled[data-lim] { opacity: .35; }
+
+/* ---- 15. Importação a partir de Excel */
+dialog.imp { width: min(1100px, 96vw); max-width: 96vw; }
+
+.imp-passos { display: flex; gap: 6px; margin: 0 0 12px; flex-wrap: wrap; }
+
+.imp-passos span { padding: 3px 12px; border-radius: 999px; background: var(--panel2, #eee); font-size: .85em; opacity: .7; }
+
+.imp-passos span.on { background: var(--accent, #2b6cb0); color: var(--onacc, #fff); opacity: 1; font-weight: 600; }
+
+.imp-passos span.feito { opacity: 1; }
+
+.imp-caixa { border: 2px dashed var(--line, #bbb); border-radius: 10px; padding: 22px; text-align: center; margin: 10px 0; }
+
+.imp-tab { max-height: 46vh; overflow: auto; border: 1px solid var(--line, #ddd); border-radius: 8px; margin: 8px 0; }
+
+.imp-tab table { margin: 0; }
+
+.imp-tab th { position: sticky; top: 0; background: var(--panel, #fff); z-index: 1; }
+
+.imp-ok { color: var(--ok, #207a3c); font-weight: 600; }
+
+.imp-erro { color: var(--bad, #b00020); font-weight: 600; margin: 4px 0; }
+
+.imp-ocupado { opacity: .55; pointer-events: none; }
+
+.imp-resumo { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+
+.imp-chip { border: 1px solid var(--line, #ccc); background: var(--panel, #fff); border-radius: 999px; padding: 3px 12px; cursor: pointer; color: inherit; }
+
+.imp-chip.on { outline: 2px solid var(--accent, #2b6cb0); }
+
+.imp-est { padding: 1px 8px; border-radius: 999px; font-size: .8em; background: var(--panel2, #eee); white-space: nowrap; }
+
+.imp-est.ok { background: color-mix(in srgb, var(--ok, #207a3c) 22%, var(--panel, #fff)); }
+
+.imp-est.aviso { background: color-mix(in srgb, var(--warn, #c98a00) 25%, var(--panel, #fff)); }
+
+.imp-est.erro { background: color-mix(in srgb, var(--bad, #b00020) 25%, var(--panel, #fff)); }
+
+.imp-est.dup { background: var(--panel2, #e4e4e4); }
+
+.imp-pend { margin: 6px 0; border: 1px solid var(--line, #ddd); border-radius: 8px; padding: 4px 10px; }
+
+.imp-pend table { width: 100%; }
+
+.imp-pend select { max-width: 340px; }
+
+.imp-opc { gap: 16px; flex-wrap: wrap; margin: 8px 0; }
+
+.imp-tab td { overflow-wrap: anywhere; }
+
+/* janela de importação: tamanho fixo, sem barra de rolagem na janela; só a lista de linhas rola, e os botões ficam sempre visíveis */
+dialog.imp[open] { display: flex; flex-direction: column; height: min(88vh, 820px); overflow: hidden; }
+
+dialog.imp #imp-corpo, dialog.imp #imp-rev { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
+
+dialog.imp #imp-rev { overflow: hidden; }
+
+dialog.imp .imp-tab { flex: 1 1 auto; max-height: none; min-height: 140px; }
+
+dialog.imp .bar { flex: 0 0 auto; }
+
+dialog.imp[open] { height: min(94vh, 900px); }
+
+dialog.imp .dlg-close { position: absolute; top: 12px; right: 12px; }
+dialog.imp .dlg-aj { position: absolute; float: none; top: 12px; right: 52px; margin: 0; }
+dialog.imp > h2 { padding-right: 96px; }
+
+dialog.imp .imp-tab td { overflow-wrap: break-word; }
+
+dialog.imp .imp-tab { min-height: 220px; }
+
+dialog.imp h3 { margin: 6px 0 2px; }
+
+dialog.imp #imp-rev > .note { margin: 2px 0; }
+
+.massa-barra { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  max-width: 96vw; background: var(--panel); border: 1px solid var(--acc); border-radius: 12px; padding: 10px 14px; box-shadow: 0 8px 28px rgba(0, 0, 0, .28); }
+
+.massa-barra label { display: flex; align-items: center; gap: 6px; }
+
+.massa-sep { width: 1px; align-self: stretch; background: var(--line); }
+
+.massa-barra { flex-direction: column; align-items: stretch; gap: 8px; width: min(1100px, 96vw); }
+
+.massa-topo, .massa-campos { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.massa-campos { border-top: 1px solid var(--line); padding-top: 8px; }
+
+.massa-campos > .note { flex: 1 1 100%; }
+
+.massa-c { flex-direction: column; align-items: flex-start !important; gap: 2px !important; font-size: 12px; color: var(--mut); }
+
+.massa-c select, .massa-c input[type=date], .massa-c input[type=number] { font-size: 14px; max-width: 220px; }
+
+.massa-lim { display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 4px !important; font-size: 12px; }
+
+
+
+
+
+.lote-it { display: grid; grid-template-columns: 220px 1fr; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+
+.lote-it .lote-val { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.lote-it .lote-val input:not([type=checkbox]), .lote-it .lote-val select { flex: 1; min-width: 140px; }
+
+.lote-it.lote-off .lote-val { opacity: .5; }
+
+/* logótipo no cabeçalho do relatório da revisão pela gestão (igual ao das outras páginas de impressão) */
+.rel-cab { position: relative; }
+.rel-logo { height: 40px; max-width: 160px; object-fit: contain; float: right; margin: 0 0 8px 14px; }
+
+/* Janela larga de utilizador e perfil + permissões em árvore (ações por módulo) */
+dialog.dlg-larga, dialog[open].dlg-larga { width: min(1240px, 96vw); max-width: 96vw; max-height: calc(100dvh - 24px); padding: 20px 26px; font-size: 14.5px; }
+dialog.dlg-larga .f { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.perm-busca { width: 100%; margin: 4px 0 8px; padding: 9px 12px; font-size: 14px; }
+.permgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 12px; align-items: start; }
+.permgrid .permsec { margin: 0; }
+.perm-tudo .s { padding: 3px 10px; font-size: 12px; min-height: 0; }
+tr.perm-m td { border-bottom: 0; }
+.permgrid .permt { table-layout: fixed; }
+/* Relatório de acessos */
+.ar-w { overflow: auto; max-height: calc(100dvh - 230px); border: 1px solid var(--line); border-radius: 8px; }
+.ar { border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
+.ar th, .ar td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 3px 4px; background: var(--panel); }
+.ar thead th { position: sticky; top: 0; z-index: 2; }
+.ar thead tr:nth-child(2) th { top: 27px; }
+.ar-u { position: sticky; left: 0; z-index: 3; text-align: left; min-width: 150px; padding: 5px 8px; }
+.ar-u small { display: block; font-weight: 400; color: var(--mut); }
+.ar-g { text-align: center; font-weight: 700; background: var(--soft) !important; }
+.ar-h { height: 190px; vertical-align: bottom; font-weight: 600; }
+.ar-h span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; display: inline-block; }
+.ar-c { text-align: center; font-weight: 700; min-width: 26px; }
+.ar-e { color: #fff; background: var(--ok-v) !important; }
+.ar-v { background: color-mix(in srgb, var(--warn-v) 35%, var(--panel)) !important; }
+.ar-a { color: var(--ok); }
+.ar-n { color: var(--mut); font-weight: 400; }
+.ar-off th, .ar-off td { opacity: .5; }
+
+/* Painéis de permissões (secções que abrem e recolhem) */
+.permsec { border: 1px solid var(--line); border-radius: 10px; margin: 0; padding: 0; background: var(--panel); overflow: hidden; min-width: 0; }
+.permsec-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 12px 14px; cursor: pointer; border-left: 6px solid var(--acc); background: color-mix(in srgb, var(--acc) 5%, var(--panel)); user-select: none; }
+.permsec-h:hover { background: color-mix(in srgb, var(--acc) 11%, var(--panel)); }
+.permsec-h:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.permsec-ch::before { content: '▸'; display: inline-block; width: 14px; color: var(--acc); font-size: 15px; transition: transform .15s; }
+.perm-aberta > .permsec-h .permsec-ch::before { transform: rotate(90deg); }
+.permsec-n { font-size: 16px; }
+.permsec-d { flex: 1 1 220px; margin: 0; }
+.permsec-ck { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; padding: 2px 8px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); font-size: 12.5px; }
+.permsec-res { margin-left: auto; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.permsec-res.r-ok { background: color-mix(in srgb, var(--ok-v) 20%, var(--panel)); color: var(--ok); }
+.permsec-res.r-av { background: color-mix(in srgb, var(--warn-v) 22%, var(--panel)); color: var(--warn); }
+.permsec-res.r-n { background: var(--soft); color: var(--mut); }
+.perm-off > .permsec-h { border-left-color: var(--line); }
+.permsec-b { padding: 4px 14px 12px; }
+.permsec-b[hidden] { display: none; }
+.perm-off .permsec-b { opacity: .55; }
+.perm-cfgsec > .permsec-h { border-left-color: var(--sv); background: color-mix(in srgb, var(--sv) 6%, var(--panel)); }
+.permgrid .permt { table-layout: fixed; margin: 6px 0 8px; }
+.permgrid .permt tr:first-child th { background: var(--soft); border-radius: 0; }
+tr.perm-m:nth-child(odd) td { background: color-mix(in srgb, var(--soft) 35%, transparent); }
+/* ações de cada módulo: sempre visíveis; acinzentadas quando o módulo não está em «Pode editar» */
+tr.perm-ac td { background: color-mix(in srgb, var(--ok-v) 7%, var(--panel)); padding: 4px 8px 10px 22px; }
+tr.perm-ac.perm-ac-off td { background: var(--soft); }
+tr.perm-ac.perm-ac-off .perm-ac-i { opacity: .5; cursor: not-allowed; }
+.perm-ac-t { display: block; color: var(--mut); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 3px; }
+.perm-ac-i { display: inline-flex; align-items: center; gap: 6px; margin: 3px 8px 3px 0; padding: 3px 11px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); cursor: pointer; font-size: 13px; }
+.perm-ac-i:has(input:checked) { border-color: var(--ok-v); background: color-mix(in srgb, var(--ok-v) 14%, var(--panel)); font-weight: 600; }
+.perm-extra { margin: 8px 0 0; }
+.perm-tudo { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); }
+
+tr.perm-ac td { text-align: left; font-size: 13px; }
+.permt input[type=radio], .perm-ac-i input, .permsec-ck input { accent-color: var(--acc); }

@@ -1,0 +1,138 @@
+<!--# materiais-lote -->
+<!-- Janela «Editar vários materiais» (lote). Marcadores (HTML pronto): nSelecionados, campoGrupo, campoFornecedor, campoLocal, campoEstado. -->
+<h2 style="margin-top:0">Editar {{{nSelecionados}}} material(is)</h2><p class="note">Marque os campos que quer alterar; o valor escolhido fica em todos os materiais selecionados. Os campos não marcados não mudam.</p>
+ {{{campoGrupo}}}
+ {{{campoFornecedor}}}
+ {{{campoLocal}}}
+ {{{campoEstado}}}
+ <p id="em" class="bad"></p><div class="bar" style="margin-top:12px"><button class="p" data-eq="sellotego">Aplicar aos {{{nSelecionados}}} material(is)</button><button class="s" data-eq="fechar">Cancelar</button></div>
+
+<!--# unidade-form -->
+<!-- Janela «Nova / Editar unidade de medida». Marcadores (HTML pronto): titulo, nome, desativar, sigla, campoEstado, aviso, botaoGuardar, rotuloCancelar, botaoApagar. -->
+<h2 style="margin-top:0">{{{titulo}}}</h2><div class="f">
+ <label>Nome *<input id="un1" value="{{{nome}}}" placeholder="ex.: Caixa"{{{desativar}}}></label><label>Abreviatura *<input id="un2" value="{{{sigla}}}" placeholder="ex.: cx" maxlength="12"{{{desativar}}}></label>
+ {{{campoEstado}}}</div>{{{aviso}}}<p id="em" class="bad"></p>
+ <div class="bar" style="margin:16px 0 0">{{{botaoGuardar}}}<button class="s" data-eq="fechar">{{{rotuloCancelar}}}</button><span class="sp"></span>{{{botaoApagar}}}</div>
+
+<!--# fornecedor-form -->
+<!-- Janela «Novo / Editar fornecedor». Marcadores (HTML pronto): titulo, nome, nif, contacto, telefone, email, morada, obs, desativar, campoEstado, aviso, botaoGuardar, rotuloCancelar, botaoApagar. -->
+<h2 style="margin-top:0">{{{titulo}}}</h2><div class="f">
+ <label class="w">Nome *<input id="fo1" value="{{{nome}}}" maxlength="100"{{{desativar}}}></label>
+ <label>NIF<input id="fo2" value="{{{nif}}}" maxlength="30"{{{desativar}}}></label><label>Pessoa de contacto<input id="fo3" value="{{{contacto}}}" maxlength="100"{{{desativar}}}></label>
+ <label>Telefone<input id="fo4" value="{{{telefone}}}" maxlength="40"{{{desativar}}}></label><label>E-mail<input id="fo5" type="email" value="{{{email}}}" maxlength="120"{{{desativar}}}></label>
+ <label class="w">Morada<input id="fo6" value="{{{morada}}}" maxlength="200"{{{desativar}}}></label>
+ {{{campoEstado}}}
+ <label class="w">Observações<textarea id="fo7" rows="2"{{{desativar}}}>{{{obs}}}</textarea></label></div>{{{aviso}}}<p id="em" class="bad"></p>
+ <div class="bar" style="margin:16px 0 0">{{{botaoGuardar}}}<button class="s" data-eq="fechar">{{{rotuloCancelar}}}</button><span class="sp"></span>{{{botaoApagar}}}</div>
+
+<!--# fornecedores -->
+<!-- Cadastros › Fornecedores. Marcadores (HTML pronto): lista (a lista padrão). -->
+<p class="note">Fornecedores dos materiais. No cadastro de cada material escolhe-se o fornecedor desta lista (e há um atalho «＋» para cadastrar um novo).</p>
+{{{lista}}}
+
+<!--# unidades -->
+<!-- Cadastros › Unidades de medida. Marcadores (HTML pronto): lista (a lista padrão). -->
+<p class="note">Unidades de medida usadas nos materiais (un, litro, metro, caixa…). A unidade de um material e as suas conversões escolhem-se destas.</p>
+{{{lista}}}
+
+<!--# habituais -->
+<!-- Materiais habituais (numa intervenção preventiva ou equipamento). Marcadores (HTML pronto): texto, linhas, acrescentar. -->
+<h3>Materiais habituais</h3><p class="note" style="margin-top:0">{{{texto}}} Ao terminar uma intervenção aparecem como sugestão (um clique para adicionar).</p>
+ {{{linhas}}}
+ {{{acrescentar}}}
+
+<!--# consumos -->
+<!-- Cadastros › Consumos de materiais. Marcadores (HTML pronto): de, ate, selMaterial, selEquipamento, selGrupo, selFamilia, filtroFamilia, filtroGrupo, opcoesMaterial, opcoesEquip, exportarOff, resultado. -->
+<div class="bar"><label class="note">De <input type="date" data-eq="cod" value="{{{de}}}"></label><label class="note">até <input type="date" data-eq="coa" value="{{{ate}}}"></label>
+ <label class="note">Agrupar por <select data-eq="coag"><option value="material"{{{selMaterial}}}>Material</option><option value="equipamento"{{{selEquipamento}}}>Equipamento</option><option value="grupo"{{{selGrupo}}}>Família</option><option value="familia"{{{selFamilia}}}>Família › Grupo</option></select></label>
+ {{{filtroFamilia}}}
+ {{{filtroGrupo}}}
+ <select data-eq="comt" aria-label="Material"><option value="">Todos os materiais</option>{{{opcoesMaterial}}}</select>
+ <select data-eq="coeq" aria-label="Equipamento"><option value="">Todos os equipamentos</option>{{{opcoesEquip}}}</select>
+ <span class="sp"></span><button class="s" data-eq="coxls"{{{exportarOff}}}>Exportar Excel</button></div>
+ {{{resultado}}}
+ <p class="note">Conta as saídas das intervenções concluídas (menos o que foi devolvido ao apagar). O custo usa o custo unitário que o material tinha no momento da saída; intervenções antigas, anteriores aos movimentos, aparecem sem custo. Materiais escritos à mão («Outro») não entram, por não terem stock.</p>
+
+<!--# movimentos -->
+<!-- Materiais › Movimentos de stock. Marcadores (HTML pronto): lista (a lista padrão), aviso. -->
+{{{lista}}}
+{{{aviso}}}
+<p class="note">Clique num movimento para ver os detalhes, anexar a fatura ou estorná-lo. Use «Novo movimento» para registar compras, entradas e saídas (ou, para um só material, abra-o em Stock). As saídas automáticas vêm das intervenções concluídas; apagar uma intervenção devolve o stock (estorno).</p>
+
+<!--# contagem -->
+<!-- Materiais › Contagem de inventário. Marcadores (HTML pronto): lista, podeAjustar. -->
+<p class="note">Escreva a quantidade <b>contada</b> de cada material (na unidade indicada); pode pesquisar e filtrar à vontade, o que já escreveu fica guardado. No fim, «Aplicar contagem» cria um ajuste de stock só nos materiais com diferença.</p>
+{{{podeAjustar}}}
+<p id="ct-res" class="note"></p>
+{{{lista}}}
+
+<!--# movimento-form -->
+<!-- Janela «Novo movimento» (compra, entrada ou saída de stock). Marcadores (HTML pronto): opcoesTipo, opcoesMaterial, opcoesFornecedor, hoje. -->
+<h2 style="margin-top:0">Novo movimento de stock</h2>
+ <p class="note">Registe uma <b>compra</b> (com fornecedor), uma <b>entrada</b> de stock ou uma <b>saída</b>. O stock do material é atualizado na hora. Os ajustes por contagem fazem-se no próprio material.</p>
+ <div class="f">
+ <label>Tipo *<select id="mn0">{{{opcoesTipo}}}</select></label>
+ <label>Data<input id="mn7" type="date" value="{{{hoje}}}" max="{{{hoje}}}"></label>
+ <label class="w">Material *<select id="mn1">{{{opcoesMaterial}}}</select></label>
+ <p class="note w" id="mn-st"></p>
+ <label>Quantidade *<input id="mn2" type="number" step="any" min="0" autofocus></label>
+ <label>Unidade<select id="mn3"></select></label>
+ <label class="w" id="mn-forn"><span id="mn-fr">Fornecedor *</span><select id="mn4">{{{opcoesFornecedor}}}</select></label>
+ <div class="w" id="mn-val"><div class="f"><label>Valor (€)<input id="mn5" type="number" step="any" min="0" placeholder="opcional — atualiza o custo do material"></label>
+ <label>O valor é<select id="mn6"><option value="un">por unidade</option><option value="total">o total da linha</option></select></label></div>
+ <p class="note" id="mn-tot"></p></div>
+ <label class="w" id="mn-doc">Documento (fatura / guia)<input id="mn8" maxlength="60" placeholder="ex.: Fatura 2026/123"></label>
+ <label class="w" id="mn-anx">Anexar a fatura ou a guia (opcional)<input id="mn-f" type="file" multiple data-acumula accept="image/*,.pdf"></label>
+ <label class="w"><span id="mn-mr">Observações</span><input id="mn9" maxlength="300"></label></div>
+ <p id="em" class="bad"></p><div class="bar" style="margin:16px 0 0"><button class="p" data-eq="mvsv">Registar</button><button class="s" data-eq="fechar">Cancelar</button></div>
+
+<!--# stock-form -->
+<!-- Janela «Registar entrada» / «Ajustar stock» de um material. Marcadores (HTML pronto): titulo, nome, stock, unidade, rotuloQtd, valorQtd, opcoesUnidade, campoCusto, rotuloMotivo, exemploMotivo, id, tipo. -->
+<h2 style="margin-top:0">{{{titulo}}} — {{{nome}}}</h2>
+ <p class="note">Stock atual: <b>{{{stock}}} {{{unidade}}}</b></p><div class="f">
+ <label>{{{rotuloQtd}}}<input id="mv1" type="number" step="any" min="0" {{{valorQtd}}} autofocus></label>
+ <label>Unidade<select id="mv2">{{{opcoesUnidade}}}</select></label>
+ {{{campoCusto}}}
+ <label class="w">{{{rotuloMotivo}}}<input id="mv4" maxlength="300" placeholder="{{{exemploMotivo}}}"></label></div>
+ <p id="em" class="bad"></p><div class="bar" style="margin:16px 0 0"><button class="p" data-eq="cmmv" data-x="{{{id}}}" data-t="{{{tipo}}}">Registar</button><button class="s" data-eq="cmed" data-x="{{{id}}}">Voltar</button></div>
+
+<!--# material-form -->
+<!-- Janela «Novo / Editar material». Marcadores (HTML pronto): titulo, nome, desativar, codigo, opcoesGrupo, opcoesFamilia, avisoFamilias, opcoesUnidade, rotuloStock, stock, stockOff, custo, campoFornecedor, local, campoEstado, obs, stockAtual, conversoes, botaoConversao, movimentos, historico, auditoria, botaoGuardar, rotuloCancelar, botaoApagar. -->
+<h2 style="margin-top:0">{{{titulo}}}</h2><div class="f">
+ <label>Nome *<input id="mt1" value="{{{nome}}}"{{{desativar}}}></label>
+ <label>Código<input id="mt6" value="{{{codigo}}}" maxlength="40" placeholder="ex.: 1, 2, 3… ou OLH-046"{{{desativar}}}></label>
+ <label>Família<select id="mt7"{{{desativar}}}>{{{opcoesGrupo}}}</select></label>
+ <label>Grupo<select id="mt8"{{{desativar}}}>{{{opcoesFamilia}}}</select></label>
+ {{{avisoFamilias}}}
+ <label>Unidade de medida *<select id="mt2"{{{desativar}}}>{{{opcoesUnidade}}}</select></label>
+ <label>{{{rotuloStock}}}<input id="mt3" type="number" step="any" min="0" value="{{{stock}}}"{{{stockOff}}}></label>
+ <label>Custo unitário (€ por unidade)<input id="mt10" type="number" step="any" min="0" value="{{{custo}}}" placeholder="ex.: 4,80"{{{desativar}}}></label>
+ {{{campoFornecedor}}}
+ <label>Localização (onde está arrumado)<input id="mt12" value="{{{local}}}" maxlength="100"{{{desativar}}}></label>
+ {{{campoEstado}}}
+ <label class="w">Observações<textarea id="mt5" rows="2"{{{desativar}}}>{{{obs}}}</textarea></label></div>
+ {{{stockAtual}}}
+ <h3>Unidades de conversão</h3><p class="note" style="margin-top:0">Para dar baixa por embalagem: por exemplo, <b>1 Caixa contém 100 un</b>. Ao registar uma intervenção pode indicar «2 caixas» (baixa de 200 un) ou «15 un».</p>
+ <div id="mt-cv">{{{conversoes}}}</div>{{{botaoConversao}}}
+ {{{movimentos}}}
+ {{{historico}}}
+ {{{auditoria}}}<p id="em" class="bad"></p>
+ <div class="bar" style="margin:16px 0 0">{{{botaoGuardar}}}<button class="s" data-eq="fechar">{{{rotuloCancelar}}}</button><span class="sp"></span>{{{botaoApagar}}}</div>
+
+<!--# materiais -->
+<!-- Cadastros › Materiais (Stock). Marcadores (HTML pronto): lista (a lista padrão: Novo material, Importar, abas, pesquisa e tabela). -->
+{{{lista}}}
+ <p class="note">Ao concluir uma intervenção, os materiais usados dão baixa no stock (em unidades ou em unidades de conversão, como caixas), e cada entrada, saída e ajuste fica no histórico (aba Movimentos).</p>
+
+<!--# familia-form -->
+<!-- Janela «Nova / Editar família ou grupo». Marcadores (HTML pronto): titulo, familia, nome, exemplo, campoEstado, aviso, botaoApagar. -->
+<h2 style="margin-top:0">{{{titulo}}}</h2>{{{familia}}}<div class="f">
+ <label>Nome *<input id="gf1" value="{{{nome}}}" maxlength="60" placeholder="ex.: {{{exemplo}}}"></label>
+ {{{campoEstado}}}</div>
+ {{{aviso}}}<p id="em" class="bad"></p>
+ <div class="bar" style="margin-top:12px"><button class="p" data-eq="cmgfsv">Guardar</button><button class="s" data-eq="fechar">Cancelar</button><span class="sp"></span>{{{botaoApagar}}}</div>
+
+<!--# familias-grupos -->
+<!-- Cadastros › Famílias e grupos. Marcadores (HTML pronto): quem, onde, botaoNova, cartoes. -->
+<div class="bar"><span class="note">Cadastre aqui as famílias e os grupos de {{{quem}}}; depois ligue-os ({{{onde}}}). Cada grupo pertence a uma família.</span><span class="sp"></span>{{{botaoNova}}}</div>
+ {{{cartoes}}}

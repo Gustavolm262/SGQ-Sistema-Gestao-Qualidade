@@ -1,0 +1,9 @@
+<!--# aud-detalhe-2 -->
+<!-- auditoria (função audDetalhe). Marcadores (HTML pronto): resumo, entidade, nItens, itens. -->
+<h2>Alteração feita</h2><p style="margin-top:0">{{{resumo}}}</p><h2>{{{entidade}}} ({{{nItens}}})</h2><div class="tw" style="max-height:260px;overflow:auto"><table><tr><th>ID</th><th>Nome</th></tr>{{{itens}}}</table></div><p class="note">Cada um tem também o seu próprio registo, com o antes e o depois.</p>
+
+<!--# aud-detalhe -->
+<!-- auditoria (função audDetalhe). Marcadores (HTML pronto): acao, tipoRegisto, linha, linhaUtilizador, linhaAcao, linhaTipo, tabelaAud, ref, eid, linhaNumero, corpo, botaoHistorico. -->
+<h2 style="margin-top:0">{{{acao}}} · {{{tipoRegisto}}}</h2>
+ <div class="tw"><table>{{{linha}}}{{{linhaUtilizador}}}{{{linhaAcao}}}{{{linhaTipo}}}{{{tabelaAud}}}{{{ref}}}{{{eid}}}{{{linhaNumero}}}</table></div>{{{corpo}}}
+ <div class="bar" style="margin:16px 0 0"><button class="s" id="ad-cx">Fechar</button><span class="sp"></span>{{{botaoHistorico}}}</div>

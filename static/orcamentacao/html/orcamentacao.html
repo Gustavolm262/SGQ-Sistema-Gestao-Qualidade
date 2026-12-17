@@ -1,0 +1,117 @@
+<!--# pagina -->
+<!-- Moldura de cada aba da Orçamentação. Marcadores (HTML pronto): cabecalho, corpo. -->
+{{{cabecalho}}}
+<div id="orc-corpo">{{{corpo}}}</div>
+
+<!--# painel -->
+<!-- Painel da Orçamentação. Marcadores (HTML pronto): cabecalho, kpis, alerta, valores, anos, expirar. -->
+{{{cabecalho}}}
+<div class="mn-kpis">{{{kpis}}}</div>
+{{{alerta}}}
+<div class="mn-duo">
+  <section class="mn-cartao"><h3>Valores <span class="note">(sem IVA)</span></h3><div class="mn-w"><table class="mn-tab"><thead><tr><th>Estado</th><th class="n">Orçamentos</th><th class="n">Valor</th></tr></thead><tbody>{{{valores}}}</tbody></table></div></section>
+  <section class="mn-cartao"><h3>Por ano <span class="note">(pela data do orçamento)</span></h3><div class="mn-w"><table class="mn-tab"><thead><tr><th>Ano</th><th class="n">Orçamentos</th><th class="n">Enviados</th><th class="n">Adjudicados</th><th class="n">% adjudicação</th><th class="n">Valor adjudicado</th></tr></thead><tbody>{{{anos}}}</tbody></table></div></section>
+</div>
+<section class="mn-cartao"><h3>Validade a acabar ou acabada <span class="note">(orçamentos em elaboração ou enviados)</span></h3><div class="mn-w"><table class="mn-tab"><thead><tr><th>Orçamento</th><th>Cliente</th><th>Obra</th><th>Estado</th><th>Válido até</th><th class="n">Total</th></tr></thead><tbody>{{{expirar}}}</tbody></table></div></section>
+
+<!--# editor -->
+<!-- Ficha de um orçamento. Marcadores (HTML pronto): cabecalho, kpis, abas, corpo. -->
+{{{cabecalho}}}
+<div class="mn-kpis orc-kpis">{{{kpis}}}</div>
+<div class="mn-sub" role="tablist">{{{abas}}}</div>
+<div id="orc-ed">{{{corpo}}}</div>
+
+<!--# dados -->
+<!-- Orçamento › dados do orçamento. Marcadores (HTML pronto): validade, campos. -->
+<section class="mn-cartao"><h3>Dados do orçamento</h3>
+  <div class="orc-valid">{{{validade}}}</div>
+  <div class="f orc-f">{{{campos}}}</div></section>
+
+<!--# linhas -->
+<!-- Orçamento › linhas. Marcadores (HTML pronto): botoes, colunas, corpo. -->
+<section class="mn-cartao"><div class="orc-add">{{{botoes}}}</div>
+  <div class="mn-w"><table class="mn-tab orc-tab"><thead>{{{colunas}}}</thead><tbody>{{{corpo}}}</tbody></table></div></section>
+
+<!--# calculadora -->
+<!-- Calculadora de uma coluna de custo. Marcadores: titulo, desc, linha (texto) e campos (HTML pronto). -->
+<div id="orc-calc">
+  <h2>Calculadora de {{titulo}}</h2>
+  <p class="note">{{desc}}<br><b>{{linha}}</b></p>
+  <div class="orc-cg">
+    <div class="f">{{{campos}}}</div>
+    <div class="orc-cres"><small class="note">PREÇO UNITÁRIO ESTIMADO</small><b id="orc-cr"></b><div class="note" id="orc-cx"></div><div class="note" id="orc-ct"></div></div>
+  </div>
+  <div class="bar mn-fim"><span class="sp"></span><button class="s" data-mn="fechar">Cancelar</button><button class="s" data-orc="calcRepor">Repor calculado</button><button class="p" data-orc="calcOk">Confirmar</button></div>
+</div>
+
+<!--# duplicar -->
+<!-- Janela «Duplicar orçamento». Marcadores: de (texto), campos (HTML pronto), id. -->
+<h2>Duplicar orçamento</h2>
+<p class="note">Copia {{{de}}} para um orçamento novo (revisão 0, «Em elaboração», com a data de hoje), com todas as linhas e a especificação.</p>
+<div class="f" id="orc-fdup">{{{campos}}}</div>
+<div class="bar mn-fim"><span class="sp"></span><button class="s" data-mn="fechar">Cancelar</button><button class="p" data-orc="duplicarOk" data-id="{{id}}">Duplicar</button></div>
+
+<!--# historico -->
+<!-- Orçamento › Histórico de alterações. Marcador (HTML pronto): linhas. -->
+<section class="mn-cartao"><h3>Histórico de alterações <span class="note">(quem mudou o quê, com o valor de antes e de depois)</span></h3><div class="mn-w"><table class="mn-tab"><thead><tr><th>Quando</th><th>Quem</th><th>O quê</th><th>Campo</th><th>Antes</th><th>Depois</th></tr></thead><tbody>{{{linhas}}}</tbody></table></div></section>
+
+<!--# novo -->
+<!-- Janela «Novo orçamento». Marcadores (HTML pronto): campos. -->
+<h2>Novo orçamento</h2>
+<div class="f" id="orc-fnovo">{{{campos}}}</div>
+<p class="note">Os campos com * são obrigatórios. Depois de criar, acrescente as linhas na ficha do orçamento.</p>
+<div class="bar mn-fim"><span class="sp"></span><button class="s" data-mn="fechar">Cancelar</button><button class="p" data-orc="novoOk">Criar orçamento</button></div>
+
+<!--# especificacao -->
+<!-- Orçamento › Especificação do cliente. Marcadores (HTML pronto): nota, grupos, kpis. -->
+<section class="mn-cartao"><h3>Especificação do cliente</h3><p class="note">{{{nota}}}</p></section>
+{{{grupos}}}
+<div class="mn-kpis">{{{kpis}}}</div>
+
+<!--# custos -->
+<!-- Orçamento › Resumo de custos. Marcadores (HTML pronto): ajuda, colunas, corpo, decomposicao, apoio. -->
+<section class="mn-cartao"><h3>Como preencher</h3>{{{ajuda}}}</section>
+<section class="mn-cartao"><h3>Linhas por ponto</h3><div class="mn-w"><table class="mn-tab orc-tab orc-cus"><thead>{{{colunas}}}</thead><tbody>{{{corpo}}}</tbody></table></div></section>
+<section class="mn-cartao"><h3>Decomposição do preço <span class="note">(soma de todas as linhas; cada componente tem o seu próprio ajuste)</span></h3><div class="mn-w"><table class="mn-tab"><thead><tr><th>Componente</th><th class="n">Valor</th><th class="n">Ajuste</th><th class="n">Valor ajustado</th><th class="n">% do total</th><th style="width:25%"></th></tr></thead><tbody>{{{decomposicao}}}</tbody></table></div></section>
+<section class="mn-cartao"><h3>Folha de apoio — base de cálculo <span class="note">(os textos são editáveis e valem para todos os orçamentos)</span></h3><div class="mn-w"><table class="mn-tab"><thead><tr><th>Coluna</th><th>Base de cálculo</th><th>Dados a preencher / origem</th><th class="n">Total no orçamento</th></tr></thead><tbody>{{{apoio}}}</tbody></table></div></section>
+
+<!--# documento -->
+<!-- Orçamento › Documento do cliente. Marcadores (HTML pronto): opcoes, imagem, email, botoes. -->
+<section class="mn-cartao"><h3>Documento a enviar ao cliente</h3>
+  <p class="note">Escolha o que incluir. O documento mostra apenas preços unitários e totais — nunca custos nem margens. Para guardar em PDF, escolha «Guardar como PDF» na janela de impressão.</p>
+  <div class="orc-opcoes">{{{opcoes}}}</div>
+  <h4>Imagem da capa (estrutura orçamentada)</h4>{{{imagem}}}
+  <h4>Texto do e-mail</h4>{{{email}}}
+  <div class="bar mn-fim">{{{botoes}}}</div></section>
+
+<!--# proposta -->
+<!-- Janela com o documento do cliente. Marcadores (HTML pronto): paginas. -->
+<div class="bar rel-no-print"><span class="sp"></span><button class="s" data-mn="fechar">Fechar</button><button class="p" data-orc="imprimir">Imprimir / guardar PDF</button></div>
+<div id="orc-prop">{{{paginas}}}</div>
+
+<!--# parametros -->
+<!-- Parâmetros de cálculo. Marcadores (HTML pronto): aviso, grupos, backup. -->
+<p class="note">{{{aviso}}}</p>
+{{{grupos}}}
+<section class="mn-cartao"><h3>Repor valores</h3><p class="note">Volta aos valores do programa original (Excel), mantendo os parâmetros adicionais e a folha de apoio.</p>{{{backup}}}</section>
+
+<!--# admin -->
+<!-- Administração da Orçamentação. Marcadores (HTML pronto): cabecalho, abas, corpo. -->
+{{{cabecalho}}}
+<div class="mn-sub" role="tablist">{{{abas}}}</div>
+<div id="orc-ad">{{{corpo}}}</div>
+
+<!--# avisos -->
+<!-- Administração › Avisos. Marcadores (HTML pronto): quando, tipos, destinatarios, dias, ativos, desativar, ultimo, botoes. -->
+<section class="mn-cartao" id="orc-fcfg"><h3>Avisos</h3><p class="note">Os avisos aparecem nas <b>Notificações</b> (o sino) e seguem por e-mail se o envio estiver ligado. {{{quando}}}</p>
+  <div class="f">
+   <div class="w"><b>O que avisar</b>{{{tipos}}}</div>
+   <div class="w"><b>Quem recebe o resumo completo</b><p class="note">Sem ninguém escolhido, recebem as contas que editam os orçamentos ou administram a Orçamentação.</p>{{{destinatarios}}}</div>
+   {{{dias}}}
+   <label class="ck"><input type="checkbox" data-f="alertasAtivos" {{{ativos}}}{{{desativar}}}> Criar os avisos automaticamente (a partir das 07:00, de segunda a sexta)</label></div>
+  <p class="note">{{{ultimo}}}</p>
+  {{{botoes}}}</section>
+
+<!--# resumo-dia -->
+<!-- Janela «Resumo de hoje». Marcadores (HTML pronto): n, destinatarios, texto. -->
+<h2>Resumo de hoje ({{{n}}})</h2><p class="note">Recebem o resumo completo: {{{destinatarios}}}.</p><pre class="mn-pre">{{{texto}}}</pre><div class="bar mn-fim"><span class="sp"></span><button class="s" data-mn="fechar">Fechar</button></div>

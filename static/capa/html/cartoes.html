@@ -1,0 +1,21 @@
+<!--# cartao-ativo -->
+<!-- Cartão de um módulo a que a pessoa tem acesso: o cartão (abre o módulo) + a estrela de favorito.
+     Marcadores: cor, sec (chave da secção), descricao, corpo (ícone + nome + seta, já em HTML), k (chave do favorito), fav ('true'/'false'), estrela (★/☆), dica (texto do favorito). -->
+<div class="hm-w"><button type="button" class="hm-c" style="--c:{{cor}}" data-sec="{{sec}}" title="{{descricao}}">{{{corpo}}}</button><button type="button" class="hm-f" data-fav="{{k}}" aria-pressed="{{fav}}" aria-label="{{dica}}" title="{{dica}}">{{estrela}}</button></div>
+
+<!--# cartao-futuro -->
+<!-- Cartão de um módulo ainda por desenvolver («Em breve»): só aparência. Marcadores: cor, corpo (HTML). -->
+<div class="hm-w"><div class="hm-c futuro" style="--c:{{cor}}" title="Módulo em desenvolvimento" aria-disabled="true">{{{corpo}}}</div></div>
+
+<!--# cartao-bloqueado -->
+<!-- Cartão de um módulo a que a pessoa não tem acesso (esbatido). Marcadores: cor, corpo (HTML). -->
+<div class="hm-w"><div class="hm-c bloq" style="--c:{{cor}}" aria-disabled="true">{{{corpo}}}</div></div>
+
+<!--# cartao-aba -->
+<!-- Cartão de uma aba favorita (nos Favoritos): leva direto a essa aba.
+     Marcadores: cor, aba (chave da aba), nome, modulo (nome do módulo), icone e seta (SVG já pronto), k (chave do favorito). -->
+<div class="hm-w"><button type="button" class="hm-c" style="--c:{{cor}}" data-ft="{{aba}}" title="Abrir {{nome}} em {{modulo}}"><span class="hm-i" aria-hidden="true">{{{icone}}}</span><b>{{nome}}</b><span class="hm-e">{{modulo}}</span><span class="hm-s" aria-hidden="true">{{{seta}}}</span></button><button type="button" class="hm-f" data-fav="{{k}}" aria-pressed="true" aria-label="Tirar dos favoritos" title="Tirar dos favoritos">★</button></div>
+
+<!--# sem-favoritos -->
+<!-- Aviso que aparece nos Favoritos quando ainda não há nenhum. -->
+<p class="note hm-vz">Ainda não marcou nenhum favorito. Clique na <b>☆</b> de um módulo (no Início) ou de uma aba (dentro do módulo) para o ter aqui.</p>

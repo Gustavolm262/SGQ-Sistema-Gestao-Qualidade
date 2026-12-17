@@ -1,0 +1,33 @@
+<!--# resumo-geral -->
+<!-- Página «Resumo geral» (botão «Ver Resumo» do Início): o que a faixa do Início mostra, em detalhe.
+     Marcadores: data (texto, ex. «27/11/2026»), indicadores (HTML: um cartão grande por indicador), secoes (HTML: um cartão de detalhe por indicador), vazio (HTML do aviso se não houver nada para mostrar). -->
+<div class="rg">
+  <div class="rg-topo">
+    <div><h2>Resumo geral</h2><p>Situação de todos os módulos a que tem acesso, a {{data}}. Clique num cartão para abrir a lista já filtrada.</p></div>
+    <button type="button" class="s rg-voltar" id="rg-voltar">← Voltar ao Início</button>
+  </div>
+  <div class="rg-ind">{{{indicadores}}}</div>
+  {{{vazio}}}
+  <div class="rg-grelha">{{{secoes}}}</div>
+</div>
+
+<!--# resumo-indicador -->
+<!-- Cartão grande de um indicador, no topo do Resumo geral. Marcadores: cor, tk (aba de destino), tem (classe « tem» ou vazio), numero, titulo, subtitulo, icone (SVG), classeNumero (« zero» ou vazio). -->
+<button type="button" class="rg-i{{tem}}" style="--c:{{cor}}" data-ft="{{tk}}"><span class="rg-ii">{{{icone}}}</span><span class="rg-it"><b class="rg-n{{classeNumero}}">{{numero}}</b><span>{{titulo}}</span><small>{{subtitulo}}</small></span></button>
+
+<!--# resumo-secao -->
+<!-- Cartão de detalhe de um indicador. Marcadores: cor, icone (SVG), titulo, contagem (número ou texto), legenda (texto sob o título), barra (HTML da barra de distribuição; pode ser vazio), itens (HTML: linhas da lista), rodape (HTML: «+ N mais» e botão «Abrir»). -->
+<section class="rg-c" style="--c:{{cor}}">
+  <header><span class="rg-ci">{{{icone}}}</span><div><h3>{{titulo}}</h3><p>{{legenda}}</p></div><b class="rg-cn">{{contagem}}</b></header>
+  {{{barra}}}
+  <div class="rg-l">{{{itens}}}</div>
+  <footer>{{{rodape}}}</footer>
+</section>
+
+<!--# resumo-a-carregar -->
+<!-- Aviso enquanto os dados do Resumo geral são pedidos ao servidor. -->
+<div class="rg-vazio">A carregar os dados…</div>
+
+<!--# resumo-tudo-ok -->
+<!-- Aviso quando não há nenhum item para mostrar em nenhum indicador. -->
+<div class="rg-vazio rg-ok">✔ Tudo em dia: não há documentos a rever, tarefas, intervenções, certificados, auditorias ou verificações de eficácia em atraso, nem registos por fechar.</div>

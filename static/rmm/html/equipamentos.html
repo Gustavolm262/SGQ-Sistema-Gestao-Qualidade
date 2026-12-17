@@ -1,0 +1,83 @@
+<!--# lote -->
+<!-- Janela «Editar vários RMM(s)». Marcadores (HTML pronto): nSelecionados, campoDetentor, campoTipo, campoGrupo, campoModo, campoPeriodicidade, campoCriterio, campoPadrao, campoEstado, campoSujeito, campoLocal. -->
+<h2>Editar {{{nSelecionados}}} RMM(s)</h2><p class="note">Marque os campos que quer alterar; o valor escolhido fica em todos os RMMs selecionados. Os campos não marcados não mudam.</p>
+  {{{campoDetentor}}}
+  {{{campoTipo}}}
+  {{{campoGrupo}}}
+  {{{campoModo}}}
+  {{{campoPeriodicidade}}}
+  {{{campoCriterio}}}
+  {{{campoPadrao}}}
+  {{{campoEstado}}}
+  {{{campoSujeito}}}
+  {{{campoLocal}}}
+  <div class="bar rm-fim"><button class="p" data-rm="loteAplicar">Aplicar aos {{{nSelecionados}}} RMM(s)</button><span class="sp"></span><button class="s" data-rm="fechar">Cancelar</button></div>
+
+<!--# duplicar -->
+<!-- Janela «Duplicar RMM». Marcadores (HTML pronto): codigo, designacao, campoCodigo, campoDesignacao, campoSerie, id. -->
+<h2>Duplicar RMM</h2><p class="note">Cria um RMM novo com os dados de <b>{{{codigo}}} · {{{designacao}}}</b> (tipo, família, grupo, detentor, verificação, critério, padrão…). Não copia o n.º de série, as verificações nem os ficheiros.</p><div class="f" id="rm-fd">
+  {{{campoCodigo}}}{{{campoDesignacao}}}{{{campoSerie}}}</div>
+  <div class="bar rm-fim"><button class="p" data-rm="eqDupOk">Criar cópia</button><button class="s" data-rm="eqAbrir" data-id="{{{id}}}">Cancelar</button></div>
+
+<!--# novo -->
+<!-- Janela «Novo RMM». Marcadores (HTML pronto): campoCodigo, campoDesignacao, campoTipo, opcoesGrupo, opcoesFamilia, opcoesDetentor, campoSujeito, campoModo, campoPeriodicidade. -->
+<h2>Novo RMM</h2><p class="note">Preencha o essencial; o resto completa-se na ficha do RMM.</p><div class="f" id="rm-fn">
+  {{{campoCodigo}}}{{{campoDesignacao}}}
+  {{{campoTipo}}}
+  <label>Família<select data-f="grupo" data-rmc="eqGrp">{{{opcoesGrupo}}}</select></label><label>Grupo<select data-f="familia">{{{opcoesFamilia}}}</select></label>
+  <label>Detentor (pessoa)<select data-f="detentor_id">{{{opcoesDetentor}}}</select></label>
+  {{{campoSujeito}}}
+  {{{campoModo}}}
+  {{{campoPeriodicidade}}}</div>
+  <div class="rm-foto"><div id="rm-nprev"><span class="rm-ph sem">Sem foto</span></div><div><label class="s rm-flbl">📷 Escolher foto<input type="file" accept="image/*" data-rmc="eqFotoNova" hidden></label> <button type="button" class="s" id="rm-nfx" data-rm="eqFotoNovaX" hidden>Remover foto</button><div class="note">Opcional. Sem foto aparece o logótipo definido em Aparência.</div></div></div>
+  <div class="bar rm-fim"><button class="p" data-rm="eqNovoOk">Criar RMM</button><button class="s" data-rm="fechar">Cancelar</button></div>
+
+<!--# lista -->
+<!-- RMM › RMMs: cabeçalho e a lista padrão (ver nucleo/lista). Marcadores (HTML pronto): cabecalho, lista. -->
+{{{cabecalho}}}
+{{{lista}}}
+
+<!--# ficha -->
+<!-- Janela da ficha de um RMM (moldura com 4 separadores). Marcadores (HTML pronto): codigo, designacao, estado, avisoProblemas, resumo, abaDados, abaCals, abaFich, abaMovs, dados, cals, fich, movs, botaoGuardar, botaoNovaVerif, botaoDuplicar, botaoPdf, botaoEmail (botão «Enviar por e-mail»), botaoEliminar. -->
+<div class="rm-ficha-cab"><h2>{{{codigo}}} · {{{designacao}}}</h2>{{{estado}}}</div>
+  {{{avisoProblemas}}}{{{resumo}}}
+  <div class="rm-abas" role="tablist">{{{abaDados}}}{{{abaCals}}}{{{abaFich}}}{{{abaMovs}}}</div>
+  {{{dados}}}{{{cals}}}{{{fich}}}{{{movs}}}
+  <div class="bar rm-fim">{{{botaoGuardar}}}{{{botaoNovaVerif}}}{{{botaoDuplicar}}}{{{botaoPdf}}}{{{botaoEmail}}}<span class="sp"></span>{{{botaoEliminar}}}<button class="s" data-rm="fechar">Fechar</button></div>
+
+<!--# ficha-movimentos -->
+<!-- Ficha do RMM › separador Movimentos. Marcadores (HTML pronto): oculto, movimentos, formulario. -->
+<div class="rm-pane" data-k="movs" {{{oculto}}}><p class="note">Trocas de detentor, atribuições, devoluções, reparações e inativações. «Troca» e «Atribuição» mudam o detentor; «Abate» passa o RMM a Inativo.</p>
+   {{{movimentos}}}
+   {{{formulario}}}</div>
+
+<!--# ficha-ficheiros -->
+<!-- Ficha do RMM › separador Ficheiros. Marcadores (HTML pronto): oculto, ficheirosCal, ficheiros, anexar. -->
+<div class="rm-pane" data-k="fich" {{{oculto}}}><p class="note">Certificados, relatórios e outros documentos deste RMM.</p>
+   {{{ficheirosCal}}}
+   {{{ficheiros}}}
+   {{{anexar}}}</div>
+
+<!--# ficha-verificacoes -->
+<!-- Ficha do RMM › separador Verificações. Marcadores (HTML pronto): oculto, tabela, botaoNova. -->
+<div class="rm-pane" data-k="cals" {{{oculto}}}>{{{tabela}}}
+   {{{botaoNova}}}</div>
+
+<!--# ficha-dados -->
+<!-- Ficha do RMM › separador Dados. Marcadores (HTML pronto): oculto, foto, botaoFoto, dicaFoto, notaFoto, campoCodigo, campoDesignacao, campoTipo, desativar, opcoesGrupo, opcoesFamilia, campoMarca, campoModelo, campoSerie, opcoesDetentor, detentorTexto, campoLocal, campoSujeito, campoModo, campoPeriodicidade, campoEstado, campoPadrao, campoCriterio, abrirPadrao, campoEPadrao, campoUnidade, campoErro, campoIncerteza, obs. -->
+<div class="rm-pane" data-k="dados" {{{oculto}}}><div id="rm-fe">
+   <h4>Identificação</h4><div class="rm-foto"><div id="rm-fprev">{{{foto}}}</div><div>{{{botaoFoto}}}<div class="note">{{{dicaFoto}}} {{{notaFoto}}}</div></div></div>
+   <div class="f">{{{campoCodigo}}}{{{campoDesignacao}}}
+    {{{campoTipo}}}
+    <label>Família<select data-f="grupo" data-rmc="eqGrp"{{{desativar}}}>{{{opcoesGrupo}}}</select></label><label>Grupo<select data-f="familia"{{{desativar}}}>{{{opcoesFamilia}}}</select></label>
+    {{{campoMarca}}}{{{campoModelo}}}{{{campoSerie}}}</div>
+   <h4>Onde está e com quem</h4><div class="f"><label>Detentor (pessoa)<select data-f="detentor_id"{{{desativar}}}>{{{opcoesDetentor}}}</select></label><input type="hidden" data-f="detentor" value="{{{detentorTexto}}}">{{{campoLocal}}}</div>
+   <h4>Verificação</h4><div class="f">{{{campoSujeito}}}{{{campoModo}}}
+    {{{campoPeriodicidade}}}{{{campoEstado}}}
+    {{{campoPadrao}}}{{{campoCriterio}}}</div>
+   <details class="rm-det"{{{abrirPadrao}}}><summary>Este RMM é um padrão de referência?</summary><div class="f">{{{campoEPadrao}}}{{{campoUnidade}}}{{{campoErro}}}{{{campoIncerteza}}}</div></details>
+   <div class="f"><label class="w">Observações<textarea data-f="obs" rows="2"{{{desativar}}}>{{{obs}}}</textarea></label></div></div></div>
+
+<!--# ficha-resumo -->
+<!-- Ficha do RMM › resumo no topo. Marcadores (HTML pronto): ultima, classeDias, proxima, prazo, detentor, setor, modo, periodicidade. -->
+<div class="rm-resumo"><div><span>Última verificação</span><b>{{{ultima}}}</b></div><div><span>Validade</span><b class="{{{classeDias}}}">{{{proxima}}}</b><small>{{{prazo}}}</small></div><div><span>Detentor</span><b>{{{detentor}}}</b><small>{{{setor}}}</small></div><div><span>Verificação</span><b>{{{modo}}}</b><small>{{{periodicidade}}}</small></div></div>

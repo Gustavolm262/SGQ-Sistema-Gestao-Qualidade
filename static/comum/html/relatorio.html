@@ -1,0 +1,54 @@
+<!--# rel-desenhar -->
+<!-- relatorio (função relDesenhar). Marcadores (HTML pronto): de, ate, dados, conteudo. -->
+<h2 class="rel-no-print" style="margin-top:0">Relatório da revisão pela gestão</h2>
+  <div class="bar rel-no-print"><label>Período de <input type="date" id="rel-de" value="{{{de}}}"></label><label>até <input type="date" id="rel-ate" value="{{{ate}}}"></label>
+    <button class="s" id="rel-atual">Atualizar</button><span class="sp"></span>
+    <button class="s" id="rel-word" {{{dados}}}>⬇ Word (.doc)</button><button class="p" id="rel-imp" {{{dados}}}>🖨 Imprimir / guardar PDF</button></div>
+  <p class="note rel-no-print">Os números vêm do sistema. As caixas de texto a tracejado podem ser preenchidas aqui antes de imprimir ou descarregar.</p>
+  <div id="rel-doc" class="rel-doc">{{{conteudo}}}</div>
+
+<!--# rel-html -->
+<!-- relatorio (função relHtml). Marcadores (HTML pronto): logo, organizacao, subtitulo, de, ate, hoje, geradoPor, relCaixa, caixaContexto, total, totalPeriodo, relPct, emAtraso, atrasoTotal, porEstadoTarefas, criadasNoPeriodo, concluidasNoPeriodo, relTab, notaAtrasoMostradas, tabelaAtrasadas, atrasoPorPessoa, nProximas, tabelaProximas, totalDocumentos, criadosNoPeriodo, alteradosNoPeriodo, revisaoEmAtrasoTotal, revisaoAtrasoTotal, porEstadoDocumentos, semResponsavel, semRevisao, tabelaTipos, tabelaRevisaoAtraso, revisaoProximaTotal, tabelaRevisaoProxima, tabelaNormas, requisitosSemDocumento, totAtiv, caixaNaoConformidades, caixaAuditorias, caixaRecursos, caixaMelhorias, caixaDecisoes, caixaConclusao. -->
+<div class="rel-cab">{{{logo}}}<h1>Revisão pela gestão</h1><p class="rel-sub">{{{organizacao}}}{{{subtitulo}}}</p>
+  <p>Período analisado: <b>{{{de}}}</b> a <b>{{{ate}}}</b> · Gerado em {{{hoje}}} por {{{geradoPor}}}</p></div>
+  <h3>1. Dados da reunião</h3>
+  <table class="rel-form"><tr><th>Data da reunião</th><td><div class="rel-caixa rel-linha" contenteditable="true" data-ph="DD/MM/AAAA"></div></td><th>Local</th><td><div class="rel-caixa rel-linha" contenteditable="true" data-ph=""></div></td></tr>
+  <tr><th>Participantes</th><td colspan="3"><div class="rel-caixa rel-linha" contenteditable="true" data-ph="Nomes e funções"></div></td></tr></table>
+  {{{relCaixa}}}
+  {{{caixaContexto}}}
+  <h3>4. Desempenho do sistema – tarefas</h3>
+  <div class="rel-tiles"><div><b>{{{total}}}</b><span>tarefas no sistema</span></div><div><b>{{{totalPeriodo}}}</b><span>com prazo no período</span></div>
+  <div><b>{{{relPct}}}</b><span>concluídas (das do período)</span></div><div><b class="{{{emAtraso}}}">{{{atrasoTotal}}}</b><span>em atraso hoje</span></div></div>
+  <p>Estado atual: {{{porEstadoTarefas}}}. Criadas no período: <b>{{{criadasNoPeriodo}}}</b>. Dadas como concluídas no período (registo de auditoria): <b>{{{concluidasNoPeriodo}}}</b>.</p>
+  <h4>Tarefas com prazo no período, por setor</h4>
+  {{{relTab}}}
+  <h4>Tarefas em atraso ({{{atrasoTotal}}}{{{notaAtrasoMostradas}}})</h4>
+  {{{tabelaAtrasadas}}}
+  {{{atrasoPorPessoa}}}
+  <h4>Previstas para os próximos 30 dias ({{{nProximas}}})</h4>
+  {{{tabelaProximas}}}
+  <h3>5. Desempenho do sistema – documentos</h3>
+  <div class="rel-tiles"><div><b>{{{totalDocumentos}}}</b><span>documentos</span></div><div><b>{{{criadosNoPeriodo}}}</b><span>criados no período</span></div><div><b>{{{alteradosNoPeriodo}}}</b><span>criados/alterados no período</span></div>
+  <div><b class="{{{revisaoEmAtrasoTotal}}}">{{{revisaoAtrasoTotal}}}</b><span>com revisão em atraso</span></div></div>
+  <p>Por estado: {{{porEstadoDocumentos}}}. Documentos (exceto obsoletos) sem responsável: <b>{{{semResponsavel}}}</b>; sem data de revisão: <b>{{{semRevisao}}}</b>.</p>
+  {{{tabelaTipos}}}
+  <h4>Revisão em atraso ({{{revisaoAtrasoTotal}}})</h4>
+  {{{tabelaRevisaoAtraso}}}
+  <h4>Revisão prevista nos próximos 90 dias ({{{revisaoProximaTotal}}})</h4>
+  {{{tabelaRevisaoProxima}}}
+  <h3>6. Cobertura das normas</h3>
+  {{{tabelaNormas}}}
+  {{{requisitosSemDocumento}}}
+  <h3>7. Atividade registada no período</h3>
+  {{{totAtiv}}}
+  {{{caixaNaoConformidades}}}
+  {{{caixaAuditorias}}}
+  {{{caixaRecursos}}}
+  {{{caixaMelhorias}}}
+  {{{caixaDecisoes}}}
+  {{{caixaConclusao}}}
+  <div class="rel-assin"><div>Elaborado por<br><br>______________________</div><div>Aprovado pela gestão<br><br>______________________</div></div>
+
+<!--# rel-word -->
+<!-- relatorio (função relWord). Marcadores (HTML pronto): css, innerHTML. -->
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Revisão pela gestão</title><style>{{{css}}}</style></head><body>{{{innerHTML}}}</body></html>

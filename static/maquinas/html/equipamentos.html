@@ -1,0 +1,36 @@
+<!--# hoje -->
+<!-- Máquinas › Hoje: pesquisa, filtros, totais, intervenções preventivas a vencer e intervenções. Marcadores (HTML pronto): pesquisa, ordem, selTodas, selAtraso, selHoje, selConcl, filtros, opcoesDias, botaoExtra, vazio, run, clsAtraso, nAtraso, clsHoje, nHoje, nBreve, dias, nCurso, nFeitas, tempoFeitas, nAvarias, lista, barra, concluidas, semData. -->
+<div class="bar"><input id="eq-hq" data-eq="hq" type="search" placeholder="Pesquisar máquina, marca, intervenção preventiva…" value="{{{pesquisa}}}" style="min-width:240px" aria-label="Pesquisar"><button class="s" data-eq="hord" title="Alternar a ordem das máquinas">Ordem: {{{ordem}}}</button><select data-eq="hs" aria-label="Situação"><option value=""{{{selTodas}}}>Pendentes (atraso, hoje e a vencer)</option><option value="at"{{{selAtraso}}}>Só em atraso</option><option value="hj"{{{selHoje}}}>Só para hoje</option><option value="ok"{{{selConcl}}}>Concluídos</option></select>{{{filtros}}}<label class="note">Avisar com <select data-eq="h">{{{opcoesDias}}}</select> dias</label><span class="sp"></span>{{{botaoExtra}}}</div>
+ {{{vazio}}}{{{run}}}
+ <div class="tiles"><div class="tile"><b class="{{{clsAtraso}}}">{{{nAtraso}}}</b><span>em atraso</span></div><div class="tile"><b class="{{{clsHoje}}}">{{{nHoje}}}</b><span>para hoje</span></div><div class="tile"><b>{{{nBreve}}}</b><span>nos próximos {{{dias}}} dias</span></div><div class="tile"><b>{{{nCurso}}}</b><span>intervenções em curso</span></div></div>
+ <p class="note">Neste mês: {{{nFeitas}}} intervenções concluídas ({{{tempoFeitas}}}), {{{nAvarias}}} avaria(s). Só aparecem equipamentos <b>ativos</b>.</p>
+ {{{lista}}}
+ {{{barra}}}
+ {{{concluidas}}}
+ {{{semData}}}
+
+<!--# matriz-topo -->
+<!-- Máquinas › Matriz: pesquisa, botão lista/grelha e total. Marcadores (HTML pronto): pesquisa, rotuloVista, total. -->
+<div class="bar"><input id="eq-mq" data-eq="mq" type="search" placeholder="Procurar intervenção preventiva" value="{{{pesquisa}}}" style="flex:1"><button class="s" data-eq="mg">{{{rotuloVista}}}</button><span class="note">{{{total}}} intervenções preventivas</span></div>
+
+<!--# matriz-grelha -->
+<!-- Máquinas › Matriz (grelha): intervenções preventivas nas linhas, equipamentos nas colunas. Marcadores (HTML pronto): colunas, linhas. -->
+<div class="tw"><table class="eqgr"><tr><th>Intervenção preventiva</th>{{{colunas}}}</tr>{{{linhas}}}</table></div>
+
+<!--# avisos -->
+<!-- Máquinas › Avisos automáticos (definições). Marcadores (HTML pronto): ativo, desativar, dias, atraso, repetir, maxDias, selPermitir, selAvisar, selBloquear, rodape. -->
+<div class="lcard"><h2 style="margin-top:0">Avisos automáticos dos equipamentos</h2>
+ <p class="note">O sistema cria <b>um aviso por equipamento</b> (não um por intervenção preventiva) quando há intervenções preventivas a vencer ou em atraso. O aviso vai para o responsável do equipamento, para os administradores e para quem gere os equipamentos (aba Notificações). Equipamentos inativos não geram avisos. O sistema verifica de 10 em 10 minutos.</p>
+ <div class="f1"><label class="ck"><input type="checkbox" id="ec-ativo" {{{ativo}}}{{{desativar}}}> Avisos ligados</label>
+ <label class="col-m">Avisar quando faltarem (dias, separados por vírgula; até 6)<input id="ec-dias" value="{{{dias}}}" placeholder="30, 7"{{{desativar}}}></label>
+ <label class="ck"><input type="checkbox" id="ec-atr" {{{atraso}}}{{{desativar}}}> Avisar intervenções preventivas em atraso</label>
+ <label>Repetir o aviso de atraso a cada (dias; 0 = uma só vez)<input id="ec-rep" type="number" min="0" max="90" value="{{{repetir}}}"{{{desativar}}}></label>
+ <label>Parar de avisar após (dias de atraso)<input id="ec-max" type="number" min="1" max="3650" value="{{{maxDias}}}"{{{desativar}}}></label>
+ <label>Quando o stock de um material não chega para a intervenção<select id="ec-sn"{{{desativar}}}><option value="permitir"{{{selPermitir}}}>Permitir (o stock pode ficar negativo)</option><option value="avisar"{{{selAvisar}}}>Avisar e pedir confirmação</option><option value="bloquear"{{{selBloquear}}}>Bloquear (não deixa concluir)</option></select></label></div>
+ <p id="em" class="bad"></p>{{{rodape}}}</div>
+ <p class="note">Além disto, uma <b>avaria</b> registada avisa logo o responsável e a gestão; quando é concluída, avisa de novo.</p>
+
+<!--# tipos -->
+<!-- Máquinas › Tipos de intervenção preventiva. Marcadores (HTML pronto): lista (a lista padrão: «Nova intervenção preventiva», abas, pesquisa e tabela). -->
+{{{lista}}}
+ <p class="note">Mudar o texto de uma intervenção preventiva não altera o histórico já registado (cada intervenção guarda o texto da altura). Uma intervenção preventiva inativa deixa de poder ser acrescentada a planos.</p>

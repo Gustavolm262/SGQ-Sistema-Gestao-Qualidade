@@ -1,0 +1,57 @@
+/* LISTA PADRÃO (static/nucleo/js/lista-padrao.js): abas de filtro, barra de filtros, colunas, seleção, ordenação, rolagem só nas linhas */
+.lp-pilulas { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.lp-pilulas button { font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.lp-pilulas button small { color: var(--mut); margin-left: 3px; }
+.lp-pilulas button:hover { border-color: var(--acc); }
+.lp-pilulas button[aria-selected='true'] { background: var(--acc); color: var(--onacc, #fff); border-color: var(--acc); font-weight: 600; }
+.lp-pilulas button[aria-selected='true'] small { color: inherit; opacity: .85; }
+.lp-f { margin-bottom: 8px; }
+.lp-f input[type=search] { flex: 1; min-width: 240px; }
+.lp-f2 { margin-bottom: 8px; align-items: center; }
+.lp-w { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.lp-sc { max-height: 60vh; min-height: 160px; overflow: auto; } /* a altura certa é medida por LP.ajustar() */
+.lp-tab tr.lp-lk:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+.lp-tab { border-collapse: collapse; width: 100%; min-width: 860px; }
+.lp-tab th, .lp-tab td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.lp-tab th { font-size: 12px; color: var(--mut); font-weight: 600; background: var(--panel); }
+.lp-tab thead th { position: sticky; top: 0; z-index: 1; background: var(--panel); box-shadow: 0 1px 0 var(--line); }
+.lp-tab td small { display: block; color: var(--mut); }
+.lp-tab button.s, .lp-tab a.s { padding: 4px 10px; font-size: 13px; white-space: nowrap; }
+.lp-tab tr.lp-fraco { opacity: .6; }
+.lp-tab tr.lp-lk { cursor: pointer; }
+.lp-tab tr.lp-lk:hover td { background: color-mix(in srgb, var(--acc) 8%, var(--panel)); }
+.lp-n { padding: 14px; color: var(--mut); }
+.lp-cx { width: 34px; text-align: center; }
+.lp-tab td.lp-cx, .lp-tab th.lp-cx { padding-left: 8px; padding-right: 4px; }
+.lp-ord { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; display: inline-flex; gap: 5px; align-items: center; }
+.lp-ord i { font-style: normal; font-size: 10px; opacity: .45; }
+.lp-tab th[aria-sort=ascending] .lp-ord i, .lp-tab th[aria-sort=descending] .lp-ord i { opacity: 1; color: var(--acc); }
+.lp-ord:hover i { opacity: 1; }
+.lp-tab th:has(> .lp-ord) { padding: 0; }
+.lp-tab th > .lp-ord { width: 100%; height: 100%; box-sizing: border-box; padding: 8px 10px; justify-content: flex-start; }
+.lp-tab th > .lp-ord:hover { background: color-mix(in srgb, var(--acc) 8%, var(--panel)); }
+#lp-pg { margin-top: 8px; }
+@media (max-width: 760px) { body .lp-sc { max-height: none; } }
+.lp-tab tr.lp-det > td { background: var(--soft); padding: 8px 12px 10px 28px; }
+.lp-tab tr.lp-lk[aria-expanded=true] .eqsq { transform: rotate(90deg); }
+.lp-tab .eqsq { display: inline-block; width: 14px; color: var(--mut); transition: transform .15s; }
+
+.lp-per { flex-wrap: wrap; }
+.lp-aviso { padding: 4px 8px; border-left: 3px solid var(--warn, #b7791f); background: color-mix(in srgb, var(--warn, #b7791f) 10%, transparent); border-radius: 3px; }
+
+/* estado vazio que ensina */
+.lp-ensina { text-align: center; padding: 28px 14px; }
+.lp-ens { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.lp-ens-i { font-size: 28px; color: var(--mut); line-height: 1; }
+.lp-ens b { color: var(--ink); font-size: 16px; }
+.lp-ens p { margin: 0; color: var(--mut); }
+.lp-mais { margin-top: 6px; }
+/* lista vazia: o aviso que ensina mostra-se inteiro (sem altura limitada nem rolagem, que o cortavam por baixo do cabeçalho) */
+.lp-sc:has(.lp-ensina) { max-height: none !important; overflow: visible; }
+
+/* Telemóvel: pesquisa numa linha e os seletores dois a dois, para a lista aparecer sem rolar tanto */
+@media (max-width: 560px) {
+  .lp-f { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lp-f > input[type=search], .lp-f > label, .lp-f > button, .lp-f > .sp { grid-column: 1 / -1; }
+  .lp-f > select { width: 100%; min-width: 0; min-height: 42px; }
+}

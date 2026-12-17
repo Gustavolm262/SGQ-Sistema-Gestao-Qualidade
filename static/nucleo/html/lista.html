@@ -1,0 +1,12 @@
+<!--# lista -->
+<!-- Lista padrão (LP.corpo, em lista-padrao.js): o desenho único das listas com colunas. Marcadores: id (chave da lista), pilulas (HTML pronto), q, ph (texto da pesquisa), filtros (seletores, HTML pronto), periodo (barra «De… até…», HTML pronto ou vazio), botoes (⚙ Colunas e Exportar), todos (caixa de selecionar tudo), colunas (<th>), linhas (<tr>), pagina (barra de páginas), n (contagem), sel (selecionados). -->
+<div class="subnav lp-pilulas" role="tablist">{{{pilulas}}}</div>
+<div class="bar lp-f">
+ <input type="search" id="lp-q" data-lpi="q" data-l="{{id}}" placeholder="{{ph}}" value="{{{q}}}" aria-label="Pesquisar">
+ {{{filtros}}}
+ <button class="s" data-lp="limpar" data-l="{{id}}" title="Limpar todos os filtros">Limpar</button>
+</div>
+{{{periodo}}}
+<div class="bar lp-f2">{{{botoes}}}<span class="sp"></span><span class="note" id="lp-sel">{{{sel}}}</span><span class="note" id="lp-n">{{{n}}}</span></div>
+<div class="lp-w lp-sc"><table class="lp-tab"><thead><tr><th class="lp-cx">{{{todos}}}</th>{{{colunas}}}</tr></thead><tbody id="lp-tb">{{{linhas}}}</tbody></table></div>
+<div id="lp-pg">{{{pagina}}}</div>

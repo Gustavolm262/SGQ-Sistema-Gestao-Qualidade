@@ -1,0 +1,14 @@
+<!--# conteudo-notp-2 -->
+<!-- notificacoes (função conteudoNotp). Marcadores (HTML pronto): lida, id, msg, icone, tipo, tit, data. -->
+<button type="button" class="np-i{{{lida}}}" data-np="{{{id}}}" title="{{{msg}}}"><span class="np-p" aria-hidden="true"></span><span class="np-t"><b>{{{icone}}}{{{msg}}}</b><small>{{{tipo}}}{{{tit}}} · {{{data}}}</small></span></button>
+
+<!--# conteudo-notp -->
+<!-- notificacoes (função conteudoNotp). Marcadores (HTML pronto): novas, lista, botaoMarcarVistas, contagem. -->
+<div class="np-c"><b>Notificações</b><span class="note">{{{novas}}}</span></div>
+{{{lista}}}
+<div class="np-r">{{{botaoMarcarVistas}}}<button type="button" class="s" id="np-todas">Ver todas{{{contagem}}}</button></div>
+
+<!--# v-not -->
+<!-- notificacoes (função vNot). Marcadores: texto (resumo), mais (botão «Carregar mais antigas», HTML pronto ou vazio), lista (HTML pronto da lista padrão: LP.corpo('not')). -->
+<div class="bar"><span class="note">{{texto}}</span>{{{mais}}}</div>
+{{{lista}}}

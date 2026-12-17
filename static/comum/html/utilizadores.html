@@ -1,0 +1,18 @@
+<!--# v-usr -->
+<!-- utilizadores (função vUsr). Marcador (HTML pronto): lista (a lista padrão, ver nucleo/lista). -->
+<p class="note" style="margin:0 0 8px">Tudo o que for criado ou alterado fica registado com o utilizador que tinha sessão iniciada.</p>
+{{{lista}}}
+
+<!--# edit-user -->
+<!-- utilizadores (função editUser). Marcadores (HTML pronto): titulo, username, nomeOff, campoPessoa, campoPapel, campoEstado, rotuloSenha, escolhaPerfil, permCampos. -->
+<h2 style="margin-top:0">{{{titulo}}}</h2><div class="f">
+ <label>Utilizador *<input id="d1" value="{{{username}}}" {{{nomeOff}}} autocomplete="off"></label>
+ {{{campoPessoa}}}
+ {{{campoPapel}}}
+ {{{campoEstado}}}
+ <label class="w">{{{rotuloSenha}}}<input id="d5" type="password" autocomplete="new-password"></label></div>
+ <h3>Permissões</h3>
+ {{{escolhaPerfil}}}
+ <div id="perms">{{{permCampos}}}</div>
+ <p class="note">Administradores têm sempre acesso total. Cada utilizador só vê as secções (Gestão documental, Máquinas, RMM) e as abas a que tem acesso; clique no título de cada secção para a abrir ou recolher (vêm recolhidas); as ações de cada módulo (apagar, importar, anular…) só se ligam com «Pode editar»; em «Só consulta» pode ver mas não alterar. Os perfis (Configurações › Perfis) são predefinições que se aplicam com um clique. Só os administradores podem alterar palavras-passe (aqui, em «Nova palavra-passe»). Um utilizador desativado deixa de entrar, mas o histórico mantém-se. Se a pessoa ainda não existe, crie-a primeiro em Configurações › Pessoas.</p><p id="em" class="bad"></p>
+ <div class="bar" style="margin:16px 0 0"><button class="p" id="sv">Guardar</button><button class="s" id="cx">Cancelar</button></div>

@@ -1,0 +1,18 @@
+<!--# v-bd -->
+<!-- base-dados.js (função vBd). Marcadores: total (texto, peso do banco), nTabelas, maiores (HTML: as 3 tabelas mais pesadas), versao (texto), lista (a lista padrão, ver nucleo/lista). -->
+<div class="bar"><span class="note">Guia das tabelas do banco de dados para o suporte: <b>o que cada uma guarda</b> e <b>quanto pesa</b>. O banco ocupa <b>{{total}}</b> em <b>{{nTabelas}}</b> tabelas.</span><span class="sp"></span><a class="s btn" href="/api/basedados/guia.pdf" download title="O guia completo (o que cada tabela guarda e o peso) em PDF, para consultar fora do programa">⬇ Guia em PDF</a><button class="s" data-bd="atualizar" title="Volta a medir o peso e as linhas de todas as tabelas">↻ Atualizar</button></div>
+<p class="note" style="margin:0 0 8px">Mais pesadas: {{{maiores}}}</p>
+{{{lista}}}
+<p class="note" style="margin-top:6px">«Dados» é a tabela (inclui os ficheiros guardados nela), «Índices» são as estruturas de pesquisa e «Total» é a soma. A contagem de linhas é exata. {{versao}}</p>
+
+<!--# bd-ficha -->
+<!-- base-dados.js (função bdAbrir). Marcadores: nome (esquema.tabela), modulo, tipo, descricao, nota (HTML ou vazio), linhas, dados, indices, ficheiros, total, nColunas, colunas (HTML: linhas da tabela de colunas). -->
+<h2 style="margin-top:0"><code>{{nome}}</code></h2>
+<p class="note" style="margin:0 0 8px">{{modulo}} · {{tipo}}</p>
+<p>{{descricao}}</p>
+{{{nota}}}
+<div class="bd-nums"><div><b>{{linhas}}</b><span>linhas</span></div><div><b>{{dados}}</b><span>dados</span></div><div><b>{{ficheiros}}</b><span>dos quais ficheiros e textos grandes</span></div><div><b>{{indices}}</b><span>índices</span></div><div><b>{{total}}</b><span>total</span></div></div>
+<h3 style="margin:14px 0 6px">Colunas ({{nColunas}})</h3>
+<div class="lp-w" style="max-height:260px;overflow:auto"><table class="lp-tab"><thead><tr><th>Coluna</th><th>Tipo</th><th>Obrigatória</th></tr></thead><tbody>{{{colunas}}}</tbody></table></div>
+<p class="note" style="margin-top:8px">Para consultar no PostgreSQL (só leitura): <code>SELECT * FROM {{nome}} LIMIT 50;</code></p>
+<div class="bar" style="margin:10px 0 0"><button class="s" data-bd="fechar">Fechar</button></div>

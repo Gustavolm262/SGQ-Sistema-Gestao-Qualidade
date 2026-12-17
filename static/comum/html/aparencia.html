@@ -1,0 +1,41 @@
+<!--# v-apar -->
+<!-- aparencia (função vApar). Marcadores (HTML pronto): campoNome, campoSubtitulo, corSistema, logo, botaoRemoverLogo, corMenu, corDestaque, fundo, botaoRemoverFundo, maq. -->
+<div class="apar">
+ <p class="note">Tudo o que escolher aqui vale para todos os utilizadores e fica guardado no servidor.</p>
+ <h2>Identidade</h2>
+ <div class="f">
+  {{{campoNome}}}
+  {{{campoSubtitulo}}}
+  <label>Cor principal (botões, abas, realces)<span class="corl"><input type="color" id="ap3" value="{{{corSistema}}}"><button type="button" class="s" id="ap3r">Repor cor original</button></span></label>
+ </div>
+ <h2>Logótipo</h2>
+ <div class="logo-cfg">{{{logo}}}
+ <div><input type="file" id="aplg" accept="image/png,image/jpeg,image/gif,image/webp">{{{botaoRemoverLogo}}}</div></div>
+ <p class="note">Imagem PNG, JPG, GIF ou WEBP até 1 MB. Um PNG com fundo transparente fica melhor.</p>
+ <h2>Menu lateral e ecrã inicial</h2>
+ <div class="f">
+  <label>Cor do menu lateral<span class="corl"><input type="color" id="apm1" value="{{{corMenu}}}"><button type="button" class="s" id="apm1r">Repor cor original</button></span></label>
+  <label>Cor do botão ativo (Início, Favoritos…)<span class="corl"><input type="color" id="apm2" value="{{{corDestaque}}}"><button type="button" class="s" id="apm2r">Repor cor original</button></span></label>
+ </div>
+ <div class="logo-cfg">{{{fundo}}}
+ <div><input type="file" id="apfd" accept="image/png,image/jpeg,image/webp">{{{botaoRemoverFundo}}}</div></div>
+ <p class="note">Foto de fundo do ecrã inicial: imagem larga (paisagem) PNG, JPG ou WEBP até 3 MB; fotos de telemóvel muito grandes são reduzidas ao enviar. As cores do menu e a foto ficam guardadas assim que as escolhe.</p>
+ {{{maq}}}
+ <div class="bar"><button class="p" id="apsv">Guardar aparência</button><span id="apm" class="note"></span></div></div>
+
+<!--# v-apar-normas -->
+<!-- Gestão documental › Administração › Aparência (função vAparNormas). Marcadores: cores (HTML pronto: uma <label> com seletor de cor por norma), vermelho e amarelo (n.º dos limites do semáforo). -->
+<div class="apar">
+ <p class="note">A cor de cada norma vale para todos os utilizadores e fica guardada no servidor.</p>
+ <h2>Cores das normas</h2>
+ <div class="cn">{{{cores}}}</div>
+ <p class="note">Usadas nas etiquetas dos documentos, nos cartões do Resumo e na Matriz de conformidade. <button type="button" class="s" id="apn-rp">Repor cores das normas</button></p>
+  <h2>Semáforo das percentagens</h2>
+ <div class="f">
+  <label>Vermelho abaixo de (%)<input type="number" id="apn-v" min="0" max="99" value="{{vermelho}}"></label>
+  <label>Amarelo abaixo de (%) — a partir daí fica verde<input type="number" id="apn-a" min="1" max="100" value="{{amarelo}}"></label>
+ </div>
+ <p class="note">Define a cor das barras de cobertura das normas e do indicador «requisitos com documento».</p>
+ <div class="bar"><button class="p" id="apn-sv">Guardar aparência</button><span id="apn-m" class="note"></span></div>
+</div>
+

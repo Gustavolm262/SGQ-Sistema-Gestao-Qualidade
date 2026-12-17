@@ -1,0 +1,91 @@
+<!--# pagina -->
+<!-- Moldura de cada aba das Auditorias. Marcadores (HTML pronto): cabecalho, corpo. -->
+{{{cabecalho}}}
+<div id="aut-corpo">{{{corpo}}}</div>
+
+<!--# painel -->
+<!-- Resumo das Auditorias. Marcadores (HTML pronto): cabecalho, kpis, alerta, internas, externas, cliforn, temas, alertas, notas. -->
+{{{cabecalho}}}
+<div class="mn-kpis">{{{kpis}}}</div>
+{{{alerta}}}
+<div class="mn-duo">
+  <section class="mn-cartao"><h3>Auditorias internas</h3><div class="mn-kpis">{{{internas}}}</div></section>
+  <section class="mn-cartao"><h3>Auditorias externas (SGS)</h3><div class="mn-kpis">{{{externas}}}</div></section>
+</div>
+<section class="mn-cartao"><h3>Clientes e fornecedores (2.ª parte)</h3><div class="mn-kpis">{{{cliforn}}}</div></section>
+<section class="mn-cartao"><h3>Mesmo tema em auditorias internas e externas</h3><p class="note">Onde a auditoria interna e a SGS tocaram o mesmo assunto: prioridade para o ano seguinte.</p>
+  <div class="mn-w"><table class="mn-tab"><thead><tr><th>Tema</th><th>Internas</th><th>Externas</th></tr></thead><tbody>{{{temas}}}</tbody></table></div></section>
+<section class="mn-cartao"><h3>O que pede atenção</h3><p class="note">Calculado dos dados: muda sozinho quando as listas mudam.</p>{{{alertas}}}</section>
+<section class="mn-cartao"><h3>Notas</h3>{{{notas}}}</section>
+
+<!--# form -->
+<!-- Janela de um registo. Marcadores (HTML pronto): titulo, campos, extra (anexos, histórico e fecho), botoes. -->
+<h2>{{{titulo}}}</h2>
+<div class="f" id="aut-form">{{{campos}}}</div>
+<p class="note">Os campos com * são obrigatórios.</p>
+<div class="bar mn-fim"><span class="sp"></span><button class="s" data-mn="fechar">Cancelar</button>{{{botoes}}}</div>
+{{{extra}}}
+
+<!--# extra -->
+<!-- Por baixo do formulário (só em registos já criados). Marcadores (HTML pronto): fecho, anexos, historico. -->
+{{{fecho}}}
+{{{anexos}}}
+<section class="mn-cartao aut-sec"><h3>Histórico de alterações</h3><div id="aut-hist"><p class="note">A carregar…</p></div></section>
+
+<!--# anexos -->
+<!-- Anexos do registo. Marcadores (HTML pronto): enviar. -->
+<section class="mn-cartao aut-sec"><h3>Anexos (evidências)</h3><div id="aut-anx"><p class="note">A carregar…</p></div>{{{enviar}}}</section>
+
+<!--# nota -->
+<!-- Cartão de texto. Marcadores (HTML pronto): titulo, texto. -->
+<section class="mn-cartao"><h3>{{{titulo}}}</h3>{{{texto}}}</section>
+
+<!--# matriz -->
+<!-- Documentos obrigatórios por ano. Marcadores (HTML pronto): titulo, nota, colunas, linhas. -->
+<section class="mn-cartao"><h3>{{{titulo}}}</h3><div class="mn-w"><table class="mn-tab"><thead><tr><th>Documento obrigatório</th>{{{colunas}}}</tr></thead><tbody>{{{linhas}}}</tbody></table></div><p class="note">{{{nota}}}</p></section>
+
+<!--# roteiro -->
+<!-- Progresso do roteiro. Marcadores (HTML pronto): titulo, pct, nota. -->
+<section class="mn-cartao"><h3>{{{titulo}}}</h3><div class="aut-bar"><i style="width:{{pct}}%"></i></div><p class="note">{{{nota}}}</p></section>
+
+<!--# fechar -->
+<!-- Janela «Fechar a constatação». Marcadores (HTML pronto): titulo, aviso, decisoes, hoje. -->
+<h2>{{{titulo}}}</h2>
+{{{aviso}}}
+<div class="f" id="aut-ffecho">
+  <label>Decisão de eficácia *<select data-f="decisao">{{{decisoes}}}</select></label>
+  <label>Data do fecho<input type="date" data-f="data" value="{{hoje}}"></label>
+  <label class="w">Nota (opcional)<textarea data-f="nota" rows="2" maxlength="500" placeholder="Ex.: verificado em obra, ver relatório anexo"></textarea></label>
+</div>
+<div class="bar mn-fim"><span class="sp"></span><button class="s" data-mn="fechar">Cancelar</button><button class="p" data-aut="fecharOk">Fechar a constatação</button></div>
+
+<!--# reabrir -->
+<!-- Janela «Reabrir a constatação». Marcadores (HTML pronto): titulo. -->
+<h2>{{{titulo}}}</h2>
+<div class="f" id="aut-freab"><label class="w">Motivo da reabertura *<textarea data-f="motivo" rows="3" maxlength="500" placeholder="Ex.: a SGS pediu nova evidência"></textarea></label></div>
+<div class="bar mn-fim"><span class="sp"></span><button class="s" data-mn="fechar">Cancelar</button><button class="p" data-aut="reabrirOk">Reabrir</button></div>
+
+<!--# admin -->
+<!-- Administração das Auditorias. Marcadores (HTML pronto): cabecalho, abas, corpo. -->
+{{{cabecalho}}}
+<div class="mn-sub" role="tablist">{{{abas}}}</div>
+<div id="aut-ad">{{{corpo}}}</div>
+
+<!--# avisos -->
+<!-- Administração › Avisos. Marcadores (HTML pronto): quando, tipos, destinatarios, dias, ativos, desativar, ultimo, botoes. -->
+<section class="mn-cartao" id="aut-fcfg"><h3>Avisos</h3><p class="note">Os avisos aparecem nas <b>Notificações</b> (o sino) e seguem por e-mail se o envio estiver ligado. {{{quando}}}</p>
+  <div class="f">
+   <div class="w"><b>O que avisar</b>{{{tipos}}}</div>
+   <div class="w"><b>Quem recebe o resumo completo</b><p class="note">Sem ninguém escolhido, recebem as contas que editam as Auditorias ou as administram.</p>{{{destinatarios}}}</div>
+   {{{dias}}}
+   <label class="ck"><input type="checkbox" data-f="alertasAtivos" {{{ativos}}}{{{desativar}}}> Criar os avisos automaticamente (às segundas-feiras, a partir das 07:00)</label></div>
+  <p class="note">{{{ultimo}}}</p>
+  {{{botoes}}}</section>
+
+<!--# resumo-dia -->
+<!-- Janela «Resumo de hoje». Marcadores (HTML pronto): n, destinatarios, texto. -->
+<h2>Resumo de hoje ({{{n}}})</h2><p class="note">Recebem o resumo completo: {{{destinatarios}}}.</p><pre class="mn-pre">{{{texto}}}</pre><div class="bar mn-fim"><span class="sp"></span><button class="s" data-mn="fechar">Fechar</button></div>
+
+<!--# textos -->
+<!-- Administração › Textos. Marcadores (HTML pronto): blocos. -->
+<section class="mn-cartao"><h3>Textos descritivos</h3><p class="note">Os textos que explicam cada aba. Edite-os aqui (não está escrito no programa). «Repor» volta ao texto de origem.</p>{{{blocos}}}</section>

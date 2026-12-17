@@ -1,0 +1,57 @@
+<!--# ler-codigo -->
+<!-- Janela «Ler código». Marcadores (HTML pronto): botaoCamera. -->
+<h2 style="margin-top:0">Ler código</h2><p class="note" style="margin-top:0">Com o cursor no campo, leia o código QR ou o código de barras com o leitor (ou escreva o código e carregue em Enter).</p>
+ <div class="bar" style="margin:0"><input id="rl-sc" style="flex:1;min-width:200px" placeholder="Código lido…" autocomplete="off" autofocus><button class="p" data-eq="rlproc">Procurar</button>{{{botaoCamera}}}</div>
+ <div id="rl-cam" style="margin-top:8px"></div><div id="rl-scr" style="margin-top:10px"></div>
+ <div class="bar" style="margin:16px 0 0"><span class="sp"></span><button class="s" data-eq="rlfechar">Fechar</button></div>
+
+<!--# preview -->
+<!-- Pré-visualização / impressão de um relatório ou etiqueta. Marcadores (HTML pronto): titulo, soSelecionados, opcoesFiltro, opcoesOperador, valorFiltro, opcoesOrdem, rolo, copias, opcoesZoom, botaoExcel. -->
+<div class="rl-bar"><b>{{{titulo}}}</b>{{{soSelecionados}}}
+ <label>Filtro <select id="rg-ff">{{{opcoesFiltro}}}</select><select id="rg-fo">{{{opcoesOperador}}}</select><input id="rg-fv" size="10" value="{{{valorFiltro}}}" placeholder="valor"></label>
+ <label>Ordenar <select id="rg-ord">{{{opcoesOrdem}}}</select></label>
+ {{{rolo}}}
+ {{{copias}}}
+ <label>Zoom <select id="rg-z">{{{opcoesZoom}}}</select></label>
+ <span id="rg-n" style="color:var(--rl-mut)"></span>
+ <button class="p" id="rg-imp">🖨 Imprimir / PDF</button>{{{botaoExcel}}}<button id="rg-fc">✕ Fechar</button></div><div id="rg-pv" class="rl-sheet"></div>
+
+<!--# imprimir-selecionados -->
+<!-- Janela «Imprimir selecionados» (escolha do relatório). Marcadores (HTML pronto): nSelecionados, botoes. -->
+<p><b>Imprimir {{{nSelecionados}}} selecionado(s)</b><br>Escolha o relatório ou a etiqueta:</p><div class="rl-esc">{{{botoes}}}</div><div class="bar"><span class="sp"></span><button type="button" class="s" data-x="1">Cancelar</button></div>
+
+<!--# imagem -->
+<!-- Janela «Imagem» do designer. Marcadores (HTML pronto): guardarBiblioteca, biblioteca. -->
+<h2 style="margin-top:0">Imagem</h2>
+ <div class="bar"><label class="p eqlbl" style="cursor:pointer">📁 Escolher do computador…<input type="file" id="rl-imgf" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label>{{{guardarBiblioteca}}}</div>
+ <p id="em" class="bad"></p><h3>Biblioteca de imagens</h3>
+ {{{biblioteca}}}
+ <div class="bar" style="margin-top:12px"><button class="s" data-eq="fechar">Cancelar</button></div>
+
+<!--# editor -->
+<!-- Moldura do editor visual de relatórios e etiquetas. Marcadores (HTML pronto): opcoesZoom, opcoesGrelha. -->
+<div class="rl-top">
+ <label>Nome * <input id="rl-nome" size="22" maxlength="80" placeholder="Nome do relatório"></label>
+ <label>Tipo <select id="rl-tipo"><option value="a4">Folha</option><option value="etiqueta">Etiqueta</option></select></label>
+ <label>Formato <select id="rl-fmt"></select></label>
+ <label><input id="rl-w" type="number" min="10" max="1000" step="1" style="width:68px"> × <input id="rl-h" type="number" min="10" max="1500" step="1" style="width:68px"> mm</label>
+ <label>Dados <select id="rl-pipe"></select></label>
+ <label id="rl-lg">Agrupar <select id="rl-grp"></select></label>
+ <label>Ordenar <select id="rl-ord"></select></label>
+ <label>Zoom <select id="rl-z">{{{opcoesZoom}}}</select></label>
+ <label>Grade <select id="rl-gr">{{{opcoesGrelha}}}</select></label>
+ <button id="rl-un" title="Desfazer (Ctrl+Z)">↶</button><button id="rl-re" title="Refazer (Ctrl+Y)">↷</button>
+ <span style="flex:1"></span><button id="rl-pv">▶ Pré-visualizar</button><button class="p" id="rl-sv">💾 Guardar</button><button id="rl-fc">✕ Fechar</button></div>
+<div class="rl-main"><div class="rl-pn"><h3>Elementos</h3><div class="rl-tools">
+ <button data-add="text">＋ Texto</button><button data-add="img">🖼 Imagem</button><button data-add="lineh">─ Linha</button><button data-add="linev">│ Linha</button><button data-add="rect">▭ Retângulo</button>
+ <button data-add="qr">▦ QR code</button><button data-add="barcode">▮▯ Cód. barras</button><button data-add="sys:data">📅 Data</button><button data-add="sys:cont">Σ Nº registos</button><button data-add="sys:nome">Nome do relatório</button></div>
+ <h3 id="rl-h-col">Colunas (tabela)</h3><div class="rl-tools" id="rl-col"><select id="rl-colf" style="max-width:100%"></select><button data-add="coluna">＋ Coluna</button><button data-add="ajustar" title="Reparte as colunas pela largura da folha">↔ Ajustar à largura</button></div>
+ <h3>Campos (arraste para a folha)</h3><div id="rl-flds"></div></div>
+ <div class="rl-centro"><div id="rl-pgw" class="rl-pg"><div id="rl-folha"></div></div></div>
+ <div class="rl-pn" id="rl-props"></div></div>
+
+<!--# nova-etiqueta -->
+<!-- Janela «Nova etiqueta: escolha um modelo». Marcadores (HTML pronto): modelos. -->
+<h2 style="margin-top:0">Nova etiqueta: escolha um modelo</h2><p class="note">É só um ponto de partida: depois pode mudar tamanho, campos, QR, código de barras e imagens no designer.</p>
+ <div class="rl-mods">{{{modelos}}}</div>
+ <div class="bar" style="margin-top:12px"><button class="s" data-eq="fechar">Cancelar</button></div>

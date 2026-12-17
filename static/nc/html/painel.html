@@ -1,0 +1,16 @@
+<!--# painel -->
+<!-- Painel das Não conformidades.
+     Marcadores (todos HTML pronto): cabecalho, alerta (aviso de atrasos ou vazio), kpis (cartões de números), atencao (tabela «Precisam de atenção» ou mensagem), departamentos (barras ou mensagem), linhasAno, linhasTipo (linhas das tabelas). -->
+{{{cabecalho}}}
+{{{alerta}}}
+<div class="nc-kpis">{{{kpis}}}</div>
+<div class="nc-cols">
+ <section><h3>Precisam de atenção</h3><p class="note">Registos em atraso ou prontos para fechar.</p>{{{atencao}}}</section>
+ <section><h3>Por departamento</h3><p class="note">Percentagem dos registos em que o departamento aparece.</p>{{{departamentos}}}</section>
+</div>
+<h3>Por ano</h3><div class="tw"><table class="nc-tab"><thead><tr><th>Ano</th><th>Registos</th><th>Em aberto</th><th>Em atraso</th><th>Fechados</th><th>Fechados fora do prazo</th><th>Tempo médio até ao fecho</th><th>Custo</th></tr></thead><tbody>{{{linhasAno}}}</tbody></table></div>
+<h3>Por tipo de registo</h3><div class="tw"><table class="nc-tab"><thead><tr><th>Tipo</th><th>Registos</th><th>Em aberto</th><th>Em atraso</th><th>Fechados</th></tr></thead><tbody>{{{linhasTipo}}}</tbody></table></div>
+
+<!--# painel-atencao -->
+<!-- Tabela «Precisam de atenção» do Painel. Marcador: linhas (HTML das linhas). -->
+<div class="tw"><table class="nc-tab"><thead><tr><th>Ref.</th><th>Tipo</th><th>Descrição</th><th>Estado</th></tr></thead><tbody>{{{linhas}}}</tbody></table></div>

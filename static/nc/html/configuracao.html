@@ -1,0 +1,51 @@
+<!--# cfg -->
+<!-- Configuração das Não conformidades (moldura das abas: Tipos, Listas, Campos, Importar e Reciclagem).
+     Marcadores (HTML pronto): cabecalho, abas (botões das abas), aviso (🔒 só consulta ou vazio), corpo (conteúdo da aba escolhida). -->
+{{{cabecalho}}}
+<div class="nc-chips" role="tablist">{{{abas}}}</div>
+{{{aviso}}}<div id="nc-cfg-corpo">{{{corpo}}}</div>
+
+<!--# cfg-tipos -->
+<!-- Configuração › Tipos de registo. Marcadores: novo (botão «Novo tipo», por cima da tabela, ou vazio), linhas (HTML das linhas da tabela). -->
+<p class="note">A <b>categoria</b> define como o tipo se comporta (por exemplo, as reclamações têm «Entidade envolvida» e «Resposta»; a melhoria não tem correção). Um tipo já usado não se apaga: desative-o para deixar de o oferecer.</p>
+{{{novo}}}
+<div class="tw"><table class="nc-tab"><thead><tr><th>Nome do tipo <span class="nc-ast">*</span></th><th>Categoria</th><th>Ativo</th><th>Registos</th><th></th></tr></thead><tbody>{{{linhas}}}</tbody></table></div>
+
+<!--# cfg-listas -->
+<!-- Configuração › Listas de opções. Marcadores: opcoesLista (HTML das <option>), nOpcoes (texto «N opções»), acrescentar (botão «Acrescentar opção», por cima da lista, ou vazio), linhas (HTML das linhas, modelo cfg-lista-linha). -->
+<div class="bar"><label class="note">Lista <select data-ncc="cfgLista" aria-label="Lista">{{{opcoesLista}}}</select></label><span class="sp"></span><span class="note">{{{nOpcoes}}}</span></div>
+<p class="note">Cada linha é uma opção que se pode escolher nas fichas. Mudar o nome de uma opção <b>não</b> altera os registos que já a usam (continuam com o nome antigo). Se tirar uma opção que está em uso, esses registos mantêm o valor, mas ela deixa de se poder escolher. As alterações só valem depois de «Guardar configuração».</p>
+{{{acrescentar}}}
+<div class="nc-lista">{{{linhas}}}</div>
+
+<!--# cfg-lista-linha -->
+<!-- Uma opção de uma lista (Configuração › Listas de opções). Marcadores: posicao (n.º), valor (texto, já protegido), lista (chave), indice, desativar (' disabled' ou vazio), classe (' nc-dup' se repetida ou vazio), uso (texto do n.º de registos), botoes (▲ ▼ ✕ ou vazio). -->
+<div class="nc-lrow"><span class="nc-lpos">{{posicao}}</span><input class="nc-lin{{{classe}}}" data-nci="cLinha" data-l="{{lista}}" data-i="{{indice}}" value="{{valor}}" maxlength="100"{{{desativar}}} placeholder="Nova opção" aria-label="Opção {{posicao}}"><span class="nc-luso">{{{uso}}}</span><span class="nc-lbt">{{{botoes}}}</span></div>
+
+<!--# cfg-campos -->
+<!-- Configuração › Campos das fichas. Marcadores (HTML pronto): opcoesFase (<option> do filtro), novo (formulário «Novo campo», por cima da tabela, ou vazio), linhas (tabela). -->
+<p class="note">Escolha a ordem dos campos, se são <b>obrigatórios</b> (*) e em que <b>tipos de registo</b> aparecem. Os campos do programa não se apagam (esconda-os dos tipos onde não fazem sentido); os que criar aqui podem ser apagados. Os obrigatórios das fases Identificação e Ocorrência são exigidos ao <b>criar</b> um registo; em todas as fases, o número junto ao nome da fase na ficha mostra quantos faltam.</p>
+<div class="bar"><label class="note">Fase <select data-ncc="cfgSec" aria-label="Fase">{{{opcoesFase}}}</select></label></div>
+{{{novo}}}
+<div class="tw"><table class="nc-tab"><thead><tr><th></th><th>Nome do campo</th><th>Fase</th><th>Tipo</th><th>Obrigatório</th><th>Aparece em</th><th></th></tr></thead><tbody>{{{linhas}}}</tbody></table></div>
+
+<!--# cfg-campo-novo -->
+<!-- Formulário «Novo campo» (Configuração › Campos). Marcadores (HTML das <option>): opcoesTipo, opcoesFase. -->
+<h3>Novo campo</h3><div class="nc-grid nc-novo"><label><span class="nc-rot">Nome do campo <span class="nc-ast" title="Obrigatório">*</span></span><input id="nc-cn" maxlength="80"></label><label><span class="nc-rot">Tipo de campo <span class="nc-ast">*</span></span><select id="nc-ct">{{{opcoesTipo}}}</select></label><label><span class="nc-rot">Fase <span class="nc-ast">*</span></span><select id="nc-cs">{{{opcoesFase}}}</select></label></div><div class="bar"><button class="s" data-nc="cCampoAdd">＋ Criar campo</button></div>
+
+<!--# cfg-importar -->
+<!-- Configuração › Importar registos (Excel, cópia do programa anterior ou .json).
+     Marcadores (HTML pronto): estado (mensagens «a ler…» e erro), previa (pré-visualização ou vazio), feito (resultado ou vazio). -->
+<p class="note">Importa registos de um <b>Excel do controlo de registos</b> (.xlsx), de uma <b>cópia do programa anterior</b> (.sqlite ou .db) ou de um ficheiro <b>.json</b> exportado por ele. Primeiro vê uma pré-visualização; nada é gravado até confirmar. Os tipos e as opções em falta são criados automaticamente.</p>
+<div class="bar"><input type="file" accept=".xlsx,.sqlite,.db,.sqlite3,.json" data-ncc="impFicheiro" aria-label="Ficheiro a importar"></div>
+{{{estado}}}
+{{{previa}}}
+{{{feito}}}
+
+<!--# cfg-importar-previa -->
+<!-- Pré-visualização da importação. Marcadores: nome (ficheiro), total, novos, existentes (números), porTipo, tiposNovos, configuracao (frases, HTML pronto ou vazio), exemplos (linhas), soNovos (' disabled' ou vazio), botaoTodos (botão ou vazio), rotuloNovos (texto). -->
+<div class="nc-prev"><h3>Pré-visualização de «{{nome}}»</h3>
+ <div class="nc-kpis"><div class="nc-k nc-k-acc"><b>{{total}}</b><span>Registos no ficheiro</span></div><div class="nc-k nc-k-ok"><b>{{novos}}</b><span>Novos</span></div><div class="nc-k nc-k-warn"><b>{{existentes}}</b><span>Já existem (mesma referência)</span></div></div>
+ <p class="note">Por tipo: {{{porTipo}}}.{{{tiposNovos}}}{{{configuracao}}}</p>
+ <div class="tw"><table class="nc-tab"><thead><tr><th>Ref.</th><th>Tipo</th><th>Descrição</th></tr></thead><tbody>{{{exemplos}}}</tbody></table></div>
+ <div class="bar"><button class="p" data-nc="impFazer" data-modo="novos"{{{soNovos}}}>Importar só os {{novos}} novos</button>{{{botaoTodos}}}<button class="s" data-nc="impCancelar">Cancelar</button></div></div>

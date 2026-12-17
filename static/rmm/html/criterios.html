@@ -1,0 +1,47 @@
+<!--# tipo-form -->
+<!-- Janela «Novo / Editar tipo de RMM». Marcadores (HTML pronto): titulo, campoNome, campoGrupo, campoPadrao, id, botaoApagar. -->
+<h2>{{{titulo}}}</h2><div class="f" id="rm-ft">{{{campoNome}}}
+  {{{campoGrupo}}}{{{campoPadrao}}}</div>
+  <p class="note">O RMM padrão passa para todos os RMM deste tipo (os já existentes sem padrão e os que forem ligados ao tipo). Só aparecem os RMM marcados como «padrão de referência».</p>
+  <div class="bar rm-fim"><button class="p" data-rm="tipoGuardar" data-id="{{{id}}}">Guardar</button>{{{botaoApagar}}}<span class="sp"></span><button class="s" data-rm="fechar">Cancelar</button></div>
+
+<!--# criterio-form -->
+<!-- Janela «Novo critério / nova versão / editar». Marcadores: titulo, aviso, campoNome, campoTipo, campoLimite, campoUnidade, campoRelativo, campoRegra, campoDesde, campoFonte (HTML pronto), notas (texto das notas), acao (data-rm do botão Guardar), botaoApagar (HTML ou vazio), historico (HTML do «Histórico de versões» ou vazio), id. -->
+<h2>{{{titulo}}}</h2><p class="note">{{{aviso}}}</p><div class="f" id="rm-fc">
+  {{{campoNome}}}{{{campoTipo}}}
+  {{{campoLimite}}}{{{campoUnidade}}}
+  {{{campoRelativo}}}
+  {{{campoRegra}}}
+  {{{campoDesde}}}
+  {{{campoFonte}}}
+  <label class="w">Notas / motivo da alteração<textarea data-f="notas" rows="2">{{notas}}</textarea></label></div>
+  {{{historico}}}
+  <div class="bar rm-fim"><button class="p" data-rm="{{acao}}" data-id="{{{id}}}">Guardar</button>{{{botaoApagar}}}<span class="sp"></span><button class="s" data-rm="fechar">Cancelar</button></div>
+
+<!--# criterios -->
+<!-- Cadastros › Critérios de aceitação. Marcadores (HTML pronto): meses, lista (lista padrão). -->
+  <details class="rm-det"><summary>Como se decide «aprovado» ou «não aprovado»?</summary><p class="note">Regra <b>conservadora</b>: |erro| + erro do padrão + incerteza do padrão tem de ser <b>menor</b> que o limite. Regra <b>simples</b>: |erro| ≤ limite. Os critérios têm versões: ao alterar, a versão antiga fica guardada e cada verificação regista a versão aplicada. Critérios sem revisão há mais de {{{meses}}} meses aparecem como «por rever». <b>Confirme cada critério com o procedimento do sistema de gestão da qualidade.</b></p></details>
+  {{{lista}}}
+
+<!--# gf-form -->
+<!-- Janela «Nova / Editar família ou grupo» do RMM. Marcadores (HTML pronto): titulo, familia, campoNome, ativo, rotuloAtivo, tipo, id, grupoId, botaoApagar. -->
+<h2>{{{titulo}}}</h2>{{{familia}}}
+  <div class="f rm-f1" id="rm-fg">{{{campoNome}}}<label class="chk rm-chk"><input type="checkbox" data-f="ativo" {{{ativo}}}> {{{rotuloAtivo}}} (os inativos deixam de aparecer para escolher)</label></div>
+  <div class="bar rm-fim"><button class="p" data-rm="gfGuardar" data-t="{{{tipo}}}" data-id="{{{id}}}" data-g="{{{grupoId}}}">Guardar</button>{{{botaoApagar}}}<span class="sp"></span><button class="s" data-rm="fechar">Cancelar</button></div>
+
+<!--# gf-lista -->
+<!-- Cadastros › Famílias e grupos do RMM. Marcadores (HTML pronto): botaoNova, cartoes. -->
+<div class="bar"><span class="note">Cadastre aqui as famílias e os grupos do RMM; depois escolha-os na ficha de cada RMM. Cada grupo pertence a uma família.</span><span class="sp"></span>{{{botaoNova}}}</div>
+  {{{cartoes}}}
+
+<!--# cadastros -->
+<!-- Cadastros do RMM: cabeçalho, abas e conteúdo. Marcadores (HTML pronto): cabecalho, abas, corpo. -->
+{{{cabecalho}}}
+  <div class="subnav" role="tablist">{{{abas}}}</div>{{{corpo}}}
+
+<!--# criterio-historico -->
+<!-- Histórico de versões do critério, dentro de «Editar». Marcadores: total (n.º de versões, texto), linhas (HTML das linhas da tabela). -->
+<details class="rm-det rm-hist-v"><summary>Histórico de versões ({{total}})</summary>
+  <p class="note">Cada «Nova versão» guarda a anterior aqui. «Restaurar» só existe na versão <b>imediatamente anterior</b> à atual: ela volta a ser a atual e a versão atual é apagada (vai para a Reciclagem). As mais antigas ficam só como histórico. As verificações já feitas não mudam e os RMMs que usam o critério passam para a versão restaurada.</p>
+  <div class="tw"><table class="rm-tab"><thead><tr><th>Versão</th><th>Vigência</th><th>Limite e regra</th><th>Fonte</th><th title="Verificações que usaram esta versão">Verif.</th><th></th></tr></thead><tbody>{{{linhas}}}</tbody></table></div></details>
+

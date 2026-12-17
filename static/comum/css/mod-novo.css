@@ -1,0 +1,87 @@
+/* Módulos novos (Orçamentação, Auditorias, Dossiers) — estilos partilhados. Classes «mn-». Cores: variáveis do tema e as do painel da Soldadura
+   (--ok-v, --warn-v, --bad-v: verde, âmbar e vermelho fortes). */
+.mn-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 4px 0 14px; }
+.mn-cab h2 { margin: 0; font-size: 22px; }
+.mn-cab .note { margin: 2px 0 0; max-width: 78ch; }
+.mn-cab-bt { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.mn-cab-bt label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mut); }
+.mn-vazio { padding: 22px 12px; text-align: center; color: var(--mut); font-size: 14px; }
+.mn-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.mn-k { font: inherit; text-align: left; padding: 12px 14px; border-radius: 8px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-left: 6px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+button.mn-k { cursor: pointer; }
+.mn-k b { font-size: 28px; line-height: 1.1; }
+.mn-k span { color: var(--mut); font-size: 13px; }
+.mn-k.r { border-left-color: var(--bad-v, #dc2626); } .mn-k.r b { color: var(--bad); }
+.mn-k.a { border-left-color: var(--warn-v, #f59e0b); } .mn-k.a b { color: var(--warn); }
+.mn-k.v { border-left-color: var(--ok-v, #16a34a); } .mn-k.v b { color: var(--ok); }
+.mn-cartao { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 0 0 14px; }
+.mn-cartao h3 { margin: 0 0 6px; font-size: 15px; }
+.mn-cartao h3 .note { font-weight: 400; font-size: 12px; margin-left: 6px; }
+.mn-cartao .note { margin: 0 0 8px; }
+.mn-w { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+.mn-cartao .mn-w { border: 0; border-radius: 0; background: transparent; }
+.mn-tab { border-collapse: collapse; width: 100%; }
+.mn-tab th, .mn-tab td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.mn-tab th { font-size: 12px; color: var(--mut); font-weight: 600; background: var(--panel); }
+.mn-tab td small { display: block; color: var(--mut); }
+.mn-tab .n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mn-tab tr.mn-lk { cursor: pointer; }
+.mn-tab tr.mn-lk:hover { background: var(--soft); }
+.mn-tab tr.mn-cap td { background: var(--soft); font-weight: 700; }
+.mn-tab tr.mn-tot td { font-weight: 700; border-top: 2px solid var(--line); }
+.mn-c { display: inline-block; padding: 1px 9px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.mn-c.v { background: color-mix(in srgb, var(--ok) 16%, var(--panel)); color: var(--ok); }
+.mn-c.r { background: color-mix(in srgb, var(--bad) 16%, var(--panel)); color: var(--bad); }
+.mn-c.a { background: color-mix(in srgb, var(--warn) 22%, var(--panel)); color: color-mix(in srgb, var(--warn) 65%, var(--ink)); }
+.mn-c.z { background: var(--soft); color: var(--mut); }
+.mn-c.b { background: color-mix(in srgb, #2563eb 16%, var(--panel)); color: #1d4ed8; }
+.mn-ok { color: var(--ok); font-weight: 600; } .mn-ko { color: var(--bad); font-weight: 600; } .mn-wa { color: var(--warn); font-weight: 600; }
+.mn-bar { height: 10px; background: color-mix(in srgb, var(--bad-v, #dc2626) 22%, var(--panel)); border-radius: 5px; overflow: hidden; min-width: 90px; }
+.mn-bar i { display: block; height: 100%; background: var(--ok-v, #16a34a); }
+.mn-alerta { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 14px; border-radius: 8px; border: 1px solid var(--warn-v, #f59e0b); background: color-mix(in srgb, var(--warn-v, #f59e0b) 14%, var(--panel)); }
+.mn-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 0 14px; align-items: stretch; }
+@media (max-width: 1100px) { .mn-duo { grid-template-columns: minmax(0, 1fr); } }
+.mn-alt { display: inline-flex; gap: 6px; }
+.mn-sub { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; }
+.mn-sub button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.mn-sub button[aria-selected="true"] { background: var(--acc, #2563eb); color: #fff; border-color: transparent; }
+.mn-fim { margin-top: 14px; }
+.mn-pre { white-space: pre-wrap; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 10px; max-height: 50vh; overflow: auto; font-size: 13px; }
+dialog[open].mndlg { width: min(900px, 96vw); max-width: 96vw; }
+.mndlg h4 { margin: 18px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--mut); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.mn-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; min-height: 28px; align-items: center; }
+.mn-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 10px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); font-size: 13px; }
+.mn-chip-x { border: 0; background: transparent; cursor: pointer; font-size: 16px; line-height: 1; padding: 0 6px; color: inherit; border-radius: 999px; }
+.mn-chip-x:hover { background: rgba(0, 0, 0, .12); }
+#mn-destq { width: 100%; }
+.mn-sug { max-height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); margin-top: 2px; }
+.mn-sug-op { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 7px 10px; cursor: pointer; font: inherit; color: inherit; }
+.mn-sug-op small { display: block; color: var(--mut); }
+.mn-sug-op:hover, .mn-sug-op:focus { background: var(--soft); }
+/* «Enviar por e-mail» (comum/js/enviar-email.js) */
+dialog[open].emf { width: min(640px, 96vw); max-width: 96vw; }
+.emf-para { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border: 1px solid var(--line); border-radius: 6px; padding: 5px 6px; background: var(--panel); min-height: 40px; }
+.emf-para:focus-within { border-color: var(--acc); }
+.emf-para #emf-chips { display: contents; }
+.emf-para input { flex: 1; min-width: 180px; border: 0; background: transparent; outline: none; font: inherit; color: inherit; padding: 4px; }
+.emf-chip { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 3px 4px 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--acc) 18%, var(--panel)); border: 1px solid color-mix(in srgb, var(--acc) 45%, var(--line)); font-size: 13px; overflow-wrap: anywhere; }
+.emf-chip.avulso { background: var(--soft); border-style: dashed; }
+.emf-chip button { border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 16px; line-height: 1; padding: 0 6px; border-radius: 999px; }
+.emf-chip button:hover { background: color-mix(in srgb, var(--bad, #dc2626) 25%, transparent); }
+.emf-sug { max-height: 190px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; margin-top: 4px; background: var(--panel); }
+.emf-s { padding: 6px 10px; cursor: pointer; overflow-wrap: anywhere; }
+.emf-s small { color: var(--mut); }
+.emf-s.on, .emf-s:hover { background: color-mix(in srgb, var(--acc) 14%, var(--panel)); }
+.emf-res { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 200px; overflow: auto; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 12px; }
+/* Manutenção › Base de dados (comum/js/base-dados.js) */
+.bd-nums { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.bd-nums > div { flex: 1 1 110px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; background: var(--panel); display: flex; flex-direction: column; }
+.bd-nums b { font-size: 18px; }
+.bd-nums span { color: var(--mut); font-size: 12px; }
+.bd-peso { display: inline-block; vertical-align: middle; width: 70px; height: 8px; border-radius: 4px; background: var(--soft); overflow: hidden; margin-right: 6px; }
+.bd-peso i { display: block; height: 100%; background: var(--acc); }
+dialog.mndlg code { overflow-wrap: anywhere; }
+
+/* Faixa «a ver como» (suporte): flutua em baixo ao centro, não mexe no layout */
+#faixa-vercomo{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;display:flex;gap:14px;align-items:center;background:var(--warn);color:#fff;padding:8px 14px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.35);font-size:14px;max-width:96vw}
+#faixa-vercomo button{background:#fff;color:#222;border:0;border-radius:999px;padding:5px 12px;cursor:pointer;font-weight:600}

@@ -1,0 +1,99 @@
+<!--# relatorio-equip -->
+<!-- Janela do relatório de um equipamento (ano e conteúdo). Marcadores (HTML pronto): anos, id, relatorio. -->
+<div class="bar np"><select data-eq="ryr"><option value="">Todos os anos</option>{{{anos}}}</select><span class="sp"></span><button class="p" data-eq="prt">Imprimir / guardar PDF</button><button class="s" data-eq="dl">Descarregar (.html)</button><button class="s" data-eq="ed" data-x="{{{id}}}">Voltar</button></div><div class="eqrel">{{{relatorio}}}</div>
+
+<!--# intervencao-extra -->
+<!-- Janela «Intervenção Corretiva». Marcadores (HTML pronto): equipamentos, tipo, quem, duracao, notaTempo, materiais. -->
+<h2 style="margin-top:0">Intervenção Corretiva</h2><div class="f">
+ <label>Equipamento *<select id="xc">{{{equipamentos}}}</select></label>{{{tipo}}}
+ <label class="w">O que aconteceu / o que foi feito<textarea id="xd" rows="3"></textarea></label>
+ {{{quem}}}{{{duracao}}}</div>
+ {{{materiais}}}<p class="note">{{{notaTempo}}} Uma <b>avaria</b> avisa logo o responsável e a gestão.</p><p id="em" class="bad"></p>
+ <div class="bar"><button class="p" data-eq="xg">Registar</button><button class="s" data-eq="fechar">Cancelar</button></div>
+
+<!--# intervencao-editar -->
+<!-- Janela «Editar intervenção». Marcadores (HTML pronto): referencia, dia, quem, duracaoCampo, conteudo, materiais, obs, id. -->
+<h2 style="margin-top:0">Editar intervenção</h2><div class="note">{{{referencia}}} — executada em {{{dia}}}</div>
+ <div class="f">{{{quem}}}{{{duracaoCampo}}}</div>
+ {{{conteudo}}}
+ {{{materiais}}}<label style="display:block;margin-top:8px">Observações<textarea id="eq-obs" rows="2" style="width:100%">{{{obs}}}</textarea></label>
+ <p class="note">Fica registado que foi editada, por quem, quando e o que mudou (acrescentado, retirado, alterado). O stock é ajustado pela diferença nos materiais.</p>
+ <p id="em" class="bad"></p><div class="bar" style="margin-top:12px"><button class="p" data-eq="iedsv" data-x="{{{id}}}">Guardar alterações</button><button class="s" data-eq="idet" data-x="{{{id}}}">Voltar</button></div>
+
+<!--# intervencao-detalhe -->
+<!-- Janela «Detalhes da intervenção». Marcadores (HTML pronto): referencia, dia, inicio, fim, duracao, quem, registadoPor, tipo, itens, materiais, obs, fotos, addFoto, edicoes, botaoEditar. -->
+<h2 style="margin-top:0">Detalhes da intervenção</h2><div class="note">{{{referencia}}}</div>
+ <div class="tw"><table>
+ <tr><th>Data da execução</th><td>{{{dia}}}</td></tr>
+ <tr><th>Início – fim</th><td>{{{inicio}}} – {{{fim}}}</td></tr>
+ <tr><th>Duração</th><td>{{{duracao}}}</td></tr>
+ <tr><th>Quem executou</th><td>{{{quem}}}</td></tr>
+ <tr><th>Concluída por</th><td>{{{registadoPor}}}</td></tr>
+ <tr><th>{{{tipo}}}</th><td>{{{itens}}}</td></tr>
+ <tr><th>Materiais</th><td>{{{materiais}}}</td></tr>
+ <tr><th>Observações</th><td>{{{obs}}}</td></tr></table></div>
+ <h3>Fotos</h3><div class="eqfts">{{{fotos}}}</div>
+ {{{addFoto}}}
+ <h3>Histórico de edições</h3>{{{edicoes}}}
+ <div class="bar" style="margin-top:12px">{{{botaoEditar}}}<button class="s" data-eq="fechar">Fechar</button></div>
+
+<!--# folha-manutencao -->
+<!-- Janela «Folha de manutenção» (concluir uma intervenção). Marcadores (HTML pronto): referencia, quem, conteudo, materiais, tempo, id. -->
+<h2 style="margin-top:0">Folha de manutenção</h2><div class="note">{{{referencia}}} — {{{quem}}}</div>
+ {{{conteudo}}}
+ {{{materiais}}}<label style="display:block;margin-top:8px">Observações (peças trocadas, problemas encontrados…)<textarea id="eq-obs" rows="2" style="width:100%"></textarea></label>
+ {{{tempo}}}
+ <p id="em" class="bad"></p><div class="bar" style="margin-top:12px"><button class="p" data-eq="done" data-x="{{{id}}}">Concluir</button><button class="s" data-eq="fechar">Voltar</button></div>
+
+<!--# verificacao-registar -->
+<!-- Janela de registo de intervenções preventivas de um equipamento. Marcadores (HTML pronto): referencia, verificacoes, quem, hoje, id. -->
+<h2 style="margin-top:0">{{{referencia}}}</h2>
+ {{{verificacoes}}}
+ <div class="f" style="margin-top:10px">{{{quem}}}<label>Data da execução<input type="date" id="eq-ed" value="{{{hoje}}}" max="{{{hoje}}}"></label></div>
+ <p class="note">Marque só as intervenções preventivas que foram feitas. Ao terminar, o próximo alerta de cada intervenção preventiva marcada passa a contar a partir da data da execução. O cronómetro arranca ao clicar em «Iniciar».</p><p id="em" class="bad"></p>
+ <div class="bar"><button class="p" data-eq="go" data-x="{{{id}}}">Iniciar</button><button class="s" data-eq="fechar">Cancelar</button></div>
+
+<!--# equipamento-ficha -->
+<!-- Janela da ficha de um equipamento (Máquinas). Marcadores (HTML pronto): referencia, tagInativo, avisoConsulta, resumo, areaTag, responsavel, observacoes, botoesDados, botoesExtra, id, foto, emCurso, thAcoes, linhasPlano, acrescentar, habilitacoes, historico, ficheiros, upload, folha, historicoCorretivo, historicoIntervencoes, auditoria, botaoGuardar. -->
+<h2 style="margin-top:0">{{{referencia}}} {{{tagInativo}}}</h2>
+ {{{avisoConsulta}}}<div class="note">{{{resumo}}}</div>
+ <div>{{{areaTag}}}{{{responsavel}}}</div>{{{observacoes}}}
+ <div class="bar" style="margin:8px 0">{{{botoesDados}}}{{{botoesExtra}}}<button class="s" data-eq="rel" data-x="{{{id}}}">📄 Relatório</button><button type="button" class="s" data-emf="maq" title="Enviar esta ficha por e-mail a pessoas do cadastro">✉ Enviar por e-mail</button>{{{foto}}}</div>
+ {{{emCurso}}}
+ <h3>Plano de intervenções preventivas</h3>
+ <div class="tw"><table class="eqpl"><tr><th>Intervenção preventiva</th><th>Periodicidade</th><th>Última</th><th>Próxima</th>{{{thAcoes}}}</tr>
+ {{{linhasPlano}}}</table></div>
+ {{{acrescentar}}}
+ {{{habilitacoes}}}
+ <h3>Histórico de intervenções preventivas</h3>
+ {{{historico}}}
+ <h3>Histórico de intervenções corretivas</h3>
+ {{{historicoCorretivo}}}
+ <h3>Ficheiros (manuais, certificados…)</h3>
+ <div>{{{ficheiros}}}</div>
+ {{{upload}}}
+ <h3>Folha de manutenção</h3>
+ {{{folha}}}
+ {{{historicoIntervencoes}}}
+ <p class="note">{{{auditoria}}}</p><p id="em" class="bad"></p>
+ <div class="bar" style="margin:16px 0 0">{{{botaoGuardar}}}<button class="s" data-eq="fechar">Fechar</button></div>
+
+<!--# equipamento-form -->
+<!-- Janela «Novo / Editar / Duplicar equipamento» (Máquinas). Marcadores (HTML pronto): titulo, aviso, campoCodigo, campoNome, campoMarca, campoSerie, campoLocal, opcoesSetor, opcoesResp, campoEstado, obs, foto, rotuloFoto, ocultarRemover, idx, acaoCancelar, botaoApagar. -->
+<h2 style="margin-top:0">{{{titulo}}}</h2>{{{aviso}}}<div class="f">
+ {{{campoCodigo}}}{{{campoNome}}}{{{campoMarca}}}{{{campoSerie}}}{{{campoLocal}}}
+ <label>Setor<select id="qe6"><option value="">(sem setor)</option>{{{opcoesSetor}}}</select></label>
+ <label>Responsável (recebe os avisos)<select id="qe7"><option value="">(ninguém)</option>{{{opcoesResp}}}</select></label>
+ {{{campoEstado}}}
+ <label class="w">Observações<textarea id="qe9" rows="3">{{{obs}}}</textarea></label>
+ <div class="w eqfoto"><div id="qe-prev">{{{foto}}}</div><div><label class="s eqlbl">📷 {{{rotuloFoto}}}<input type="file" accept="image/*" id="qe-foto" data-eq="fotoform" data-dz="1" hidden></label> <button type="button" class="s" id="qe-fx" data-eq="fotoformx"{{{ocultarRemover}}}>Remover foto</button><div class="note">Ajuda a reconhecer o equipamento (aparece na lista e na ficha). É reduzida automaticamente.</div></div></div></div>
+ <p id="em" class="bad"></p><div class="bar" style="margin:16px 0 0"><button class="p" data-eq="svdados" data-x="{{{idx}}}">Guardar</button><button class="s" data-eq="{{{acaoCancelar}}}" data-x="{{{idx}}}">Cancelar</button><span class="sp"></span>{{{botaoApagar}}}</div>
+
+<!--# material-novo -->
+<!-- Formulário «Novo material» dentro da janela de intervenção. Marcadores (HTML pronto): unidades. -->
+<div class="eqcd" style="margin-top:8px"><b>Novo material</b><div class="f">
+ <label>Nome *<input id="mnx1" maxlength="100"></label><label>Código<input id="mnx2" maxlength="40"></label>
+ <label>Unidade *<select id="mnx3">{{{unidades}}}</select></label>
+ <label>Stock atual<input id="mnx4" type="number" step="any" min="0" value="0" style="width:100px"></label></div>
+ <p class="note" style="margin:4px 0">Os restantes dados (família, grupo, fornecedor, custo, conversões…) podem ser completados depois na aba Materiais.</p>
+ <div class="bar"><button class="p" type="button" data-eq="mnxsv">Criar e usar</button><button class="s" type="button" data-eq="mnxc">Cancelar</button></div></div>

@@ -1,0 +1,31 @@
+<!--# editar-lote-pessoas -->
+<!-- pessoas (função editarLotePessoas). Marcadores (HTML pronto): nSelecionados, linha, linhaCargo, linhaEstado, linhaObs, linhaExtra. -->
+<h2 style="margin-top:0">Editar {{{nSelecionados}}} pessoa(s)</h2><p class="note">Marque os campos que quer alterar; o valor escolhido fica em todas as pessoas selecionadas. Os campos não marcados não mudam.</p>
+ {{{linha}}}
+ {{{linhaCargo}}}
+ {{{linhaEstado}}}
+ {{{linhaObs}}}
+ {{{linhaExtra}}}
+ <p id="em" class="bad"></p><div class="bar" style="margin:12px 0 0"><button class="p" id="lt-ok">Aplicar às {{{nSelecionados}}} pessoa(s)</button><button class="s" id="lt-cx">Cancelar</button></div>
+
+<!--# v-pes -->
+<!-- pessoas (função vPes). Marcadores (HTML pronto): resumo (frase com as contagens), lista (a lista padrão, ver nucleo/lista). -->
+<p class="note" style="margin:0 0 8px">{{{resumo}}}</p>
+{{{lista}}}
+
+<!--# edit-pessoa-2 -->
+<!-- pessoas (função editPessoa). Marcadores (HTML pronto): titulo, campoCodigo, campoNome, campoCargo, campoSetor, campoSoldador, campoEmail, campoEstado, obs, dicaCodigo, chaves, auditoria, botaoApagar. -->
+<h2 style="margin-top:0">{{{titulo}}}</h2><div class="f">
+ {{{campoCodigo}}}{{{campoNome}}}{{{campoCargo}}}{{{campoSetor}}}
+ {{{campoSoldador}}}{{{campoEmail}}}{{{campoEstado}}}
+ <label class="w">Observações<textarea id="c7" rows="2" maxlength="1000">{{{obs}}}</textarea></label></div>
+ <p class="note" style="margin-top:0">* Obrigatório. {{{dicaCodigo}}}</p>
+ <datalist id="dlk">{{{chaves}}}</datalist>
+ <h2>Campos adicionais</h2><p class="note" style="margin-top:0">Para o que não tem campo próprio (Telefone, Nº de contribuinte...). Os nomes já usados por outras pessoas são sugeridos.</p>
+ <div id="ex"></div><button class="s" id="ax">Adicionar campo</button>
+ {{{auditoria}}}<p id="em" class="bad"></p>
+ <div class="bar" style="margin:16px 0 0"><button class="p" id="sv">Guardar</button><button class="s" id="cx">Cancelar</button><span class="sp"></span>{{{botaoApagar}}}</div>
+
+<!--# edit-pessoa -->
+<!-- pessoas (função editPessoa). Marcadores (HTML pronto): campo, valor, indice. -->
+<div class="kv"><input list="dlk" placeholder="Campo" value="{{{campo}}}"><input placeholder="Valor" value="{{{valor}}}"><button class="s" data-x="{{{indice}}}" title="Remover">✕</button></div>

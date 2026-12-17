@@ -1,0 +1,30 @@
+# Arranque completo (servidor + PostgreSQL):  docker compose up -d --build
+# Depois abra http://<ip-do-servidor>:8080 e crie o primeiro administrador
+# (a partir do próprio servidor) ou:  docker compose exec sgi python server.py --criar-admin NOME
+services:
+  bd:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sgi
+      POSTGRES_USER: sgi
+      POSTGRES_PASSWORD: ${SGI_BD_SENHA:-troque-esta-senha}
+    volumes:
+      - bd_dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sgi -d sgi"]
+      interval: 5s
+      retries: 10
+  sgi:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      bd:
+        condition: service_healthy
+    environment:
+      SGI_DATABASE_URL: postgresql://sgi:${SGI_BD_SENHA:-troque-esta-senha}@bd:5432/sgi
+      SGI_HOST: 0.0.0.0
+    ports:
+      - "8080:8080"
+volumes:
+  bd_dados:

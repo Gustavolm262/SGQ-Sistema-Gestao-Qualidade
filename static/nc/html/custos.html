@@ -1,0 +1,7 @@
+<!-- Aba Custos das Não conformidades.
+     Marcadores (HTML pronto): cabecalho, total, correcoes, acoes, outros (valores em euros, já formatados), linhasTipo, linhasAno, linhasTop. -->
+{{{cabecalho}}}
+<div class="nc-kpis"><div class="nc-k nc-k-acc"><b>{{total}}</b><span>Custo total</span></div><div class="nc-k"><b>{{correcoes}}</b><span>Correções</span></div><div class="nc-k"><b>{{acoes}}</b><span>Ações</span></div><div class="nc-k"><b>{{outros}}</b><span>Outros custos</span></div></div>
+<h3>Por tipo de registo</h3><div class="tw"><table class="nc-tab"><thead><tr><th>Tipo</th><th>Registos</th><th>Correção</th><th>Ações</th><th>Outros</th><th>Total</th></tr></thead><tbody>{{{linhasTipo}}}</tbody></table></div>
+<h3>Por ano</h3><div class="tw"><table class="nc-tab"><thead><tr><th>Ano</th><th>Registos</th><th>Correção</th><th>Ações</th><th>Outros</th><th>Total</th></tr></thead><tbody>{{{linhasAno}}}</tbody></table></div>
+<h3>Os 15 registos mais caros</h3><div class="tw"><table class="nc-tab"><thead><tr><th>Ref.</th><th>Tipo</th><th>Descrição</th><th>Custo</th></tr></thead><tbody>{{{linhasTop}}}</tbody></table></div>

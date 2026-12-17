@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SGQ – Documentos e planeamento</title>
+<link rel="icon" id="fav" href="data:,">
+<link rel="stylesheet" href="nucleo/css/base.css">
+<link rel="stylesheet" href="nucleo/css/lateral.css">
+<link rel="stylesheet" href="nucleo/css/ajuda.css">
+<link rel="stylesheet" href="nucleo/css/lista.css">
+<link rel="stylesheet" href="comum/css/comum.css">
+<link rel="stylesheet" href="capa/css/capa.css">
+<link rel="stylesheet" href="documental/css/documental.css">
+<link rel="stylesheet" href="maquinas/css/maquinas.css">
+<link rel="stylesheet" href="rmm/css/rmm.css">
+<link rel="stylesheet" href="soldadura/css/soldadura.css">
+<link rel="stylesheet" href="estrategica/css/estrategica.css">
+<link rel="stylesheet" href="comum/css/mod-novo.css">
+<link rel="stylesheet" href="orcamentacao/css/orcamentacao.css">
+<link rel="stylesheet" href="auditorias/css/auditorias.css">
+<link rel="stylesheet" href="dossiers/css/dossiers.css">
+<link rel="stylesheet" href="nc/css/nc.css">
+</head>
+<body>
+<div id="shell">
+<aside id="lat" aria-label="Menu principal"><div class="lat-topo"><button type="button" id="lat-b" class="lat-b" aria-label="Abrir ou fechar o menu lateral" title="Menu"></button></div><div id="lat-itens"></div></aside>
+<div id="lat-fundo" hidden></div>
+<div id="corpo">
+<header>
+<div class="topbar">
+<button type="button" id="lat-b2" class="lat-b" aria-label="Abrir o menu lateral" title="Menu"></button>
+<div class="marca"><img id="logo" alt="" hidden><div><h1 id="tit">Sistema de gestão da qualidade</h1><div id="sub" class="sub" hidden></div></div></div>
+<nav id="nav" role="tablist"></nav>
+<div id="us"></div>
+</div>
+</header>
+<main id="app"></main>
+</div>
+</div>
+<dialog id="dlg"></dialog>
+
+<!-- Código do site, por ecrã. A ORDEM importa: o «arranque» tem de ser o último. -->
+<script src="nucleo/js/textos.js"></script>
+<script src="nucleo/js/config.js"></script>
+<script src="nucleo/js/utilitarios.js"></script>
+<script src="nucleo/js/modelos.js"></script>
+<script src="nucleo/js/impressao.js"></script>
+<script src="nucleo/js/paginacao.js"></script>
+<script src="nucleo/js/colunas.js"></script>
+<script src="nucleo/js/lista-padrao.js"></script>
+<script src="nucleo/js/erros.js"></script>
+<script src="nucleo/js/movel.js"></script>
+<script src="nucleo/js/dados.js"></script>
+<script src="nucleo/js/navegacao.js"></script>
+<script src="documental/js/resumo.js"></script>
+<script src="documental/js/documentos.js"></script>
+<script src="documental/js/documentos-versoes.js"></script>
+<script src="documental/js/matriz.js"></script>
+<script src="documental/js/planeamento.js"></script>
+<script src="comum/js/notificacoes.js"></script>
+<script src="maquinas/js/equipamentos.js"></script>
+<script src="maquinas/js/equip-janelas.js"></script>
+<script src="maquinas/js/equip-eventos.js"></script>
+<script src="maquinas/js/equip-painel.js"></script>
+<script src="maquinas/js/equip-cadastros.js"></script>
+<script src="maquinas/js/equip-stock.js"></script>
+<script src="maquinas/js/equip-compras.js"></script>
+<script src="maquinas/js/equip-cad-acoes.js"></script>
+<script src="maquinas/js/codigos.js"></script>
+<script src="maquinas/js/qr-ligacao.js"></script>
+<script src="maquinas/js/equip-relatorios.js"></script>
+<script src="maquinas/js/equip-designer.js"></script>
+<script src="maquinas/js/equip-designer-imagens.js"></script>
+<script src="maquinas/js/equip-designer-eventos.js"></script>
+<script src="maquinas/js/equip-gerar.js"></script>
+<script src="maquinas/js/equip-historico.js"></script>
+<script src="capa/js/capa.js"></script>
+<script src="capa/js/resumo-geral.js"></script>
+<script src="nucleo/js/lateral.js"></script>
+<script src="rmm/js/rmm-base.js"></script>
+<script src="rmm/js/rmm-equip.js"></script>
+<script src="rmm/js/rmm-calib.js"></script>
+<script src="rmm/js/rmm-criterios.js"></script>
+<script src="rmm/js/rmm-excel.js"></script>
+<script src="rmm/js/rmm-admin.js"></script>
+<script src="soldadura/js/sol-base.js"></script>
+<script src="soldadura/js/sol-eps.js"></script>
+<script src="soldadura/js/sol-admin.js"></script>
+<script src="soldadura/js/sol-cert.js"></script>
+<script src="soldadura/js/sol-lista.js"></script>
+<script src="soldadura/js/sol-validacoes.js"></script>
+<script src="soldadura/js/sol-cad-imagens.js"></script>
+<script src="estrategica/js/estrategica.js"></script>
+<script src="estrategica/js/ge-painel.js"></script>
+<script src="estrategica/js/ge-indicadores.js"></script>
+<script src="estrategica/js/ge-dados.js"></script>
+<script src="estrategica/js/ge-evolucao.js"></script>
+<script src="estrategica/js/ge-riscos.js"></script>
+<script src="estrategica/js/ge-revisao.js"></script>
+<script src="estrategica/js/ge-admin.js"></script>
+<script src="comum/js/mod-novo.js"></script>
+<script src="orcamentacao/js/orcamentacao.js"></script>
+<script src="orcamentacao/js/orc-lista.js"></script>
+<script src="orcamentacao/js/orc-custos.js"></script>
+<script src="orcamentacao/js/orc-calc.js"></script>
+<script src="orcamentacao/js/orc-param.js"></script>
+<script src="auditorias/js/auditorias.js"></script>
+<script src="auditorias/js/aut-listas.js"></script>
+<script src="dossiers/js/dossiers.js"></script>
+<script src="dossiers/js/dos-indice.js"></script>
+<script src="nc/js/nc-base.js"></script>
+<script src="nc/js/nc-painel.js"></script>
+<script src="nc/js/nc-registos.js"></script>
+<script src="nc/js/nc-ficha.js"></script>
+<script src="nc/js/nc-gravar.js"></script>
+<script src="nc/js/nc-imprimir.js"></script>
+<script src="nc/js/nc-config.js"></script>
+<script src="documental/js/normas.js"></script>
+<script src="documental/js/dados-exemplo.js"></script>
+<script src="nucleo/js/autenticacao.js"></script>
+<script src="comum/js/pessoas.js"></script>
+<script src="comum/js/setores.js"></script>
+<script src="comum/js/aparencia.js"></script>
+<script src="nucleo/js/exportar.js"></script>
+<script src="documental/js/painel.js"></script>
+<script src="comum/js/utilizadores.js"></script>
+<script src="comum/js/acessos-relatorio.js"></script>
+<script src="comum/js/definicoes.js"></script>
+<script src="comum/js/base-dados.js"></script>
+<script src="comum/js/ferramentas-suporte.js"></script>
+<script src="comum/js/ligacao-bd.js"></script>
+<script src="comum/js/email.js"></script>
+<script src="comum/js/enviar-email.js"></script>
+<script src="comum/js/definicoes-copias.js"></script>
+<script src="comum/js/auditoria.js"></script>
+<script src="comum/js/diagnostico.js"></script>
+<script src="nucleo/js/anexos.js"></script>
+<script src="comum/js/extras.js"></script>
+<script src="comum/js/importar.js"></script>
+<script src="documental/js/massa.js"></script>
+<script src="comum/js/relatorio.js"></script>
+<script src="nucleo/js/ajuda-topicos.js"></script>
+<script src="nucleo/js/ajuda.js"></script>
+<script src="nucleo/js/ajuda-guia.js"></script>
+<script src="nucleo/js/melhorias.js"></script>
+<script src="nucleo/js/arranque.js"></script>
+</body>
+</html>

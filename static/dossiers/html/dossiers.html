@@ -1,0 +1,26 @@
+<!--# pagina -->
+<!-- Moldura de cada aba dos Dossiers. Marcadores (HTML pronto): cabecalho, corpo. -->
+{{{cabecalho}}}
+<div id="dos-corpo">{{{corpo}}}</div>
+
+<!--# editor -->
+<!-- Ficha de um dossier. Marcadores (HTML pronto): cabecalho, kpis, ident, indice. -->
+{{{cabecalho}}}
+<div class="mn-kpis dos-kpis">{{{kpis}}}</div>
+<section class="mn-cartao"><h3>Identificação da obra</h3><div class="f dos-f" id="dos-ident">{{{ident}}}</div></section>
+<section class="mn-cartao" id="dos-indice">{{{indice}}}</section>
+
+<!--# novo -->
+<!-- Janela «Novo dossier». Marcadores (HTML pronto): titulo, campos, nota, botao. -->
+<h2>{{{titulo}}}</h2>
+<div class="f" id="dos-fnovo">{{{campos}}}</div>
+<p class="note">{{{nota}}}</p>
+<div class="bar mn-fim"><span class="sp"></span><button class="s" data-mn="fechar">Cancelar</button>{{{botao}}}</div>
+
+<!--# indice -->
+<!-- Índice trilingue (capítulos e itens). Marcadores (HTML pronto): titulo, nota, topo, capitulos, rodape. -->
+<h3>{{{titulo}}}</h3>
+<p class="note">{{{nota}}}</p>
+<div class="bar dos-topo">{{{topo}}}</div>
+<div id="dos-caps">{{{capitulos}}}</div>
+<div class="bar">{{{rodape}}}</div>

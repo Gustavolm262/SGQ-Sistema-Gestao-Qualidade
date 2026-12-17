@@ -1,0 +1,92 @@
+<!--# pagina -->
+<!-- Moldura de cada aba da Soldadura. Marcadores (HTML pronto): cabecalho, corpo. -->
+{{{cabecalho}}}
+<div id="sol-corpo">{{{corpo}}}</div>
+
+<!--# painel -->
+<!-- Painel da Soldadura. Marcadores (HTML pronto): cabecalho, kpis, distribuicao, validacoes, validacoesNota, vencidos, grafico, atencao, aviso, dias, eps (HTML pronto: o cartão «EPS sem soldador habilitado», ou vazio quando não há nenhuma). -->
+{{{cabecalho}}}
+<div class="sol-kpis">{{{kpis}}}</div>
+{{{distribuicao}}}
+<div class="sol-duo">
+  <section class="sol-cartao"><h3>Validações</h3><p class="note">{{{validacoesNota}}}</p><div class="sol-kpis sol-kpis3">{{{validacoes}}}</div></section>
+  <section class="sol-cartao"><h3>Vencimentos nos próximos 12 meses</h3>{{{grafico}}}</section>
+</div>
+<section class="sol-cartao sol-larga"><h3>Vencidos a conferir</h3>{{{vencidos}}}</section>
+<div class="sol-cols">
+  <section><h3>Precisam de atenção agora</h3><p class="note">Externos vencidos ou revalidações internas em atraso.</p>{{{atencao}}}</section>
+  <section><h3>A vencer em breve</h3><p class="note">Aviso: {{{dias}}}.</p>{{{aviso}}}</section>
+</div>
+{{{eps}}}
+
+<!--# eps-ficha -->
+<!-- Janela de criar/editar uma EPS. Marcadores (HTML pronto): titulo, campos, anexo, botoes. -->
+<h2>{{{titulo}}}</h2>
+<div class="f" id="sol-fe">{{{campos}}}</div>
+<div class="f">{{{anexo}}}</div>
+<div class="bar sol-fim">{{{botoes}}}</div>
+
+<!--# soldador -->
+<!-- Ficha do soldador (abre ao clicar na linha de Certificados › Por soldador). Marcadores: nome, num, sit (HTML pronto), kpis (HTML pronto), eps (HTML pronto), resto, tabela (<tr>). -->
+<h2>{{{nome}}} <small class="note">Nº {{{num}}}</small> {{{sit}}}</h2>
+<div class="sol-kp">{{{kpis}}}</div>
+<h4>EPS habilitadas</h4>
+<p class="sol-eps">{{{eps}}}</p>
+<p class="note">Verde: certificado em dia · âmbar: só com certificado a expirar · * espessura só parcial (ver o certificado). Clique numa EPS para a abrir.</p>
+<h4>Certificados <small class="note">· {{{resto}}}</small></h4>
+<div class="sol-w"><table class="sol-tab"><thead><tr><th>Certificado</th><th>Vencimento (externo)</th><th>Revalidação interna</th><th>EPS aplicáveis</th><th>PDF</th></tr></thead><tbody>{{{tabela}}}</tbody></table></div>
+<div class="bar sol-fim"><span class="sp"></span><button class="s" data-sol="fechar">Fechar</button></div>
+
+<!--# eps -->
+<!-- Aba «EPS e habilitados». Marcadores (HTML pronto): pilulas, detalhe. -->
+<div class="sol-pills" id="sol-pills">{{{pilulas}}}</div>
+<div id="sol-epsd">{{{detalhe}}}</div>
+
+<!--# ficha -->
+<!-- Janela de um certificado (ver, criar, editar ou nova versão). Marcadores (HTML pronto): titulo, aviso, campos, extra, botoes. -->
+<h2>{{{titulo}}}</h2>
+{{{aviso}}}
+<div class="f" id="sol-ff">{{{campos}}}</div>
+{{{extra}}}
+<div class="bar sol-fim">{{{botoes}}}</div>
+
+<!--# alteracoes -->
+<!-- Histórico de alterações de um certificado. Marcadores (HTML pronto): linhas. -->
+<div class="sol-w"><table class="sol-tab"><thead><tr><th>Quando</th><th>Quem</th><th>O quê</th><th>Campo</th><th>Antes</th><th>Depois</th><th>Motivo</th></tr></thead><tbody>{{{linhas}}}</tbody></table></div>
+
+<!--# historico -->
+<!-- Versões de um certificado. Marcadores (HTML pronto): linhas. -->
+<div class="sol-w"><table class="sol-tab"><thead><tr><th>Versão</th><th>Certificado</th><th>Vencimento</th><th>Última validação</th><th>Motivo</th><th>Quem / quando</th><th>PDF / ficheiros</th></tr></thead><tbody>{{{linhas}}}</tbody></table></div>
+
+<!--# apagar -->
+<!-- Confirmação de apagar um certificado. Marcadores (HTML pronto): titulo, motivos, campo, botoes. -->
+<h2>{{{titulo}}}</h2>
+{{{motivos}}}
+{{{campo}}}
+<div class="bar sol-fim">{{{botoes}}}</div>
+
+<!--# alertas -->
+<!-- Administração › Alertas. Marcadores (HTML pronto): campoExterno, campoInterno, tipos, destinatarios, alertasAtivos, desativar, ultimoAlerta, botoes. -->
+<div class="sol-cartao"><h3>Prazos e avisos</h3><p class="note">Os avisos aparecem nas <b>Notificações</b> (o sino). Escolha abaixo como e para quem são criados.</p>
+  <div class="f" id="sol-fcfg">{{{campoExterno}}}{{{campoInterno}}}
+   <div class="w"><b>O que avisar</b><p class="note">Valem para as validações externas e para as revalidações internas.</p>{{{tipos}}}</div>
+   <div class="w"><b>Quem recebe os avisos</b><p class="note">Sem ninguém marcado, recebem as contas que editam a Soldadura ou administram o módulo.</p>{{{destinatarios}}}</div>
+   <label class="ck"><input type="checkbox" data-f="alertasAtivos" {{{alertasAtivos}}}{{{desativar}}}> Criar os avisos automaticamente (todos os dias às 07:00)</label></div>
+  <p class="note">{{{ultimoAlerta}}}</p>
+  {{{botoes}}}</div>
+
+<!--# resumo-dia -->
+<!-- Janela «Resumo do dia». Marcadores (HTML pronto): n, plural, destinatarios, texto. -->
+<h2>Resumo do dia ({{{n}}} certificado{{{plural}}} com alerta)</h2><p class="note">Recebem o resumo completo: {{{destinatarios}}}.</p><pre class="sol-pre">{{{texto}}}</pre><div class="bar sol-fim"><span class="sp"></span><button class="s" data-sol="fechar">Fechar</button></div>
+
+<!--# ligar -->
+<!-- Administração › Soldadores e pessoas. Marcadores (HTML pronto): aviso, botoes, linhas. -->
+<p class="note">{{{aviso}}}</p>
+{{{botoes}}}
+<div class="sol-w"><table class="sol-tab"><thead><tr><th>Nº de soldador</th><th>Nome nos certificados</th><th>Certificados</th><th>Pessoa do cadastro</th></tr></thead><tbody id="sol-lig">{{{linhas}}}</tbody></table></div>
+
+<!--# admin -->
+<!-- Administração da Soldadura. Marcadores (HTML pronto): cabecalho, abas, corpo. -->
+{{{cabecalho}}}
+<div class="subnav" role="tablist">{{{abas}}}</div>
+<div id="sol-ad">{{{corpo}}}</div>

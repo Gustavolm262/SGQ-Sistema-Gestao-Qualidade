@@ -1,0 +1,63 @@
+<!--# pagina -->
+<!-- Moldura de cada aba da Gestão Estratégica. Marcadores (HTML pronto): cabecalho, corpo. -->
+{{{cabecalho}}}
+<div id="ge-corpo">{{{corpo}}}</div>
+
+<!--# painel -->
+<!-- Painel da Gestão Estratégica (segue o «Dashboard» do programa original). Marcadores (HTML pronto): cabecalho, pessoal, kpis, tendencia, processos, ano, objetivos, anos, nc. -->
+{{{cabecalho}}}
+{{{pessoal}}}
+<div class="ge-cartao ge-larga"><div class="ge-kpis ge-kpis6">{{{kpis}}}</div></div>
+<section class="ge-cartao ge-larga"><h3>Tendência dos últimos resultados <span class="note">(compara os 3 resultados mais recentes do ano com os 3 anteriores)</span></h3>{{{tendencia}}}</section>
+<section class="ge-cartao ge-larga"><h3>Por processo</h3><p class="note">Clique num processo para ver os seus indicadores.</p>
+  <div class="ge-w"><table class="ge-tab"><thead><tr><th>Processo</th><th>Cumpre</th><th>Não cumpre</th><th style="width:35%"></th></tr></thead><tbody>{{{processos}}}</tbody></table></div></section>
+<section class="ge-cartao ge-larga"><h3>Objetivos gerais da qualidade {{{ano}}}</h3>
+  <div class="ge-w"><table class="ge-tab"><thead><tr><th>Objetivo</th><th>Resultado</th><th>Estado</th></tr></thead><tbody>{{{objetivos}}}</tbody></table></div></section>
+<section class="ge-cartao ge-larga"><h3>Eficácia do SGQ por ano <span class="note">(metas atuais; só indicadores com dados)</span></h3>
+  <div class="ge-w"><table class="ge-tab"><thead><tr><th>Ano</th><th>Cumpre</th><th>Não cumpre</th><th>Eficácia</th></tr></thead><tbody>{{{anos}}}</tbody></table></div></section>
+<section class="ge-cartao ge-larga"><h3>Não conformidades por ano <span class="note">(vem do módulo Não Conformidades)</span></h3>{{{nc}}}</section>
+
+<!--# revisao -->
+<!-- Revisão pela Gestão. Marcadores (HTML pronto): cabecalho, contexto, riscos, objetivos, indicadores, nc, pontos, conclusoes, aprovacao. -->
+{{{cabecalho}}}
+<div class="ge-rev">
+  <p class="note">Os pontos 1 a 5 são gerados a partir dos dados do programa; os restantes escrevem-se aqui e guardam-se por ano. Sequência: contexto → riscos e oportunidades → objetivos → indicadores → registos → decisões.</p>
+  <h3>1. Contexto (SWOT)</h3>{{{contexto}}}
+  <h3>2. Riscos e oportunidades prioritários (nível 15 ou mais)</h3>{{{riscos}}}
+  <h3>3. Objetivos gerais da qualidade</h3>{{{objetivos}}}
+  <h3>4. Desempenho dos indicadores</h3>{{{indicadores}}}
+  <h3>5. Não conformidades, ações e registos</h3>{{{nc}}}
+  <h3>6. Restantes entradas da revisão (ISO 9001, 9.3.2)</h3><div id="ge-fpontos">{{{pontos}}}</div>
+  <h3>7. Conclusões e decisões da Administração</h3><div id="ge-fconcl">{{{conclusoes}}}</div>
+  <h3>8. Participantes e aprovação</h3><div id="ge-faprov" class="ge-rev-f">{{{aprovacao}}}</div>
+</div>
+
+<!--# admin -->
+<!-- Administração da Gestão Estratégica. Marcadores (HTML pronto): cabecalho, abas, corpo. -->
+{{{cabecalho}}}
+<div class="subnav" role="tablist">{{{abas}}}</div>
+<div id="ge-ad">{{{corpo}}}</div>
+
+<!--# avisos -->
+<!-- Administração › Avisos. Marcadores (HTML pronto): quando, tipos, destinatarios, revisao, ativos, desativar, ultimo, botoes. -->
+<div class="ge-cartao" id="ge-fcfg"><h3>Avisos</h3><p class="note">Os avisos aparecem nas <b>Notificações</b> (o sino) e seguem por e-mail se o envio estiver ligado. {{{quando}}}</p>
+  <div class="f">
+   <div class="w"><b>O que avisar</b>{{{tipos}}}</div>
+   <div class="w"><b>Quem recebe o resumo completo</b><p class="note">Sem ninguém escolhido, recebem as contas que editam a Gestão Estratégica ou a administram.</p>{{{destinatarios}}}</div>
+   {{{revisao}}}
+   <label class="ck"><input type="checkbox" data-f="alertasAtivos" {{{ativos}}}{{{desativar}}}> Criar os avisos automaticamente (a partir das 07:00)</label></div>
+  <p class="note">{{{ultimo}}}</p>
+  {{{botoes}}}</div>
+
+<!--# resumo-dia -->
+<!-- Janela «Resumo de hoje». Marcadores (HTML pronto): n, destinatarios, texto. -->
+<h2>Resumo de hoje ({{{n}}})</h2><p class="note">Recebem o resumo completo: {{{destinatarios}}}.</p><pre class="ge-pre">{{{texto}}}</pre><div class="bar ge-fim"><span class="sp"></span><button class="s" data-ge="fechar">Fechar</button></div>
+
+<!--# ligar -->
+<!-- Administração › Responsáveis e Pessoas. Marcadores (HTML pronto): aviso, botoes, dados, itens. -->
+<p class="note">{{{aviso}}}</p>
+{{{botoes}}}
+<h3>Dados de base</h3>
+<div class="ge-w"><table class="ge-tab"><thead><tr><th>Dado de base</th><th>Responsável no programa anterior</th><th>Pessoa do cadastro</th></tr></thead><tbody id="ge-lig-d">{{{dados}}}</tbody></table></div>
+<h3>Riscos e oportunidades</h3>
+<div class="ge-w"><table class="ge-tab"><thead><tr><th>Item</th><th>Função no programa anterior</th><th>Pessoa do cadastro</th></tr></thead><tbody id="ge-lig-i">{{{itens}}}</tbody></table></div>

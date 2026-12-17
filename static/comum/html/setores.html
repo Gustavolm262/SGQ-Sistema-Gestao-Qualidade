@@ -1,0 +1,15 @@
+<!--# v-set -->
+<!-- setores (função vSet). Marcadores (HTML pronto): resumo (frase com as contagens), lista (a lista padrão, ver nucleo/lista). -->
+<p class="note" style="margin:0 0 8px">{{{resumo}}}</p>
+{{{lista}}}
+
+<!--# edit-setor -->
+<!-- setores (função editSetor). Marcadores (HTML pronto): titulo, campoNome, cor, corSistema, campoEstado, visibilidades, uso, botaoApagar. -->
+<h2 style="margin-top:0">{{{titulo}}}</h2><div class="f">
+ {{{campoNome}}}
+ <label>Cor do setor<span class="corlin"><input type="color" id="st6" value="{{{cor}}}"><label class="chk"><input type="checkbox" id="st7" {{{corSistema}}}> Usar a cor do sistema</label></span></label>
+ {{{campoEstado}}}</div>
+ <h2>Setor visível em</h2><p class="note" style="margin-top:0">As pessoas deste setor só aparecem nas listas de escolha (responsável, «quem executa»…) das secções marcadas.</p>
+ <div class="vis3">{{{visibilidades}}}</div>
+ {{{uso}}}<p id="em" class="bad"></p>
+ <div class="bar" style="margin:16px 0 0"><button class="p" id="sv">Guardar</button><button class="s" id="cx">Cancelar</button><span class="sp"></span>{{{botaoApagar}}}</div>
